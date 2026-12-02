@@ -1,0 +1,22 @@
+// Sistema artificial para test_q2_contencion: ejercita todas las funciones de la cinta, con dominios que cruzan
+// los puntos delicados (sqrt y abs en 0, potencias pares e impares en 0, 1/x negativo, muchos periodos en sin/cos).
+variables
+x in [-3,5];
+y in [0.1,8];
+w in [-20,20];
+u in [-2,-0.2];
+
+constraints
+sqrt(x+1) + y*x <= 2;
+abs(x) - y^3 + x^5 >= -1;
+x^3 + x^4*y - w = 0;
+1/u + 1/y + u/y <= 3;
+sin(w) + cos(w*x) - exp(x-y) <= 1;
+ln(y) + ln(y*y+1) - sqrt(y) >= -5;
+tan(u) + atan(w) + cosh(x) <= 100;
+exp(w) - x^2*y^2 <= 1e6;
+sin(100*w) + cos(1000*w) <= 3;
+(x - y)^2 + (x + y)^2 - 25 = 0;
+x*y*w*u + (x + y)*(w - u)*(x - w) >= -1e4;
+1/(x^2 + 1) + sqrt(abs(w) + y) - (u*u*u)^3 <= 50;
+end

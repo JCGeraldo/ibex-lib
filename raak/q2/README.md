@@ -1,0 +1,56 @@
+# Formas afines de grado 2 (`--arith=q2|q2kn|q2pc|q2full`)
+
+Código del nuevo enfoque: cada restricción se evalúa como una forma F = c + aᵀz + zᵀQz, que se conserva completa
+hasta el final y se acota una sola vez. Lo que cambia entre variantes es ese cierre final: término a término
+(`q2`), k-nomial (`q2kn`), bloques producto cerrados con la regla exacta de Skalna y Hladík (`q2pc`, `q2full`).
+El método está descrito en [`doc/README-q2-original.md`](doc/README-q2-original.md) y el cambio de enfoque en
+[`doc/raak-cambio-de-enfoque.md`](doc/raak-cambio-de-enfoque.md).
+
+## Origen
+
+Copiado el 1 de diciembre de 2026 de `rilianx/raa-affine-arithmetic`, rama `raak`, commit `13898ab2`
+(carpetas `ibex/q2`, `ibex/cli`, `ibex/patches`, `ibex/tests`, `ibex/results` y `notas/raak-qplib`). Autores y
+licencia (MIT) en [`LICENSE-origen`](LICENSE-origen). Los archivos están tal cual, salvo lo indicado en
+«Cambios respecto del origen».
+
+## Contenido
+
+| Carpeta | Qué hay |
+|---|---|
+| `src/` | `ibex_Quad2.h` (formas, evaluación y cierres), `ibex_LinearizerQuad2.h` (fila del LP), `prodk.h` (bloques producto), `ibex_LinearizerCount.h` (contador de llamadas y filas) |
+| `cli/` | Fuentes de `ibexopt-raak` e `ibexsolve-raak`: las de `raak/cli` más `--arith=sh\|exact\|q2\|q2kn\|q2pc\|q2full` y `--ctc=default-xn+affine`. `raak/cli` queda como estaba, para reconstruir los binarios del parche 0015. |
+| `patches/` | `0016` y `0017` (multiplicación exacta en ibex-affine), `0018` (optimizaciones de SoPlex en ibex-lib) y `soplex-4.0.2.timer.patch` |
+| `tests/` | `test_q2_contencion` (nueva), `test_q2_validez`, `test_q2_ancho`, `affine_containment_check`, `bench_mult` |
+| `scripts/` | `build.sh`, `prueba_contencion.sh`, barridos (`barrido_opt.py`, `barrido_solve.py`) y sus resúmenes |
+| `instancias/fqf/` | 163 formas cuadráticas generadas con `instancias/gen_fqf.py` |
+| `referencia/` | Resultados publicados en el repositorio de origen (SoPlex, 30 s y 120 s), para comprobar una compilación |
+
+## Compilar
+
+```
+bash raak/q2/scripts/build.sh              # todo, en ~/ibex-q2
+bash raak/q2/scripts/build.sh cli tests    # solo el CLI y las pruebas, después de editar src/ o cli/
+```
+
+`ROOT` cambia la carpeta de trabajo. El script se niega a usar `~/ibex-local`, donde están los binarios del
+parche 0015 con los que se hicieron los experimentos de `results/24-final-0015`.
+
+## Cambios respecto del origen
+
+- `scripts/build.sh`: toma ibex-lib y los parches de este repo en vez de clonarlos, compila por etapas, usa
+  `~/ibex-q2` por omisión y compila también las dos pruebas de `q2`.
+- `patches/soplex-4.0.2.timer.patch`: el parche 0018 hace que CMake lo aplique pero no lo incluye; sin él la
+  compilación con SoPlex falla. Viene de `ibex-team/ibex-lib`, commit `2db5d751`.
+- No se copiaron `bench_q2.sh` ni `barrido_soplex.sh`, que tienen rutas fijas de otra máquina.
+- `src/`, `tests/test_q2_validez.cpp`, `tests/test_q2_ancho.cpp`: modificados por el trabajo de rigor (abajo).
+
+## Rigor en punto flotante
+
+En el origen el redondeo se cubre con un margen relativo de 10⁻¹³ (`QUAD2_MARGIN`). Aquí se reemplazó por
+cotas demostrables: cada forma lleva una cota g de su redondeo acumulado, las bandas de las funciones se
+calculan con intervalos y la fila del LP no usa márgenes. Diseño, estado y resultados de las pruebas en
+[`doc/DISENO_RIGOR.md`](doc/DISENO_RIGOR.md).
+
+- Rigurosos: `q2` y `q2kn`.
+- Pendientes: `q2pc` y `q2full`, que conservan un margen heurístico en su cierre.
+- Pruebas: `bash raak/q2/scripts/prueba_contencion.sh` (unos 5 minutos con 8 procesos).

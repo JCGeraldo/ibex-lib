@@ -57,6 +57,7 @@ Todo el detalle, con tablas y controles, está en [`docs/REPORTE_IBEX_BASELINE.m
 | `cli/` | `ibexopt-raak`: subclase de `Optimizer04Config` que habilita `--lr=art\|compo\|raak\|raakcompo` y el flag `--raak_k` |
 | `scripts/` | Clonado, compilación, barridos, medición de tiempos y guardado de parches (pensados para WSL/Ubuntu) |
 | `tests/` | Prueba dorada contra Python, prueba aritmética (contención, pendientes, radio) y el evaluador de QPLIB |
+| `q2/` | Formas afines de grado 2 (`--arith=q2\|q2kn\|q2pc\|q2full`): fuentes, CLI, parches 0016 a 0018, pruebas y script de compilación, copiados de `rilianx/raa-affine-arithmetic` (commit `13898ab2`). Ver `q2/README.md` |
 | `results/` | Todos los experimentos y sus resultados, en subcarpetas numeradas por tipo (línea base, prototipo, QPLIB, validación, trigonometría, rangos, solver, gráficos, informes); cada barrido lleva su `meta.txt`. Índice en `results/README.md`. Los logs por corrida no se incluyen por tamaño |
 
 ## El cambio en este repo
@@ -113,6 +114,7 @@ El código de este directorio se deriva de IBEX (`ibex-lib`, LGPL) y del plugin 
 (GPL-3.0, Jordan Ninin), y se distribuye bajo las mismas licencias que el código del que deriva.
 `cli/cli_ibexopt_raak.cpp` es una copia adaptada de `src/bin/ibexopt_config04.cpp` de este fork
 (Ignacio Araya, Gilles Chabert).
+`q2/` viene de `rilianx/raa-affine-arithmetic` (licencia MIT; autores en `q2/LICENSE-origen`).
 
 **Papers:** [A] *Extending Affine Arithmetic with Bilinear Operators and non-parallel Envelopes*;
 [B] *Greedy Bilinear Reduction via Diagonal Budgeting for Improved Affine Arithmetic Bounds*

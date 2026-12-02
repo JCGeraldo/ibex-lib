@@ -1,0 +1,643 @@
+//============================================================================
+// Formas afines de grado 2 para Ibex (prototipo de integracion, rama raak)
+//
+//   F = c + a^T z + z^T Q z,   z = (eps de las variables, simbolos de error nuevos) en [-1,1]
+//
+// Producto: se conserva todo el grado 2; cada parte cuadratica q se separa como q = m + qhat (m = centro de su
+// rango) y el resto de grado 3-4 se acota con qhat y pasa a un simbolo de error nuevo. Funciones: Chebyshev
+// (pendiente de la secante y residuo analitico en los puntos criticos) para exp, log, sqrt, 1/x, sin, cos, abs,
+// x^k, como el modo por omision de ibex-affine; las demas operaciones de Ibex se evaluan por intervalos.
+// Como en AffineEval, en cada nodo se lleva un intervalo (operacion por intervalos & rango de la forma) que es el
+// dominio de las linealizaciones y la evaluacion 'ev' del linearizador.
+//
+// Para la relajacion lineal: la parte lineal en las variables se conserva y el resto
+// r(z) = sum_{simbolos de error} a_e e + z^T Q z se acota con un encierro final:
+//   TT    barato (cada simbolo exacto con su lineal y su diagonal + resto termino a termino)
+//   KN    k-nomial (k=3 por omision, variable Q2_KN_K; ibex_KNomial.h, parches 0012-0015)
+//   PC    bloques producto, pares + soporte completo (m <= 12)   (prodk.h)
+//   FULL  bloques producto, pares + triples + completo            (prodk.h)
+// y se intersecta con TT.
+//
+// RIGOR (doc/DISENO_RIGOR.md): cada forma lleva una cota g >= 0 del redondeo acumulado, con el invariante
+//   para todo x de la caja existen simbolos de error en [-1,1] con |f(x) - (c + a^T z + z^T Q z)| <= g,
+// donde z_i = (x_i - m_i)/r_i para las variables. Los coeficientes se calculan en dobles y su error se acota a
+// priori (seccion 3 del diseno) con las sumas de valores absolutos, que se acumulan con redondeo hacia +inf; las
+// constantes y las bandas de las funciones se calculan con la aritmetica de intervalos de Ibex. No hay margenes
+// heuristicos, salvo en el encierro final por bloques producto (PC, FULL), que aun no es riguroso, y en la
+// aproximacion cuadratica de funciones (Q2_UNARY, apagada por omision).
+//============================================================================
+#ifndef __IBEX_QUAD2_H__
+#define __IBEX_QUAD2_H__
+
+#include "ibex_Function.h"
+#include "ibex_Expr.h"
+#include "ibex_KNomial.h"
+#include "prodk.h"
+#include <algorithm>
+#include <cfenv>
+#include <cfloat>
+#include <cstdlib>
+#include <cmath>
+#include <limits>
+#include <map>
+#include <string>
+#include <vector>
+
+namespace ibex {
+namespace quad2 {
+
+enum FinalBound { FB_TT = 0, FB_KN = 1, FB_PC = 2, FB_FULL = 3 };
+// Margen heuristico (no riguroso). Solo queda en el encierro final por bloques producto (PC, FULL) y en la
+// aproximacion cuadratica de funciones; el resto del calculo usa las cotas de doc/DISENO_RIGOR.md.
+static const double QUAD2_MARGIN = 1e-13;
+// Cota de un redondeo: |fl(p) - p| <= Q2_EPS |p| + Q2_ETA en cualquier modo de redondeo.
+static const double Q2_EPS = DBL_EPSILON;                                   // 2^-52
+static const double Q2_ETA = std::numeric_limits<double>::denorm_min();     // 2^-1074
+static const double Q2_GAMMA = 8 * DBL_EPSILON;                             // producto: 5 eps demostrado, se usa 8
+
+// Fija el redondeo hacia +inf mientras vive (el modo en que ya corre Ibex con gaol) y restaura el anterior.
+struct RoundUp {
+	int old;
+	RoundUp() : old(std::fegetround()) { if (old != FE_UPWARD) std::fesetround(FE_UPWARD); }
+	~RoundUp() { if (old != FE_UPWARD) std::fesetround(old); }
+};
+// Centro m y radio r con I contenido en [m - r, m + r] como reales (requiere redondeo hacia +inf).
+inline void mid_rad(const Interval& I, double& m, double& r) {
+	m = I.mid();
+	r = std::max(m - I.lb(), I.ub() - m);
+}
+
+typedef std::vector<double> Vec;
+typedef std::vector<std::pair<int, double> > SV;
+typedef std::vector<std::pair<long long, double> > SQ;
+inline long long qk(int i, int j) { if (i > j) std::swap(i, j); return ((long long) i << 32) | (unsigned) j; }
+inline int qi(long long k) { return (int) (k >> 32); }
+inline int qj(long long k) { return (int) (k & 0xffffffff); }
+
+template <class T> inline void merge_into(T& r, const T& x, double sx, const T& y, double sy) {
+	r.clear(); r.reserve(x.size() + y.size());
+	size_t i = 0, j = 0;
+	while (i < x.size() || j < y.size()) {
+		if (j == y.size() || (i < x.size() && x[i].first < y[j].first)) { r.push_back(std::make_pair(x[i].first, sx * x[i].second)); i++; }
+		else if (i == x.size() || y[j].first < x[i].first) { r.push_back(std::make_pair(y[j].first, sy * y[j].second)); j++; }
+		else { r.push_back(std::make_pair(x[i].first, sx * x[i].second + sy * y[j].second)); i++; j++; }
+	}
+}
+template <class T> inline T merge(const T& x, double sx, const T& y, double sy) { T r; merge_into(r, x, sx, y, sy); return r; }
+
+// g: cota del redondeo acumulado (invariante de la cabecera). nl, nq: sumas de |coeficientes| de lin y de Q,
+// redondeadas hacia arriba; las fija Eval::eval al terminar cada nodo.
+struct QF { double c; SV lin; SQ Q; bool ok; double g, nl, nq; QF() : c(0), ok(true), g(0), nl(0), nq(0) {} };
+
+// Todas las funciones de rango suponen redondeo hacia +inf: las cotas superiores se acumulan directamente y las
+// inferiores negadas (nlo = -lo).
+
+// rango termino a termino de z^T Q z: lo redondeado hacia abajo, hi hacia arriba
+inline void quad_interval(const QF& X, double& lo, double& hi) {
+	double nlo = 0; hi = 0;
+	for (size_t k = 0; k < X.Q.size(); k++) {
+		const double v = X.Q[k].second;
+		if (qi(X.Q[k].first) == qj(X.Q[k].first)) { if (v > 0) hi += v; else nlo += -v; }
+		else { const double a = std::fabs(v); nlo += a; hi += a; }
+	}
+	lo = -nlo;
+}
+inline double lin_abs(const QF& X) { double s = 0; for (size_t k = 0; k < X.lin.size(); k++) s += std::fabs(X.lin[k].second); return s; }
+inline double q_abs(const QF& X) { double s = 0; for (size_t k = 0; k < X.Q.size(); k++) s += std::fabs(X.Q[k].second); return s; }
+
+// rango de a z + q z^2 en [-1, 1]: suma a hi una cota superior del maximo y a nlo una de -minimo.
+// maximo = a^2 / (4|q|) si q < 0 y |a| < 2|q| (vertice interior), y q + |a| si no; el minimo es simetrico.
+// La comparacion es exacta en dobles (2q solo deja de serlo si desborda, y entonces se toma el vertice, que es el
+// maximo global de la parabola). El vertice se calcula como (|a|/2) ((|a|/2) / |q|), sin desbordes intermedios.
+inline void range_one(double a, double q, double& nlo, double& hi) {
+	const double aa = std::fabs(a);
+	if (q < 0 && aa < -2 * q) { const double h = 0.5 * aa; hi += h * (h / (-q)); } else hi += q + aa;
+	if (q > 0 && aa < 2 * q) { const double h = 0.5 * aa; nlo += h * (h / q); } else nlo += aa - q;
+}
+
+// rango (cota) de c + a^T z + z^T Q z: cada simbolo exacto con su lineal y su diagonal, resto termino a termino.
+// lin esta ordenada por indice y Q por clave (i, j), asi que las entradas diagonales (i, i) aparecen en orden de i:
+// basta un recorrido doble (sin estructuras auxiliares). Redondeado hacia fuera; NO incluye X.g.
+inline void qf_range(const QF& X, double& lo, double& hi, bool with_c = true) {
+	double nlo = 0, up = 0, off = 0;
+	size_t a = 0;                                   // puntero en lin
+	for (size_t k = 0; k < X.Q.size(); k++) {
+		const int i = qi(X.Q[k].first);
+		if (i != qj(X.Q[k].first)) { off += std::fabs(X.Q[k].second); continue; }
+		while (a < X.lin.size() && X.lin[a].first < i) { range_one(X.lin[a].second, 0.0, nlo, up); a++; }
+		if (a < X.lin.size() && X.lin[a].first == i) { range_one(X.lin[a].second, X.Q[k].second, nlo, up); a++; }
+		else range_one(0.0, X.Q[k].second, nlo, up);
+	}
+	for (; a < X.lin.size(); a++) range_one(X.lin[a].second, 0.0, nlo, up);
+	nlo += off; up += off;
+	if (with_c) { hi = up + X.c; lo = -(nlo - X.c); } else { hi = up; lo = -nlo; }
+}
+
+inline void qf_scale_into(QF& r, const QF& X, double s) {
+	r.c = s * X.c;
+	r.lin.resize(X.lin.size()); for (size_t k = 0; k < X.lin.size(); k++) r.lin[k] = std::make_pair(X.lin[k].first, s * X.lin[k].second);
+	r.Q.resize(X.Q.size()); for (size_t k = 0; k < X.Q.size(); k++) r.Q[k] = std::make_pair(X.Q[k].first, s * X.Q[k].second);
+}
+inline QF qf_scale(const QF& X, double s) { QF r; qf_scale_into(r, X, s); return r; }
+
+// ------------------------------------------------------------------ linealizacion de funciones
+struct Lin { double alpha, d1, d2; bool ok; };
+inline Lin make_lin(double a, double d1, double d2) { Lin L; L.alpha = a; L.d1 = d1; L.d2 = d2; L.ok = true; return L; }
+
+inline double fval(int op, double x, double k);
+enum Op { V, C, CI, ADD, SUB, MUL, SCL, NEG, REC, POW, EXP, LOG, SQRT, SIN, COS, ABS, IFUN };
+
+inline double fval(int op, double x, double k) {
+	switch (op) {
+	case EXP: return std::exp(x); case LOG: return std::log(x); case SQRT: return std::sqrt(x);
+	case REC: return 1 / x; case SIN: return std::sin(x); case COS: return std::cos(x);
+	case ABS: return std::fabs(x); default: return std::pow(x, k);
+	}
+}
+// f sobre un intervalo, con la aritmetica de Ibex (rigurosa)
+inline Interval feval(int op, const Interval& t, double k) {
+	switch (op) {
+	case EXP: return exp(t); case LOG: return log(t); case SQRT: return sqrt(t);
+	case REC: return 1.0 / t; case SIN: return sin(t); case COS: return cos(t);
+	case ABS: return abs(t); default: return pow(t, (int) k);
+	}
+}
+
+// Banda [d1, d2] de g(t) = f(t) - a t sobre dom: se acumulan evaluaciones por intervalos de g en los extremos y en
+// encierros de los puntos criticos.
+struct Band {
+	int op; double k; Interval A, dom; double d1, d2; bool ok;
+	Band(int op, double k, double a, double lo, double hi) : op(op), k(k), A(a), dom(lo, hi), d1(INFINITY), d2(-INFINITY), ok(true) {}
+	// t: intervalo que contiene un candidato (extremo o punto critico); solo cuenta su parte dentro del dominio
+	void at(const Interval& t) {
+		const Interval u = t & dom;
+		if (u.is_empty()) return;
+		const Interval G = feval(op, u, k) - A * u;
+		if (G.is_empty() || G.is_unbounded()) { ok = false; return; }
+		d1 = std::min(d1, G.lb()); d2 = std::max(d2, G.ub());
+	}
+};
+
+// Linealizacion f(t) en a t + [d1, d2] para t en [lo, hi] (lo < hi), rigurosa: la pendiente a es la de la secante
+// calculada en dobles (cualquier pendiente es valida) y la banda se obtiene con intervalos. Los extremos de
+// g(t) = f(t) - a t estan en lo, en hi o en un punto interior con f'(t) = a (o en 0 para abs); todas las
+// soluciones de f'(t) = a se encierran invirtiendo f' con intervalos (doc/DISENO_RIGOR.md, seccion 5).
+inline Lin linearize(int op, double lo, double hi, double k) {
+	Lin bad; bad.ok = false; bad.alpha = bad.d1 = bad.d2 = 0;
+	if (op == ABS) {
+		if (lo >= 0) return make_lin(1, 0, 0);
+		if (hi <= 0) return make_lin(-1, 0, 0);
+	}
+	if (op == LOG && lo <= 0) return bad;
+	if (op == SQRT) { if (hi <= 0) return bad; if (lo < 0) lo = 0; }      // sqrt solo esta definida en t >= 0
+	if (op == REC && lo <= 0 && hi >= 0) return bad;
+	if (!(lo < hi)) return bad;
+	const double a = op == REC ? -1 / (lo * hi) : (fval(op, hi, k) - fval(op, lo, k)) / (hi - lo);
+	if (!std::isfinite(a)) return bad;
+	Band B(op, k, a, lo, hi);
+	B.at(Interval(lo)); B.at(Interval(hi));
+	const Interval& A = B.A;
+	switch (op) {
+	case EXP: if (a > 0) B.at(log(A)); break;                                   // e^t = a
+	case LOG: if (a > 0) B.at(1.0 / A); break;                                  // 1/t = a
+	case SQRT: if (a > 0) B.at(1.0 / (4.0 * sqr(A))); break;                    // 1/(2 sqrt t) = a
+	case REC: if (a < 0) { const Interval t = sqrt(-1.0 / A); B.at(lo > 0 ? t : -t); } break;   // -1/t^2 = a
+	case ABS: B.at(Interval(0.0)); break;
+	case SIN: case COS: {
+		// sin: cos t = a, t = +-acos a + 2 pi n;  cos: -sin t = a, t = asin(-a) + 2 pi n o pi - asin(-a) + 2 pi n
+		const double n0 = std::floor((lo - 4 * M_PI) / (2 * M_PI)), n1 = std::ceil((hi + 4 * M_PI) / (2 * M_PI));
+		if (n1 - n0 > 400 || std::fabs(lo) > 1e12 || std::fabs(hi) > 1e12) {
+			const Interval G = Interval(-1, 1) - A * B.dom;
+			if (G.is_unbounded()) return bad;
+			return make_lin(a, G.lb(), G.ub());
+		}
+		const Interval b1 = op == SIN ? acos(A) : asin(-A);
+		if (!b1.is_empty()) {
+			const Interval b2 = op == SIN ? -b1 : Interval::PI - b1;
+			for (double n = n0; n <= n1; n++) { const Interval sft = n * Interval::TWO_PI; B.at(b1 + sft); B.at(b2 + sft); }
+		}
+		break; }
+	case POW: {
+		// k t^(k-1) = a: t^e = a/k con e = k - 1
+		const int e = (int) k - 1;
+		const Interval R = A / k;
+		if (e % 2 == 1) B.at(root(R, e));
+		else { const Interval Rp = R & Interval::POS_REALS; if (!Rp.is_empty()) { const Interval t = root(Rp, e); B.at(t); B.at(-t); } }
+		break; }
+	default: return bad;
+	}
+	if (!B.ok || !(B.d1 <= B.d2)) return bad;
+	return make_lin(a, B.d1, B.d2);
+}
+
+// ------------------------------------------------------------------ aproximacion cuadratica de funciones
+// Modo de las funciones unarias: 0 = lineal (Chebyshev), 1 = cuadratica cuando mejora (variable Q2_UNARY=lin|quad).
+inline int q2_unary_mode() {
+	// 1 = cuadratica con cota de Taylor rigurosa; 2 = cuadratica con el error medido por muestreo denso (NO rigurosa,
+	// solo para medir el techo de la idea)
+	static int m = !getenv("Q2_UNARY") ? 0 : std::string(getenv("Q2_UNARY")) == "quad" ? 1
+	             : std::string(getenv("Q2_UNARY")) == "quadmuestreo" ? 2 : 0;
+	return m;
+}
+// Cota superior de |f^(3)| en dom (aritmetica de intervalos de Ibex, redondeo hacia fuera). +inf si no aplica.
+inline double third_deriv_bound(int op, const Interval& dom, double k) {
+	Interval t;
+	switch (op) {
+	case EXP: t = exp(dom); break;
+	case LOG: if (dom.lb() <= 0) return INFINITY; t = 2.0 / pow(dom, 3); break;
+	case SQRT: if (dom.lb() <= 0) return INFINITY; t = 0.375 / (pow(dom, 2) * sqrt(dom)); break;
+	case REC: if (dom.contains(0)) return INFINITY; t = 6.0 / pow(dom, 4); break;
+	case SIN: t = cos(dom); break;                    // f^(3) = -cos
+	case COS: t = sin(dom); break;                    // f^(3) = sin
+	case POW: { const int kk = (int) k; if (kk < 3) return 0.0; t = Interval((double) kk * (kk - 1) * (kk - 2)) * pow(dom, kk - 3); break; }
+	default: return INFINITY;                         // abs (no derivable), otras
+	}
+	return t.is_empty() ? INFINITY : t.mag();
+}
+
+// ------------------------------------------------------------------ cinta desde una ibex::Function
+struct Node { int op, a, b; double c, d; const ExprNode* e; };   // d: cota superior (CI); e: nodo de Ibex (IFUN)
+
+struct Tape {
+	std::vector<Node> nodes;
+	bool supported;
+	Tape() : supported(true) {}
+
+	static Tape build(const Function& f) {
+		Tape t;
+		if (!f.expr().dim.is_scalar()) { t.supported = false; return t; }
+		std::map<const ExprNode*, int> id;
+		// primer indice de variable de cada argumento (Function::symbol_index es protegido)
+		std::vector<int> off(f.nb_arg() + 1, 0);
+		for (int i = 0; i < f.nb_arg(); i++) off[i + 1] = off[i] + f.args()[i].dim.size();
+		for (int k = f.nodes.size() - 1; k >= 0; k--) {
+			const ExprNode& e = f.nodes[k];
+			Node n; n.op = -1; n.a = n.b = -1; n.c = n.d = 0; n.e = &e;
+			if (const ExprSymbol* s = dynamic_cast<const ExprSymbol*>(&e)) {
+				if (!s->dim.is_scalar()) continue;            // vector: se usa via ExprIndex
+				n.op = V; n.a = off[s->key];
+			} else if (const ExprIndex* ix = dynamic_cast<const ExprIndex*>(&e)) {
+				const ExprSymbol* s = dynamic_cast<const ExprSymbol*>(&ix->expr);
+				if (!s || !ix->dim.is_scalar() || !s->dim.is_vector()) { t.supported = false; return t; }
+				n.op = V; n.a = off[s->key] + ix->index.first_row();
+			} else if (const ExprConstant* c = dynamic_cast<const ExprConstant*>(&e)) {
+				if (!c->dim.is_scalar()) { t.supported = false; return t; }
+				const Interval v = c->get_value();
+				if (v.is_degenerated()) { n.op = C; n.c = v.mid(); } else { n.op = CI; n.c = v.lb(); n.d = v.ub(); }
+			} else if (const ExprBinaryOp* b = dynamic_cast<const ExprBinaryOp*>(&e)) {
+				if (!b->dim.is_scalar()) { t.supported = false; return t; }
+				n.a = id.at(&b->left); n.b = id.at(&b->right);
+				if (dynamic_cast<const ExprAdd*>(&e)) n.op = ADD;
+				else if (dynamic_cast<const ExprSub*>(&e)) n.op = SUB;
+				else if (dynamic_cast<const ExprMul*>(&e)) n.op = MUL;
+				else if (dynamic_cast<const ExprDiv*>(&e)) {
+					Node r; r.op = REC; r.a = n.b; r.b = -1; r.c = r.d = 0; r.e = NULL;
+					t.nodes.push_back(r); n.op = MUL; n.b = (int) t.nodes.size() - 1;
+				} else { t.supported = false; return t; }      // max, min, atan2: no soportadas
+			} else if (const ExprUnaryOp* u = dynamic_cast<const ExprUnaryOp*>(&e)) {
+				if (!u->dim.is_scalar()) { t.supported = false; return t; }
+				n.a = id.at(&u->expr);
+				if (dynamic_cast<const ExprMinus*>(&e)) n.op = NEG;
+				else if (dynamic_cast<const ExprSqr*>(&e)) { n.op = MUL; n.b = n.a; }
+				else if (const ExprPower* p = dynamic_cast<const ExprPower*>(&e)) {
+					if (p->expon == 2) { n.op = MUL; n.b = n.a; }
+					else if (p->expon == 1) { id[&e] = n.a; continue; }
+					else if (p->expon > 2) { n.op = POW; n.c = p->expon; }
+					else n.op = IFUN;
+				}
+				else if (dynamic_cast<const ExprExp*>(&e)) n.op = EXP;
+				else if (dynamic_cast<const ExprLog*>(&e)) n.op = LOG;
+				else if (dynamic_cast<const ExprSqrt*>(&e)) n.op = SQRT;
+				else if (dynamic_cast<const ExprSin*>(&e)) n.op = SIN;
+				else if (dynamic_cast<const ExprCos*>(&e)) n.op = COS;
+				else if (dynamic_cast<const ExprAbs*>(&e)) n.op = ABS;
+				else n.op = IFUN;                           // tan, atan, cosh, ...: por intervalos
+			} else { t.supported = false; return t; }       // vectores, apply, chi
+			t.nodes.push_back(n);
+			id[&e] = (int) t.nodes.size() - 1;
+		}
+		t.root = id.at(&f.expr());
+		return t;
+	}
+	int root;
+};
+
+// evaluacion por intervalos de una operacion unaria de Ibex sobre [lo, hi] (para IFUN)
+inline Interval eval_unary_interval(const ExprNode* e, const Interval& x) {
+	if (const ExprPower* p = dynamic_cast<const ExprPower*>(e)) return pow(x, p->expon);
+	if (dynamic_cast<const ExprTan*>(e)) return tan(x);
+	if (dynamic_cast<const ExprAtan*>(e)) return atan(x);
+	if (dynamic_cast<const ExprAcos*>(e)) return acos(x);
+	if (dynamic_cast<const ExprAsin*>(e)) return asin(x);
+	if (dynamic_cast<const ExprCosh*>(e)) return cosh(x);
+	if (dynamic_cast<const ExprSinh*>(e)) return sinh(x);
+	if (dynamic_cast<const ExprTanh*>(e)) return tanh(x);
+	if (dynamic_cast<const ExprAcosh*>(e)) return acosh(x);
+	if (dynamic_cast<const ExprAsinh*>(e)) return asinh(x);
+	if (dynamic_cast<const ExprAtanh*>(e)) return atanh(x);
+	if (dynamic_cast<const ExprSign*>(e)) return sign(x);
+	if (dynamic_cast<const ExprFloor*>(e)) return floor(x);
+	if (dynamic_cast<const ExprCeil*>(e)) return ceil(x);
+	return Interval::all_reals();
+}
+
+// ------------------------------------------------------------------ evaluador
+struct Eval {
+	int nvar, nsym;
+	// memoria que se reutiliza entre evaluaciones (sin reservas en el bucle una vez estabilizada la capacidad)
+	std::vector<QF> v; std::vector<Interval> d;
+	SQ outer, oc, qtmp;
+	explicit Eval(int nvar) : nvar(nvar), nsym(nvar) {}
+	void add_err(QF& F, double e) { if (e > 0) F.lin.push_back(std::make_pair(nsym++, e)); }
+
+	// r = X * Y (r no debe ser X ni Y). magx, magy: cotas de |f_x|, |f_y| en la caja (intervalos de los nodos).
+	// Requiere X.nl, X.nq, Y.nl, Y.nq y redondeo hacia +inf. Deja r.c, r.lin, r.Q y r.g (doc/DISENO_RIGOR.md, 4):
+	//   X = Cx + Lx + qhx con Cx un doble, qhx = z^T Qx z - (Cx - X.c) y |qhx| <= rx (lo mismo para Y);
+	//   X Y = [Cx Cy - Cy (Cx - X.c) - Cx (Cy - Y.c)] + (Cy ax + Cx ay)^T z + z^T (Cy Qx + Cx Qy + ax ay^T) z + T,
+	//   T = Lx qhy + Ly qhx + qhx qhy va a un simbolo de error nuevo.
+	// La constante se calcula con intervalos; el redondeo de los coeficientes se acota con Q2_GAMMA W.
+	void mul_into(QF& r, const QF& X, const QF& Y, bool same, double magx, double magy) {
+		double Cx = X.c, Cy = Y.c, rx = 0, ry = 0;
+		if (!X.Q.empty()) {
+			double q0, q1; quad_interval(X, q0, q1);
+			Cx = X.c + 0.5 * (q0 + q1);
+			rx = std::max((q1 - Cx) + X.c, (Cx - X.c) - q0);      // >= max(q1 - (Cx - X.c), (Cx - X.c) - q0)
+		}
+		if (same) { Cy = Cx; ry = rx; }
+		else if (!Y.Q.empty()) {
+			double q0, q1; quad_interval(Y, q0, q1);
+			Cy = Y.c + 0.5 * (q0 + q1);
+			ry = std::max((q1 - Cy) + Y.c, (Cy - Y.c) - q0);
+		}
+		merge_into(r.lin, X.lin, Cy, Y.lin, Cx);
+		merge_into(qtmp, X.Q, Cy, Y.Q, Cx);
+		outer.clear();
+		for (size_t i = 0; i < X.lin.size(); i++) for (size_t j = 0; j < Y.lin.size(); j++)
+			outer.push_back(std::make_pair(qk(X.lin[i].first, Y.lin[j].first), X.lin[i].second * Y.lin[j].second));
+		std::sort(outer.begin(), outer.end());
+		oc.clear();
+		for (size_t k = 0; k < outer.size(); k++) {
+			if (!oc.empty() && oc.back().first == outer[k].first) oc.back().second += outer[k].second; else oc.push_back(outer[k]);
+		}
+		merge_into(r.Q, qtmp, 1.0, oc, 1.0);
+		// resto T en [-tneg, tpos]: centro kap (cualquier doble) y radio rho hacia arriba
+		const double sa = X.nl, sb = Y.nl;
+		double tneg, tpos;
+		if (same) { tneg = 2 * sa * rx; tpos = tneg + rx * rx; }
+		else { tneg = tpos = sa * ry + sb * rx + rx * ry; }
+		const double kap = 0.5 * (tpos - tneg);
+		const double rho = std::max(tpos - kap, kap + tneg);
+		// constante exacta Cx Cy - Cy (Cx - X.c) - Cx (Cy - Y.c) + kap, con intervalos
+		const Interval ICx(Cx), ICy(Cy);
+		Interval K = ICx * ICy;
+		if (!X.Q.empty()) K -= ICy * (ICx - Interval(X.c));
+		if (!Y.Q.empty()) K -= ICx * (ICy - Interval(Y.c));
+		K += Interval(kap);
+		double gc; mid_rad(K, r.c, gc);
+		// redondeo de los coeficientes y propagacion de las cotas de entrada
+		const double W = std::fabs(Cy) * (sa + X.nq) + std::fabs(Cx) * (sb + Y.nq) + sa * sb;
+		r.g = X.g * magy + Y.g * (magx + X.g) + gc + Q2_GAMMA * W + Q2_ETA * (8.0 * (double) (r.lin.size() + r.Q.size()));
+		add_err(r, rho);
+	}
+
+	// Evaluacion de la cinta en la caja. Como AffineEval de ibex-affine, en cada nodo se lleva tambien un intervalo
+	// d = (operacion por intervalos sobre los intervalos de los hijos) & (rango de la forma ensanchado en su cota de
+	// redondeo g): ese intervalo es el dominio de las linealizaciones de funciones y su valor en la raiz es la
+	// evaluacion 'ev' que usa el linearizador. Devuelve false si la evaluacion no es posible en esta caja (dominio,
+	// valores no finitos, interseccion vacia).
+	// El resultado queda en result() (sin copia); out recibe una copia si se pide. La cota de redondeo del
+	// resultado es result().g.
+	// Aproximacion cuadratica f(X) ~ f(m) + alpha (X-m) + gamma (X-m)^2 +- delta, interpolando f en los tres nodos
+	// de Chebyshev de dom = [m-rr, m+rr] (m y m +- s, s = rr sqrt(3)/2). Cota del error de interpolacion:
+	// |f - p| <= max|f^(3)| rr^3 / 24  (max |(x-m)((x-m)^2 - s^2)| = rr^3/4 en el dominio). (X-m)^2 se calcula con
+	// mul_into (grado 2 conservado, resto de grado 3-4 a un simbolo). Se usa solo si delta + |gamma| (resto de
+	// (X-m)^2) < dlin (error de la linealizacion de Chebyshev); si no, devuelve false y se usa la lineal.
+	// NO es rigurosa (interpola con valores en dobles); apagada por omision.
+	QF ybuf, ysq, ay, gs;
+	bool unary_quad(QF& r, const QF& x, const Node& N, const Interval& dom, double dlin) {
+		const double m = dom.mid(), rr = dom.rad();
+		if (!(rr > 0) || !std::isfinite(m)) return false;
+		const double sn = rr * 0.8660254037844386;
+		const double f0 = fval(N.op, m, N.c), fp = fval(N.op, m + sn, N.c), fm = fval(N.op, m - sn, N.c);
+		if (!(std::isfinite(f0) && std::isfinite(fp) && std::isfinite(fm))) return false;
+		const double alpha = (fp - fm) / (2 * sn), gamma = (fp + fm - 2 * f0) / (2 * sn * sn);
+		double dint;
+		if (q2_unary_mode() == 2) {          // muestreo denso del residuo (no riguroso)
+			dint = 0;
+			for (int i = 0; i <= 2000; i++) {
+				const double t = dom.lb() + dom.diam() * i / 2000.0, y = t - m;
+				const double fv = fval(N.op, t, N.c);
+				if (!std::isfinite(fv)) return false;
+				dint = std::max(dint, std::fabs(fv - (f0 + alpha * y + gamma * y * y)));
+			}
+			dint *= 1.01;
+		} else {
+			const double M3 = third_deriv_bound(N.op, dom, N.c);
+			if (!std::isfinite(M3)) return false;
+			dint = M3 * rr * rr * rr / 24.0;
+		}
+		if (!(dint < dlin)) return false;
+		ybuf.c = x.c - m; ybuf.lin = x.lin; ybuf.Q = x.Q; ybuf.g = x.g; ybuf.nl = x.nl; ybuf.nq = x.nq;
+		const int nsym0 = nsym;
+		mul_into(ysq, ybuf, ybuf, true, rr, rr);
+		ysq.nl = lin_abs(ysq); ysq.nq = q_abs(ysq);
+		const double eS = (nsym > nsym0) ? ysq.lin.back().second : 0.0;   // error de truncar (X-m)^2
+		const double dtot = dint + std::fabs(gamma) * eS;
+		if (!(dtot < dlin)) { nsym = nsym0; return false; }
+		qf_scale_into(ay, ybuf, alpha);
+		qf_scale_into(gs, ysq, gamma);
+		r.c = f0 + ay.c + gs.c;
+		merge_into(r.lin, ay.lin, 1.0, gs.lin, 1.0);
+		merge_into(r.Q, ay.Q, 1.0, gs.Q, 1.0);
+		r.g = std::fabs(alpha) * x.g + std::fabs(gamma) * ysq.g
+		    + QUAD2_MARGIN * (std::fabs(f0) + std::fabs(alpha) * (std::fabs(ybuf.c) + x.nl + x.nq) + std::fabs(gamma) * (rr * rr + ysq.nl + ysq.nq));
+		add_err(r, dint);
+		quad_unary_count()++;
+		return true;
+	}
+	static long& quad_unary_count() { static long c = 0; return c; }
+
+	const QF& result() const { return v[root_]; }
+	bool eval(const Tape& T, const IntervalVector& box, QF& out, Interval& ev) {
+		if (!eval(T, box, ev)) return false;
+		out = v[root_];
+		return true;
+	}
+	bool eval(const Tape& T, const IntervalVector& box, Interval& ev) {
+		const RoundUp round_up;
+		nsym = nvar;
+		const size_t nn = T.nodes.size();
+		if (v.size() < nn) { v.resize(nn); d.resize(nn); }
+		for (size_t k = 0; k < nn; k++) {
+			const Node& N = T.nodes[k];
+			QF& r = v[k];
+			r.c = 0; r.g = 0; r.lin.clear(); r.Q.clear();
+			Interval di;
+			// redondeo de los coeficientes que falta sumar a r.g cuando se conozcan las normas del resultado:
+			// 0 nada (exacto, o ya incluido); 1 suma (eps por |c| + normas); 2 escala (eps por normas + eta por coeficiente)
+			int post = 0;
+			switch (N.op) {
+			case V: {
+				double rd; mid_rad(box[N.a], r.c, rd);
+				if (!(std::isfinite(r.c) && std::isfinite(rd))) return false;
+				if (rd > 0) r.lin.push_back(std::make_pair(N.a, rd));
+				di = box[N.a];
+				break; }
+			case C: r.c = N.c; di = Interval(N.c); break;
+			case CI: { di = Interval(N.c, N.d); double rd; mid_rad(di, r.c, rd); add_err(r, rd); break; }
+			case ADD: case SUB: {
+				const double sg = N.op == ADD ? 1 : -1;
+				r.c = v[N.a].c + sg * v[N.b].c; merge_into(r.lin, v[N.a].lin, 1.0, v[N.b].lin, sg); merge_into(r.Q, v[N.a].Q, 1.0, v[N.b].Q, sg);
+				r.g = v[N.a].g + v[N.b].g; post = 1;
+				di = N.op == ADD ? d[N.a] + d[N.b] : d[N.a] - d[N.b];
+				break; }
+			case NEG: qf_scale_into(r, v[N.a], -1.0); r.g = v[N.a].g; di = -d[N.a]; break;
+			case MUL:
+				mul_into(r, v[N.a], v[N.b], N.a == N.b, d[N.a].mag(), d[N.b].mag());
+				di = N.a == N.b ? sqr(d[N.a]) : d[N.a] * d[N.b];
+				break;
+			default: {
+				const QF& x = v[N.a];
+				const Interval& dx = d[N.a];
+				const double l = dx.lb(), h = dx.ub();
+				if (!(std::isfinite(l) && std::isfinite(h))) return false;
+				switch (N.op) {
+				case REC: di = 1.0 / dx; break;
+				case POW: di = pow(dx, (int) N.c); break;
+				case EXP: di = exp(dx); break;
+				case LOG: di = log(dx); break;
+				case SQRT: di = sqrt(dx); break;
+				case SIN: di = sin(dx); break;
+				case COS: di = cos(dx); break;
+				case ABS: di = abs(dx); break;
+				default: di = eval_unary_interval(N.e, dx);
+				}
+				if (di.is_empty() || di.is_unbounded()) return false;
+				if (N.op == IFUN) {
+					// por intervalos: centro y radio a un simbolo nuevo (di contiene f(f_x(x)): no hereda g)
+					double rd; mid_rad(di, r.c, rd); add_err(r, rd);
+				} else if (h - l <= 1e-15 * std::max(1.0, std::fabs(l))) {
+					// dominio casi puntual: constante, con el radio de f(dx) como redondeo
+					mid_rad(di, r.c, r.g);
+				} else {
+					const Lin L = linearize(N.op, l, h, N.c);
+					if (!L.ok) return false;
+					// banda [d1, d2]: centro kap a la constante, radio rho (hacia arriba) a un simbolo nuevo
+					const double kap = 0.5 * (L.d1 + L.d2);
+					const double rho = std::max(L.d2 - kap, kap - L.d1);
+					bool done = false;
+					if (q2_unary_mode() >= 1 && N.op != ABS) done = unary_quad(r, x, N, dx, rho);
+					if (!done) {
+						qf_scale_into(r, x, L.alpha);
+						const Interval K = Interval(L.alpha) * Interval(x.c) + Interval(kap);
+						double gc; mid_rad(K, r.c, gc);
+						r.g = std::fabs(L.alpha) * x.g + gc; post = 2;
+						// Una banda del tamano del redondeo de su propia evaluacion (dominio muy estrecho) no merece un
+						// simbolo, que agrandaria los productos posteriores: su radio se suma a g, que acota lo mismo.
+						if (rho <= 32 * Q2_EPS * (di.mag() + std::fabs(L.alpha) * dx.mag())) r.g += rho;
+						else add_err(r, rho);
+					}
+				}
+			} }
+			// normas del resultado (hacia arriba) y redondeo pendiente
+			double nl = 0, nq = 0;
+			for (size_t q = 0; q < r.lin.size(); q++) nl += std::fabs(r.lin[q].second);
+			for (size_t q = 0; q < r.Q.size(); q++) nq += std::fabs(r.Q[q].second);
+			r.nl = nl; r.nq = nq;
+			if (post == 1) r.g += Q2_EPS * (std::fabs(r.c) + nl + nq);
+			else if (post == 2) r.g += Q2_EPS * (nl + nq) + Q2_ETA * (double) (r.lin.size() + r.Q.size());
+			if (!(std::isfinite(r.c) && std::isfinite(nl + nq + r.g))) return false;
+			double fl, fh; qf_range(r, fl, fh);
+			if (!(std::isfinite(fl) && std::isfinite(fh))) return false;
+			// rango de la forma ensanchado en g: (-fl) + g hacia arriba y negado; fh + g hacia arriba
+			di &= Interval(-((-fl) + r.g), fh + r.g);
+			if (di.is_empty()) return false;
+			d[k] = di;
+		}
+		root_ = T.root;
+		ev = d[T.root];
+		return true;
+	}
+private:
+	int root_ = 0;
+};
+
+// ------------------------------------------------------------------ encierro final del resto
+// homogeneizada de c? no: de r(z) = lin^T z + z^T Q z  (sin constante); devuelve el tamano m+1
+inline int homog(const SV& lin, const SQ& Q, Vec& H) {
+	static thread_local std::vector<int> ids;
+	ids.clear();
+	for (size_t k = 0; k < lin.size(); k++) ids.push_back(lin[k].first);
+	for (size_t k = 0; k < Q.size(); k++) { ids.push_back(qi(Q[k].first)); ids.push_back(qj(Q[k].first)); }
+	std::sort(ids.begin(), ids.end()); ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
+	const int m = (int) ids.size(), s = m + 1;
+	auto ix = [&](int id) { return (int) (std::lower_bound(ids.begin(), ids.end(), id) - ids.begin()); };
+	H.assign(s * s, 0.0);
+	for (size_t k = 0; k < Q.size(); k++) {
+		const int a = ix(qi(Q[k].first)), b = ix(qj(Q[k].first));
+		if (a == b) H[a * s + a] += Q[k].second; else { H[a * s + b] += 0.5 * Q[k].second; H[b * s + a] += 0.5 * Q[k].second; }
+	}
+	for (size_t k = 0; k < lin.size(); k++) { const int a = ix(lin[k].first); H[a * s + m] += 0.5 * lin[k].second; H[m * s + a] += 0.5 * lin[k].second; }
+	return s;
+}
+
+// k-nomial: cota [L, U] de z^T H z en [-1,1]^n (como bound_full del driver de medicion, redondeo hacia +inf)
+// k del k-nomial de q2kn: por omision 3 (en las mediciones en la raiz k >= 4 casi no cambia la cota y la busqueda
+// de cliques crece mucho); se puede cambiar con la variable de entorno Q2_KN_K.
+inline int q2_kn_k() { static int k = getenv("Q2_KN_K") ? std::atoi(getenv("Q2_KN_K")) : 3; return k; }
+
+inline void knomial_interval(const Vec& H0, int n, int k, double& L, double& U) {
+	static thread_local Vec Q, w;
+	static thread_local std::vector<KNomialBlock> blocks;
+	Q = H0; w.assign(n, 2.0); blocks.clear();
+	knomial_rewrite(Q, w, n, k, blocks);
+	const int old = std::fegetround(); std::fesetround(FE_UPWARD);
+	double u = 0, negl = 0;
+	for (size_t b = 0; b < blocks.size(); b++) {
+		double s = 0; for (int i = 0; i < n; i++) s += std::fabs(blocks[b].u[i]);
+		if (blocks[b].c > 0) u += s * s; else negl += s * s;
+	}
+	for (int i = 0; i < n; i++) for (int j = i; j < n; j++) {
+		const double q = 0.5 * (H0[i * n + j] + H0[j * n + i]);
+		double tu = 0, nt = 0;
+		for (size_t b = 0; b < blocks.size(); b++) if (blocks[b].u[i] != 0 && blocks[b].u[j] != 0) {
+			const double si = blocks[b].c * blocks[b].u[i]; tu += si * blocks[b].u[j]; nt += (-si) * blocks[b].u[j]; }
+		const double rup = q + nt, rlo = -(tu - q);
+		if (i == j) { if (rup > 0) u += rup; if (rlo < 0) negl += -rlo; }
+		else { const double m2 = 2.0 * std::max(std::fabs(rlo), std::fabs(rup)); u += m2; negl += m2; }
+	}
+	std::fesetround(old);
+	L = -negl; U = u;
+}
+
+// cota [L, U] del resto r(z) = sum_{simbolos e >= nvar} a_e z_e + z^T Q z (la parte lineal en las variables queda
+// fuera; tampoco incluye F.g). Rigurosa con FB_TT y FB_KN: el rango termino a termino va redondeado hacia fuera y
+// knomial_interval recalcula el residuo a partir de H y de los bloques con redondeo hacia +inf (esquema del parche
+// 0013), para bloques cualesquiera. Con FB_PC y FB_FULL (prodk.h, en dobles) NO es rigurosa: conserva un margen
+// heuristico.
+inline void remainder_bound(const QF& F, int nvar, FinalBound fb, double& L, double& U) {
+	static thread_local QF R; static thread_local Vec H;
+	const RoundUp round_up;
+	R.c = 0; R.Q = F.Q; R.lin.clear();
+	for (size_t k = 0; k < F.lin.size(); k++) if (F.lin[k].first >= nvar) R.lin.push_back(F.lin[k]);
+	qf_range(R, L, U, false);
+	if (fb == FB_TT || R.Q.empty()) return;
+	const int s = homog(R.lin, R.Q, H);
+	double l2, u2, slack;
+	if (fb == FB_KN) {
+		knomial_interval(H, s, q2_kn_k(), l2, u2);
+		// las mitades de homog son exactas salvo en subnormales: a lo mas eta por entrada
+		slack = Q2_ETA * ((double) s * (double) s);
+	} else {
+		const prodk::Result res = prodk::prodk_interval(H, s, true, fb == FB_FULL ? 40 : 0, 12);
+		l2 = res.L; u2 = res.U;
+		slack = QUAD2_MARGIN * (lin_abs(R) + q_abs(R) + std::fabs(l2) + std::fabs(u2)) + 1e-300;
+	}
+	l2 = -((-l2) + slack); u2 = u2 + slack;
+	L = std::max(L, l2); U = std::min(U, u2);
+}
+
+} // namespace quad2
+} // namespace ibex
+
+#endif
