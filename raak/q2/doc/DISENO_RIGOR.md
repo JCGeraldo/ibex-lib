@@ -251,10 +251,21 @@ y `q2kn`): media geométrica 1,04 frente al binario sin modificar, entre 0,95 y 
 con muchos logaritmos (tres evaluaciones de intervalos por función en vez de tres llamadas a la biblioteca
 matemática).
 
+### Barrido del 2 de diciembre
+
+221 problemas de optimización (30 s, 300 s y cinco semillas) y 17 sistemas (120 s y 900 s), en
+`raak/results/26-rigor-q2/`:
+
+- ninguna inconsistencia de óptimos, mismo estado y mismas soluciones en los 17 sistemas;
+- celdas rigurosa / sin modificar: 0,97 a 1,02 según la corrida, 1,00 quitando las instancias bimodales;
+- las diferencias grandes en instancias sueltas son ruido: la holgura de la fila nunca es mayor en la versión
+  rigurosa, y una holgura artificial de 10⁻¹³ a 10⁻⁹ mueve las celdas sin tendencia;
+- tiempo por celda 1,06 (1,02 en formas cuadráticas, 1,04 en Ibex, 1,06 a 1,11 en las sintéticas).
+
 ### Pendiente y notas
 
 - Cierres `q2pc` y `q2full` (sección 8).
-- Barridos completos: lo anterior son pruebas ligeras sobre 12 instancias.
+- Barrido con límites largos (1800 s) y con `q2pc`, cuando su cierre sea riguroso.
 - Revisar el costo en las funciones (reutilizar el intervalo del nodo para los extremos de la banda).
 - La cota del producto supone que cada clave de la parte cuadrática recibe a lo más cuatro productos; vale
   porque los índices de una parte lineal no se repiten.

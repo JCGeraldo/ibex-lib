@@ -1,0 +1,7 @@
+# etiqueta  ejecutable  aritmetica   (ref = binario del commit de origen 13898ab2; rig = version rigurosa, fda6297c)
+af2       /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexopt-raak  af2
+sh        /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexopt-raak  sh
+q2_ref    /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexopt-raak  q2
+q2_rig    /home/jgera/ibex-local/results/q2-rigor-20261202/bin/rig/ibexopt-raak  q2
+q2kn_ref  /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexopt-raak  q2kn
+q2kn_rig  /home/jgera/ibex-local/results/q2-rigor-20261202/bin/rig/ibexopt-raak  q2kn

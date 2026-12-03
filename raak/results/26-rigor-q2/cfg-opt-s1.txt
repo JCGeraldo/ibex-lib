@@ -1,0 +1,4 @@
+q2_ref    /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexopt-raak  q2  --seed=1
+q2_rig    /home/jgera/ibex-local/results/q2-rigor-20261202/bin/rig/ibexopt-raak  q2  --seed=1
+q2kn_ref  /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexopt-raak  q2kn  --seed=1
+q2kn_rig  /home/jgera/ibex-local/results/q2-rigor-20261202/bin/rig/ibexopt-raak  q2kn  --seed=1

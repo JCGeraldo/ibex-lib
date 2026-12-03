@@ -1,0 +1,9 @@
+fecha: 2026-12-02 02:15:02
+repo: fda6297caabf7730b72e218fa368cccaa6342269 (rama raak-experimentos)
+origen sin modificar: rilianx/raa-affine-arithmetic 13898ab2
+e8a546804fa9c3f9a6116b3af14a10ba  bin/ref/ibexopt-raak
+c971a74df32b89b12e4f4a4098f88d14  bin/ref/ibexsolve-raak
+a4690a706568a1f2ddded2f7e2cb9a50  bin/rig/ibexopt-raak
+66bdc3c5cc606143d557c4789930ec66  bin/rig/ibexsolve-raak
+nproc 12
+6.18.33.1-microsoft-standard-WSL2
