@@ -1,0 +1,15 @@
+barrido: 1530 corridas, 1489 sin fallas, 0 con fallas, 41 sin terminar en 120 s (detalle en /home/jgera/ibex-q2/prueba_contencion_pc.txt)
+funciones fb=0: RESULTADO: sin fallas
+funciones fb=1: RESULTADO: sin fallas
+funciones fb=2: RESULTADO: sin fallas
+funciones fb=3: RESULTADO: sin fallas
+control 1 (debe decir CON FALLAS): RESULTADO: CON FALLAS
+control 2 (debe decir CON FALLAS): RESULTADO: CON FALLAS
+cierre aleatorio fb=2: RESULTADO: sin fallas
+cierre aleatorio fb=3: RESULTADO: sin fallas
+control del cierre (debe decir CON FALLAS): RESULTADO: CON FALLAS
+TODO BIEN
+
+real	14m53.967s
+user	107m20.786s
+sys	0m16.669s

@@ -1,6 +1,6 @@
 # Rigor en punto flotante de las formas de grado 2: diseño
 
-1 de diciembre de 2026. Describe cómo se reemplaza el margen heurístico de 10⁻¹³ (`QUAD2_MARGIN`) por cotas
+1 de diciembre de 2026 (cierre por bloques producto: 3 de diciembre). Describe cómo se reemplaza el margen heurístico de 10⁻¹³ (`QUAD2_MARGIN`) por cotas
 demostrables del redondeo en `src/ibex_Quad2.h` y `src/ibex_LinearizerQuad2.h`. El estado de la implementación
 y las pruebas están al final.
 
@@ -173,14 +173,52 @@ que con los demás linearizadores.
 - **k-nomial (`q2kn`).** `knomial_interval` ya recalcula el residuo a partir de la matriz y de los bloques con
   redondeo hacia arriba (esquema del parche 0013), y la cota vale para bloques cualesquiera. La matriz
   homogeneizada se arma con mitades exactas; se agrega η por entrada para cubrir el caso subnormal.
-- **Bloques producto (`q2pc`, `q2full`).** `prodk.h` trabaja en dobles sin redondeo dirigido. **Queda para una
-  segunda etapa.** Mientras tanto conserva un margen heurístico sobre su cota y no es riguroso.
+- **Bloques producto (`q2pc`, `q2full`).** Ver la sección 8.1.
+
+### 8.1 Bloques producto (3 de diciembre de 2026)
+
+`prodk.h` busca, en dobles y sin redondeo dirigido, bloques (u_p, v_p) con soporte de a lo más 12 símbolos, y
+acota
+
+    zᵀHz = Σ_p (u_pᵀz)(v_pᵀz) + zᵀRz,   R = H − Σ_p ½(u_p v_pᵀ + v_p u_pᵀ).
+
+Si R se **define** por esa resta como matriz de números reales, la identidad vale para bloques cualesquiera. La
+búsqueda decide solo qué bloques se usan, así que queda como está. Lo que pasa a ser riguroso es lo que se
+calcula a partir de los bloques que entrega:
+
+1. **Bloques.** `prodk_interval` devuelve los bloques extraídos (soporte, u, v). Un bloque con algún
+   coeficiente no finito se descarta.
+2. **Residuo.** Cada entrada de R se encierra entre una cota superior y una inferior, acumuladas hacia arriba
+   (la inferior, negada): para i ≤ j del soporte, ½(u_i v_j + v_i u_j) se acota por arriba con los productos
+   redondeados hacia arriba, y por abajo con los productos de −u_i y −v_i. Es el esquema del cierre k-nomial.
+   La diagonal aporta [mín(R_ii, 0), máx(R_ii, 0)] y cada par fuera de la diagonal ±2 máx(|R_ij|) con sus dos
+   cotas.
+3. **Rango de cada bloque.** El rango exacto de (uᵀz)(vᵀz) es el de x·y sobre el zonotopo plano de generadores
+   (u_i, v_i), y se alcanza en su borde. Se usa `shifted_product_range` del parche 0016: recorre el borde con
+   los vértices en intervalos y en cada arista incluye los dos extremos y el punto estacionario. El recorrido
+   es el borde solo si los generadores están ordenados por ángulo sin error; el orden usa el predicado de
+   `ibex_ExactMultFast.h` (filtro en dobles y, si el signo es dudoso, el producto cruz en precisión cuádruple,
+   donde es exacto).
+4. **Suma.** Los extremos superiores se suman hacia arriba y los inferiores negados. Se agrega η por entrada de
+   H por las mitades de la matriz homogeneizada, como en el k-nomial. Desaparece el margen de 10⁻¹³.
+
+El resultado se intersecta con el rango término a término, como hoy. El costo adicional es un recorrido con
+intervalos por bloque extraído; la búsqueda evalúa muchos más candidatos de los que extrae.
+
+**Verificación propia** (`tests/test_q2_cierre.cpp`): sobre las matrices H que aparecen al evaluar las
+restricciones y sobre matrices aleatorias,
+
+- referencia en precisión cuádruple de la misma expresión (rangos de los bloques con el recorrido exacto más
+  el residuo): la cota rigurosa debe contenerla, y la diferencia mide cuánto se pierde;
+- puntos z de [−1, 1]ᵐ evaluados en precisión cuádruple: zᵀHz debe estar en la cota (detecta errores de
+  índices o de factores, independientes del redondeo);
+- control: la cota en dobles de `prodk_interval`, sin margen, debe quedar por dentro de la referencia en una
+  fracción apreciable de los casos.
 
 ## 9. Fuera de alcance
 
 - La aproximación cuadrática de funciones (`Q2_UNARY=quad|quadmuestreo`), apagada por omisión y documentada
   como resultado negativo. Sigue sin ser rigurosa.
-- Los cierres `q2pc` y `q2full` (sección 8).
 - Desbordamientos: si algún coeficiente, norma o g deja de ser finito, la restricción no aporta fila en esa
   caja, como hoy.
 
@@ -202,7 +240,8 @@ que con los demás linearizadores.
 
 ## 11. Estado (1 de diciembre de 2026)
 
-Implementadas las secciones 3 a 8, salvo los cierres por bloques producto. Sin confirmar en git.
+Implementadas las secciones 3 a 8 el 1 de diciembre, salvo los cierres por bloques producto, que se agregaron
+el 3 de diciembre (sección 8.1; resultados más abajo).
 
 | Archivo | Cambio |
 |---|---|
@@ -211,6 +250,9 @@ Implementadas las secciones 3 a 8, salvo los cierres por bloques producto. Sin c
 | `tests/test_q2_contencion.cpp`, `tests/q2_funciones.bch` | prueba nueva y un sistema artificial que ejercita todas las funciones |
 | `tests/test_q2_validez.cpp`, `tests/test_q2_ancho.cpp` | adaptadas; la de validez ya no usa margen |
 | `scripts/prueba_contencion.sh` | repite las pruebas de contención |
+| `src/prodk.h` (3 de diciembre) | la búsqueda entrega los bloques extraídos |
+| `src/ibex_Quad2.h` (3 de diciembre) | `product_blocks_bound`: residuo y rangos de los bloques hacia fuera; cierre sin margen para `q2pc` y `q2full` |
+| `tests/test_q2_cierre.cpp` (3 de diciembre) | cota de los bloques frente a su referencia en precisión cuádruple |
 
 ### Pruebas ligeras
 
@@ -262,10 +304,27 @@ matemática).
   rigurosa, y una holgura artificial de 10⁻¹³ a 10⁻⁹ mueve las celdas sin tendencia;
 - tiempo por celda 1,06 (1,02 en formas cuadráticas, 1,04 en Ibex, 1,06 a 1,11 en las sintéticas).
 
+### Cierre por bloques producto (3 de diciembre)
+
+Sección 8.1 implementada; resultados en `raak/results/27-rigor-q2pc/`:
+
+- `test_q2_cierre` sobre 40 000 matrices aleatorias y 259 000 matrices de 299 sistemas, con pares y con
+  triples: la cota rigurosa contiene siempre a la referencia en precisión cuádruple y la excede en a lo más
+  8·10⁻¹⁴ de su ancho; ningún punto evaluado queda fuera. Control: la cota en dobles sin margen queda por
+  dentro de la referencia en el 46 % de las matrices aleatorias;
+- contención nodo por nodo con la fila cerrada por bloques: 128 millones de comprobaciones y 2,6 millones de
+  filas, ninguna falla;
+- frente al binario sin modificar (221 problemas a 30 s, 17 sistemas a 120 s): ninguna inconsistencia de
+  óptimos, mismo estado y soluciones en los sistemas, celdas 1,008 (`q2pc`) y 1,004 (`q2full`), tiempo por
+  celda 1,05 y 1,02;
+- entre cierres, a 30 s: `q2kn` resuelve 187 de 221, `q2pc` 182 y `q2full` 171; `q2pc` cuesta 1,6 veces `q2kn`
+  por celda.
+
 ### Pendiente y notas
 
-- Cierres `q2pc` y `q2full` (sección 8).
-- Barrido con límites largos (1800 s) y con `q2pc`, cuando su cierre sea riguroso.
+- Barrido con límites largos (1800 s) con los cuatro cierres.
+- Abaratar `q2pc`: la búsqueda de bloques, no el cierre riguroso, es lo que cuesta.
 - Revisar el costo en las funciones (reutilizar el intervalo del nodo para los extremos de la banda).
 - La cota del producto supone que cada clave de la parte cuadrática recibe a lo más cuatro productos; vale
   porque los índices de una parte lineal no se repiten.
+- `Q2_UNARY` (aproximación cuadrática de funciones, apagada por omisión) sigue sin ser rigurosa.

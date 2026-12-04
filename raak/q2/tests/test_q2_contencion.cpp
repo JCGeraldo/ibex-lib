@@ -12,7 +12,7 @@
 //        a la magnitud de los terminos (el redondeo en dobles es del orden de 2^-52).
 //
 // Uso: test_q2_contencion <sistema.bch> [cajas=200] [puntos por caja=20] [fb=0] [ext=0|1] [control=0|1|2] [semilla=1]
-//   fb       encierro final de la fila: 0 termino a termino, 1 k-nomial, 2 bloques producto (no riguroso)
+//   fb       encierro final de la fila: 0 termino a termino, 1 k-nomial, 2 bloques producto, 3 bloques con triples
 //   ext=1    sistema extendido de ibexopt (objetivo como restriccion)
 //   control  0 prueba normal; 1 toma g = 0; 2 reduce los simbolos de error a [-0.9, 0.9]. Con 1 y 2 la prueba
 //            DEBE encontrar fallas: es el control de que detecta una cota insuficiente.

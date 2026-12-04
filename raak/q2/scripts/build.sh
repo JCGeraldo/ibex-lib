@@ -71,7 +71,7 @@ fi
 # 4. pruebas
 if has tests; then
   export PKG_CONFIG_PATH="$PREFIX/share/pkgconfig:$PREFIX/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
-  for t in affine_containment_check bench_mult test_q2_validez test_q2_ancho test_q2_contencion; do
+  for t in affine_containment_check bench_mult test_q2_validez test_q2_ancho test_q2_contencion test_q2_cierre; do
     g++ -std=gnu++11 -O2 -msse3 -frounding-math -I"$Q2/src" "$Q2/tests/$t.cpp" $(pkg-config --cflags ibex-affine ibex) \
         -o "$ROOT/$t" $(pkg-config --libs ibex-affine ibex)
   done

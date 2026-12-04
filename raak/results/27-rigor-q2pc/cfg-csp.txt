@@ -1,0 +1,6 @@
+# etiqueta  ejecutable  aritmetica   (ref = binario del commit de origen 13898ab2; rig = version rigurosa con el cierre por bloques, sin commit aun)
+q2kn_rig    /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexsolve-raak  q2kn
+q2pc_ref    /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexsolve-raak  q2pc
+q2pc_rig    /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexsolve-raak  q2pc
+q2full_ref  /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexsolve-raak  q2full
+q2full_rig  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexsolve-raak  q2full

@@ -16,9 +16,10 @@
 //
 // Sin reservas de memoria en el bucle: los soportes tienen a lo mas MAXS = 12 simbolos y se usan arreglos fijos.
 //
-// Nota de rigor: version para medir precision y costo, sin redondeo dirigido. Para Ibex vale el esquema de
-// knomial_quad_bound (parches 0012-0013): la cota es valida para bloques cualesquiera, asi que basta recalcular
-// el residuo R y los rangos SH con aritmetica de intervalos al final.
+// Nota de rigor: todo este archivo trabaja en dobles sin redondeo dirigido, y la cota [L, U] que devuelve
+// prodk_interval NO es rigurosa. La cota es valida para bloques cualesquiera, asi que el llamador que necesita
+// rigor pide los bloques extraidos (parametro blocks) y recalcula con ellos el residuo y los rangos SH con redondeo
+// hacia fuera: quad2::product_blocks_bound en ibex_Quad2.h (doc/DISENO_RIGOR.md, seccion 8.1).
 #pragma once
 #include <algorithm>
 #include <cmath>
@@ -31,6 +32,7 @@ typedef std::vector<double> Vec;
 static const int MAXS = 12;
 
 struct Pair { int s; double u[MAXS], v[MAXS]; };   // coordenadas locales del soporte
+struct Block { int s; int S[MAXS]; double u[MAXS], v[MAXS]; };   // bloque extraido: soporte S (indices crecientes) y (u, v)
 
 // ---------------------------------------------------------------- SH
 inline void sh_range(const double* u0, const double* v0, int n, double& lo, double& hi) {
@@ -182,7 +184,9 @@ inline double best_on(const Vec& R, int m, const int* S, int s, Pair& best) {
 // ---------------------------------------------------------------- reduccion
 struct Result { double L, U; int blocks; };
 
-inline Result prodk_interval(const Vec& H, int m, bool lazy = true, int max_triples_m = 40, int full_max = MAXS) {
+inline Result prodk_interval(const Vec& H, int m, bool lazy = true, int max_triples_m = 40, int full_max = MAXS,
+                             std::vector<Block>* blocks = NULL) {
+	if (blocks) blocks->clear();
 	Vec R = H;
 	auto nz = [&](int i, int j) { return H[i * m + j] != 0.0; };
 	// soportes en un arreglo plano: inicio y tamano de cada uno
@@ -230,6 +234,11 @@ inline Result prodk_interval(const Vec& H, int m, bool lazy = true, int max_trip
 		for (int i = 0; i < ss; i++) for (int j = 0; j < ss; j++)
 			R[S[i] * m + S[j]] -= 0.5 * (p.u[i] * p.v[j] + p.v[i] * p.u[j]);
 		double lo, hi; sh_range(p, lo, hi); Lsh += lo; Ush += hi; nblocks++;
+		if (blocks) {
+			Block b; b.s = ss;
+			for (int i = 0; i < ss; i++) { b.S[i] = S[i]; b.u[i] = p.u[i]; b.v[i] = p.v[i]; }
+			blocks->push_back(b);
+		}
 		for (int i = 0; i < ss; i++) for (int t : by_var[S[i]]) if (mark[t] != it) {
 			mark[t] = it; ver[t]++;
 			if (!lazy) push(t);

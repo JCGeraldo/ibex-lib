@@ -20,8 +20,8 @@ licencia (MIT) en [`LICENSE-origen`](LICENSE-origen). Los archivos están tal cu
 | `src/` | `ibex_Quad2.h` (formas, evaluación y cierres), `ibex_LinearizerQuad2.h` (fila del LP), `prodk.h` (bloques producto), `ibex_LinearizerCount.h` (contador de llamadas y filas) |
 | `cli/` | Fuentes de `ibexopt-raak` e `ibexsolve-raak`: las de `raak/cli` más `--arith=sh\|exact\|q2\|q2kn\|q2pc\|q2full` y `--ctc=default-xn+affine`. `raak/cli` queda como estaba, para reconstruir los binarios del parche 0015. |
 | `patches/` | `0016` y `0017` (multiplicación exacta en ibex-affine), `0018` (optimizaciones de SoPlex en ibex-lib) y `soplex-4.0.2.timer.patch` |
-| `tests/` | `test_q2_contencion` (nueva), `test_q2_validez`, `test_q2_ancho`, `affine_containment_check`, `bench_mult` |
-| `scripts/` | `build.sh`, `prueba_contencion.sh`, barridos (`barrido_opt.py`, `barrido_solve.py`) y sus resúmenes |
+| `tests/` | `test_q2_contencion` y `test_q2_cierre` (nuevas), `test_q2_validez`, `test_q2_ancho`, `affine_containment_check`, `bench_mult` |
+| `scripts/` | `build.sh`, `prueba_contencion.sh`, barridos (`barrido_cfg.py`, `barrido_opt.py`, `barrido_solve.py`) y sus resúmenes |
 | `instancias/fqf/` | 163 formas cuadráticas generadas con `instancias/gen_fqf.py` |
 | `referencia/` | Resultados publicados en el repositorio de origen (SoPlex, 30 s y 120 s), para comprobar una compilación |
 
@@ -38,7 +38,7 @@ parche 0015 con los que se hicieron los experimentos de `results/24-final-0015`.
 ## Cambios respecto del origen
 
 - `scripts/build.sh`: toma ibex-lib y los parches de este repo en vez de clonarlos, compila por etapas, usa
-  `~/ibex-q2` por omisión y compila también las dos pruebas de `q2`.
+  `~/ibex-q2` por omisión y compila también las pruebas de `q2`.
 - `patches/soplex-4.0.2.timer.patch`: el parche 0018 hace que CMake lo aplique pero no lo incluye; sin él la
   compilación con SoPlex falla. Viene de `ibex-team/ibex-lib`, commit `2db5d751`.
 - No se copiaron `bench_q2.sh` ni `barrido_soplex.sh`, que tienen rutas fijas de otra máquina.
@@ -51,6 +51,7 @@ cotas demostrables: cada forma lleva una cota g de su redondeo acumulado, las ba
 calculan con intervalos y la fila del LP no usa márgenes. Diseño, estado y resultados de las pruebas en
 [`doc/DISENO_RIGOR.md`](doc/DISENO_RIGOR.md).
 
-- Rigurosos: `q2` y `q2kn`.
-- Pendientes: `q2pc` y `q2full`, que conservan un margen heurístico en su cierre.
-- Pruebas: `bash raak/q2/scripts/prueba_contencion.sh` (unos 5 minutos con 8 procesos).
+- Rigurosos los cuatro cierres: `q2`, `q2kn`, `q2pc` y `q2full`. En los dos últimos la búsqueda de bloques sigue
+  en dobles; lo riguroso es la cota que se calcula con los bloques que entrega.
+- Sin rigor queda solo la aproximación cuadrática de funciones (`Q2_UNARY`), apagada por omisión.
+- Pruebas: `bash raak/q2/scripts/prueba_contencion.sh` (unos 15 minutos con 8 procesos).

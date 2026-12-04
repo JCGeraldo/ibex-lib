@@ -1,0 +1,9 @@
+fecha: 2026-12-03 02:27:41
+repo: 1c878e96a812a8eab070bea0ac6a0d8b0e126da4 (rama raak-experimentos) + cambios sin commit de raak/q2 (cierre por bloques riguroso)
+origen sin modificar: rilianx/raa-affine-arithmetic 13898ab2
+e8a546804fa9c3f9a6116b3af14a10ba  /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexopt-raak
+c971a74df32b89b12e4f4a4098f88d14  /home/jgera/ibex-local/results/q2-rigor-20261202/bin/ref/ibexsolve-raak
+55a63d8dad6c3ef74119200fe136b4ea  bin/rig/ibexopt-raak
+284b80db181d09368268a5b1c40910f7  bin/rig/ibexsolve-raak
+nproc 12
+6.18.33.1-microsoft-standard-WSL2

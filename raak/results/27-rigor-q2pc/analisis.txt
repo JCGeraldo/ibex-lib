@@ -1,0 +1,67 @@
+===== Optimizacion, 30 s (221 instancias)
+resueltas: q2kn_rig 187, q2pc_ref 183, q2pc_rig 182, q2full_ref 171, q2full_rig 171
+con ERROR: ['like', 'like-1']
+inconsistencias de optimo entre las cinco configuraciones: 0 []
+q2pc_rig / q2pc_ref: ambas 182, mismas celdas 86, solo q2pc_ref ['synq_n10_d90_pos_normal_s3'], solo q2pc_rig []
+   TODAS  n=182 celdas 1.008 (min 0.55 max 2.55) tiempo 1.040 | >=1 s: n=64 celdas 0.990 tiempo 1.041 tiempo/celda 1.051
+   fqf    n= 35 celdas 1.002 (min 1.00 max 1.07) tiempo 0.996 | >=1 s: n=8 celdas 1.000 tiempo 1.030 tiempo/celda 1.030
+   ibex   n= 28 celdas 1.021 (min 0.58 max 2.55) tiempo 1.043 | >=1 s: n=19 celdas 0.981 tiempo 1.012 tiempo/celda 1.032
+   synl   n= 24 celdas 0.992 (min 0.75 max 1.77) tiempo 1.029 | >=1 s: n=5 celdas 1.012 tiempo 1.055 tiempo/celda 1.043
+   synq   n= 76 celdas 1.016 (min 0.55 max 2.33) tiempo 1.070 | >=1 s: n=25 celdas 0.999 tiempo 1.070 tiempo/celda 1.072
+   synt   n= 19 celdas 0.992 (min 0.86 max 1.14) tiempo 1.016 | >=1 s: n=7 celdas 0.961 tiempo 1.017 tiempo/celda 1.058
+   mayores diferencias de celdas: [('ex5_2_2_case3', 22, 56), ('synq_n05_d50_posneg_normal_s1', 6, 14), ('synq_n05_d50_pos_weak_s2', 22, 12), ('synl_n05_d50_s3', 26, 46), ('alkyl', 24336, 14066), ('alkylbis', 8106, 11988)]
+q2full_rig / q2full_ref: ambas 171, mismas celdas 85, solo q2full_ref [], solo q2full_rig []
+   TODAS  n=171 celdas 1.004 (min 0.43 max 2.55) tiempo 1.014 | >=1 s: n=68 celdas 1.007 tiempo 1.027 tiempo/celda 1.020
+   fqf    n= 35 celdas 1.002 (min 1.00 max 1.07) tiempo 1.038 | >=1 s: n=9 celdas 1.000 tiempo 1.048 tiempo/celda 1.048
+   ibex   n= 28 celdas 1.040 (min 0.72 max 2.55) tiempo 1.017 | >=1 s: n=20 celdas 1.007 tiempo 1.014 tiempo/celda 1.007
+   synl   n= 20 celdas 1.012 (min 0.85 max 1.31) tiempo 0.978 | >=1 s: n=7 celdas 1.025 tiempo 1.036 tiempo/celda 1.011
+   synq   n= 74 celdas 0.987 (min 0.43 max 1.72) tiempo 1.003 | >=1 s: n=28 celdas 1.001 tiempo 1.028 tiempo/celda 1.028
+   synt   n= 14 celdas 1.015 (min 0.97 max 1.11) tiempo 1.056 | >=1 s: n=4 celdas 1.033 tiempo 1.020 tiempo/celda 0.987
+   mayores diferencias de celdas: [('ex5_2_2_case3', 22, 56), ('alkyl', 1196, 2812), ('synq_n05_d50_posneg_normal_s1', 14, 6), ('synq_n10_d50_posneg_normal_s3', 282, 486), ('synq_n05_d50_pos_weak_s2', 20, 12), ('alkylbis', 15620, 11292)]
+
+===== Entre cierres (version rigurosa)
+q2pc_rig / q2kn_rig: ambas 181, mismas celdas 48, solo q2kn_rig ['bearing', 'ex8_4_4bis', 'fqf_n20_d010_pos_s3', 'synq_n10_d90_pos_normal_s2', 'synq_n10_d90_pos_normal_s3', 'synt_n08_d90_s3'], solo q2pc_rig ['fqf_n20_d010_pos_s1']
+   TODAS  n=181 celdas 1.008 (min 0.23 max 242.52) tiempo 1.477 | >=1 s: n=42 celdas 1.010 tiempo 1.629 tiempo/celda 1.614
+   fqf    n= 34 celdas 0.914 (min 0.23 max 1.85) tiempo 0.994 | >=1 s: n=6 celdas 1.074 tiempo 1.274 tiempo/celda 1.187
+   ibex   n= 28 celdas 1.407 (min 0.83 max 242.52) tiempo 1.797 | >=1 s: n=14 celdas 0.978 tiempo 1.227 tiempo/celda 1.255
+   synl   n= 24 celdas 0.967 (min 0.62 max 1.53) tiempo 1.488 | >=1 s: n=5 celdas 1.084 tiempo 1.508 tiempo/celda 1.391
+   synq   n= 76 celdas 0.951 (min 0.46 max 2.33) tiempo 1.679 | >=1 s: n=10 celdas 1.014 tiempo 3.169 tiempo/celda 3.125
+   synt   n= 19 celdas 0.978 (min 0.84 max 1.08) tiempo 1.333 | >=1 s: n=7 celdas 0.965 tiempo 1.449 tiempo/celda 1.502
+   mayores diferencias de celdas: [('alkyl', 58, 14066), ('alkylbis', 90, 11988), ('fqf_n20_d010_mixta_s2', 1154, 266), ('fqf_n10_d100_mixta_s1', 1032, 440), ('synq_n05_d50_posneg_normal_s1', 6, 14), ('synq_n03_d90_pos_normal_s3', 20, 44)]
+q2full_rig / q2kn_rig: ambas 170, mismas celdas 45, solo q2kn_rig ['bearing', 'ex8_4_4bis', 'fqf_n20_d010_pos_s3', 'synl_n10_d50_s2', 'synl_n10_d90_s1', 'synl_n10_d90_s2', 'synl_n10_d90_s3', 'synq_n10_d90_pos_normal_s1', 'synq_n10_d90_pos_normal_s2', 'synq_n10_d90_pos_normal_s3', 'synq_n10_d90_posneg_normal_s1', 'synt_n08_d50_s3', 'synt_n08_d90_s1', 'synt_n08_d90_s2', 'synt_n08_d90_s3', 'synt_n10_d50_s1', 'synt_n10_d50_s2'], solo q2full_rig ['fqf_n20_d010_pos_s1']
+   TODAS  n=170 celdas 0.907 (min 0.23 max 125.47) tiempo 2.383 | >=1 s: n=31 celdas 0.832 tiempo 3.419 tiempo/celda 4.109
+   fqf    n= 34 celdas 0.804 (min 0.23 max 1.36) tiempo 1.306 | >=1 s: n=6 celdas 0.826 tiempo 2.405 tiempo/celda 2.912
+   ibex   n= 28 celdas 1.306 (min 0.72 max 125.47) tiempo 2.476 | >=1 s: n=14 celdas 0.957 tiempo 2.249 tiempo/celda 2.350
+   synl   n= 20 celdas 0.953 (min 0.62 max 1.59) tiempo 5.133 | >=1 s: n=1 celdas 0.939 tiempo 17.750 tiempo/celda 18.895
+   synq   n= 74 celdas 0.831 (min 0.42 max 2.20) tiempo 2.298 | >=1 s: n=8 celdas 0.673 tiempo 4.991 tiempo/celda 7.419
+   synt   n= 14 celdas 0.869 (min 0.46 max 1.11) tiempo 3.856 | >=1 s: n=2 celdas 0.704 tiempo 17.830 tiempo/celda 25.323
+   mayores diferencias de celdas: [('alkylbis', 90, 11292), ('alkyl', 58, 2812), ('fqf_n20_d010_mixta_s2', 1154, 270), ('fqf_n10_d100_cero_s2', 730, 268), ('fqf_n10_d100_mixta_s1', 1032, 380), ('synq_n10_d50_pos_normal_s2', 422, 176)]
+q2full_rig / q2pc_rig: ambas 171, mismas celdas 68, solo q2pc_rig ['synl_n10_d50_s2', 'synl_n10_d90_s1', 'synl_n10_d90_s2', 'synl_n10_d90_s3', 'synq_n10_d90_pos_normal_s1', 'synq_n10_d90_posneg_normal_s1', 'synt_n08_d50_s3', 'synt_n08_d90_s1', 'synt_n08_d90_s2', 'synt_n10_d50_s1', 'synt_n10_d50_s2'], solo q2full_rig []
+   TODAS  n=171 celdas 0.901 (min 0.20 max 1.50) tiempo 1.633 | >=1 s: n=54 celdas 0.805 tiempo 1.909 tiempo/celda 2.370
+   fqf    n= 35 celdas 0.875 (min 0.35 max 1.02) tiempo 1.301 | >=1 s: n=8 celdas 0.768 tiempo 1.555 tiempo/celda 2.024
+   ibex   n= 28 celdas 0.928 (min 0.20 max 1.19) tiempo 1.378 | >=1 s: n=19 celdas 0.893 tiempo 1.505 tiempo/celda 1.686
+   synl   n= 20 celdas 1.013 (min 0.70 max 1.50) tiempo 3.478 | >=1 s: n=1 celdas 0.964 tiempo 13.236 tiempo/celda 13.724
+   synq   n= 74 celdas 0.878 (min 0.35 max 1.49) tiempo 1.410 | >=1 s: n=24 celdas 0.753 tiempo 1.943 tiempo/celda 2.579
+   synt   n= 14 celdas 0.887 (min 0.49 max 1.11) tiempo 2.993 | >=1 s: n=2 celdas 0.744 tiempo 12.659 tiempo/celda 17.009
+   mayores diferencias de celdas: [('alkyl', 14066, 2812), ('fqf_n10_d100_cero_s2', 768, 268), ('synq_n10_d50_pos_normal_s2', 504, 176), ('synq_n10_d50_posneg_normal_s2', 1144, 446), ('synq_n05_d50_posneg_normal_s1', 14, 6), ('synq_n08_d90_pos_normal_s2', 1136, 506)]
+
+===== Sistemas, 120 s (17)
+  q2pc_rig / q2pc_ref: mismo estado 17/17; terminan ambas 11, mismas soluciones 11; celdas 0.9998 (min 0.999 max 1.000); tiempo/celda (>=1 s, n=9) 1.005
+  q2full_rig / q2full_ref: mismo estado 17/17; terminan ambas 11, mismas soluciones 11; celdas 1.0002 (min 1.000 max 1.001); tiempo/celda (>=1 s, n=9) 1.011
+     Dietmaier      q2kn_rig:NOT_/35031/54 q2pc_ref:TIME/31343/41 q2pc_rig:TIME/31641/41 q2full_ref:TIME/30247/46 q2full_rig:TIME/32281/49
+     Directkin      q2kn_rig:SUCC/1049/2 q2pc_ref:SUCC/1155/2 q2pc_rig:SUCC/1155/2 q2full_ref:SUCC/1027/2 q2full_rig:SUCC/1027/2
+     Neveu1         q2kn_rig:SUCC/277/128 q2pc_ref:SUCC/277/128 q2pc_rig:SUCC/277/128 q2full_ref:SUCC/277/128 q2full_rig:SUCC/277/128
+     Pramanik       q2kn_rig:SUCC/1087/2 q2pc_ref:SUCC/1215/2 q2pc_rig:SUCC/1215/2 q2full_ref:SUCC/1215/2 q2full_rig:SUCC/1215/2
+     Trigexp2-11    q2kn_rig:INFE/4835/0 q2pc_ref:INFE/4825/0 q2pc_rig:INFE/4825/0 q2full_ref:INFE/4821/0 q2full_rig:INFE/4819/0
+     Trigexp2-13    q2kn_rig:INFE/8305/0 q2pc_ref:INFE/8277/0 q2pc_rig:INFE/8273/0 q2full_ref:INFE/8279/0 q2full_rig:INFE/8277/0
+     Trigexp2-13sp  q2kn_rig:INFE/1/0 q2pc_ref:INFE/1/0 q2pc_rig:INFE/1/0 q2full_ref:INFE/1/0 q2full_rig:INFE/1/0
+     Trigexp2-15    q2kn_rig:INFE/13661/0 q2pc_ref:INFE/13685/0 q2pc_rig:INFE/13677/0 q2full_ref:INFE/13593/0 q2full_rig:INFE/13593/0
+     Trigexp2-17    q2kn_rig:TIME/20655/0 q2pc_ref:TIME/16101/0 q2pc_rig:TIME/15791/0 q2full_ref:TIME/11071/0 q2full_rig:TIME/10941/0
+     Trigexp2-19    q2kn_rig:TIME/17087/0 q2pc_ref:TIME/12759/0 q2pc_rig:TIME/12695/0 q2full_ref:TIME/8343/0 q2full_rig:TIME/8457/0
+     Trigexp2-21    q2kn_rig:TIME/14551/0 q2pc_ref:TIME/9691/0 q2pc_rig:TIME/9587/0 q2full_ref:TIME/5675/0 q2full_rig:TIME/5557/0
+     Trigexp2-23    q2kn_rig:TIME/11347/0 q2pc_ref:TIME/6729/0 q2pc_rig:TIME/6843/0 q2full_ref:TIME/4297/0 q2full_rig:TIME/4223/0
+     Trigexp2-3     q2kn_rig:TIME/429445/0 q2pc_ref:TIME/238765/0 q2pc_rig:TIME/226443/0 q2full_ref:TIME/159219/0 q2full_rig:TIME/155779/0
+     Trigexp2-5     q2kn_rig:INFE/855/0 q2pc_ref:INFE/855/0 q2pc_rig:INFE/855/0 q2full_ref:INFE/855/0 q2full_rig:INFE/855/0
+     Trigexp2-7     q2kn_rig:INFE/1469/0 q2pc_ref:INFE/1473/0 q2pc_rig:INFE/1471/0 q2full_ref:INFE/1467/0 q2full_rig:INFE/1469/0
+     Trigexp2-9     q2kn_rig:INFE/2797/0 q2pc_ref:INFE/2791/0 q2pc_rig:INFE/2791/0 q2full_ref:INFE/2787/0 q2full_rig:INFE/2791/0
+     ponts-geo      q2kn_rig:SUCC/367/128 q2pc_ref:SUCC/367/128 q2pc_rig:SUCC/367/128 q2full_ref:SUCC/367/128 q2full_rig:SUCC/367/128

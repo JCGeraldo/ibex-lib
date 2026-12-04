@@ -22,9 +22,9 @@
 //   para todo x de la caja existen simbolos de error en [-1,1] con |f(x) - (c + a^T z + z^T Q z)| <= g,
 // donde z_i = (x_i - m_i)/r_i para las variables. Los coeficientes se calculan en dobles y su error se acota a
 // priori (seccion 3 del diseno) con las sumas de valores absolutos, que se acumulan con redondeo hacia +inf; las
-// constantes y las bandas de las funciones se calculan con la aritmetica de intervalos de Ibex. No hay margenes
-// heuristicos, salvo en el encierro final por bloques producto (PC, FULL), que aun no es riguroso, y en la
-// aproximacion cuadratica de funciones (Q2_UNARY, apagada por omision).
+// constantes y las bandas de las funciones se calculan con la aritmetica de intervalos de Ibex. Los cuatro encierros
+// finales son rigurosos. No hay margenes heuristicos, salvo en la aproximacion cuadratica de funciones (Q2_UNARY,
+// apagada por omision).
 //============================================================================
 #ifndef __IBEX_QUAD2_H__
 #define __IBEX_QUAD2_H__
@@ -33,6 +33,8 @@
 #include "ibex_Expr.h"
 #include "ibex_KNomial.h"
 #include "prodk.h"
+#include "ibex_ExactMult.h"
+#include "ibex_ExactMultFast.h"
 #include <algorithm>
 #include <cfenv>
 #include <cfloat>
@@ -47,8 +49,8 @@ namespace ibex {
 namespace quad2 {
 
 enum FinalBound { FB_TT = 0, FB_KN = 1, FB_PC = 2, FB_FULL = 3 };
-// Margen heuristico (no riguroso). Solo queda en el encierro final por bloques producto (PC, FULL) y en la
-// aproximacion cuadratica de funciones; el resto del calculo usa las cotas de doc/DISENO_RIGOR.md.
+// Margen heuristico (no riguroso). Solo queda en la aproximacion cuadratica de funciones (Q2_UNARY); el resto del
+// calculo usa las cotas de doc/DISENO_RIGOR.md.
 static const double QUAD2_MARGIN = 1e-13;
 // Cota de un redondeo: |fl(p) - p| <= Q2_EPS |p| + Q2_ETA en cualquier modo de redondeo.
 static const double Q2_EPS = DBL_EPSILON;                                   // 2^-52
@@ -610,29 +612,73 @@ inline void knomial_interval(const Vec& H0, int n, int k, double& L, double& U) 
 	L = -negl; U = u;
 }
 
+// bloques producto: cota rigurosa [L, U] de z^T H z en [-1,1]^m (H simetrica) a partir de bloques (u_p, v_p)
+// cualesquiera, con  z^T H z = sum_p (u_p^T z)(v_p^T z) + z^T R z,  R = H - sum_p (u_p v_p^T + v_p u_p^T)/2
+// (doc/DISENO_RIGOR.md, seccion 8.1). Supone redondeo hacia +inf.
+//   - R se encierra entrada por entrada: Ru >= R y Rn >= -R, acumuladas hacia arriba (esquema de knomial_interval).
+//   - El rango de cada bloque es el de x*y sobre el zonotopo plano de generadores (u_i, v_i): recorrido del borde
+//     con intervalos (shifted_product_range, parche 0016) sobre los generadores en orden angular exacto (predicado
+//     de ibex_ExactMultFast.h: filtro en dobles y producto cruz en __float128 si el signo es dudoso).
+// Un bloque con coeficientes no finitos se descarta (queda en el residuo).
+inline void product_blocks_bound(const Vec& H, int m, const std::vector<prodk::Block>& blocks, double& L, double& U) {
+	static thread_local Vec Ru, Rn;
+	static thread_local std::vector<exact_mult_detail::Gen> gens;
+	Ru = H; Rn.resize(H.size());
+	for (size_t i = 0; i < H.size(); i++) Rn[i] = -H[i];
+	double u = 0, negl = 0;
+	for (size_t b = 0; b < blocks.size(); b++) {
+		const prodk::Block& B = blocks[b];
+		bool finite = true;
+		for (int i = 0; i < B.s; i++) finite = finite && std::isfinite(B.u[i]) && std::isfinite(B.v[i]);
+		if (!finite) continue;
+		gens.clear();
+		for (int i = 0; i < B.s; i++) {
+			double gu = B.u[i], gv = B.v[i];
+			if (gu == 0.0 && gv == 0.0) continue;
+			if (gu < 0.0 || (gu == 0.0 && gv < 0.0)) { gu = -gu; gv = -gv; }      // cambio de signo exacto
+			exact_mult_detail::Gen g; g.u = gu; g.v = gv; gens.push_back(g);
+		}
+		std::sort(gens.begin(), gens.end(), [](const exact_mult_detail::Gen& x, const exact_mult_detail::Gen& y) {
+			exact_mult_fast::Gen a, c; a.u = x.u; a.v = x.v; c.u = y.u; c.v = y.v;
+			return exact_mult_fast::angle_less(a, c); });
+		const Interval sh = exact_mult_detail::shifted_product_range(gens, Interval(0.0), Interval(0.0));
+		u += sh.ub(); negl += -sh.lb();
+		for (int i = 0; i < B.s; i++) for (int j = i; j < B.s; j++) {
+			const double tu = 0.5 * (B.u[i] * B.v[j] + B.v[i] * B.u[j]);               // >= t = (u_i v_j + v_i u_j)/2
+			const double tn = 0.5 * ((-B.u[i]) * B.v[j] + (-B.v[i]) * B.u[j]);         // >= -t
+			const int k = B.S[i] * m + B.S[j];
+			Ru[k] += tn; Rn[k] += tu;
+		}
+	}
+	for (int i = 0; i < m; i++) for (int j = i; j < m; j++) {
+		const double rup = Ru[i * m + j], nrlo = Rn[i * m + j];                      // R_ij en [-nrlo, rup]
+		if (i == j) { if (rup > 0) u += rup; if (nrlo > 0) negl += nrlo; }
+		else { const double m2 = 2.0 * std::max(std::fabs(rup), std::fabs(nrlo)); u += m2; negl += m2; }
+	}
+	L = -negl; U = u;
+}
+
 // cota [L, U] del resto r(z) = sum_{simbolos e >= nvar} a_e z_e + z^T Q z (la parte lineal en las variables queda
-// fuera; tampoco incluye F.g). Rigurosa con FB_TT y FB_KN: el rango termino a termino va redondeado hacia fuera y
-// knomial_interval recalcula el residuo a partir de H y de los bloques con redondeo hacia +inf (esquema del parche
-// 0013), para bloques cualesquiera. Con FB_PC y FB_FULL (prodk.h, en dobles) NO es rigurosa: conserva un margen
-// heuristico.
+// fuera; tampoco incluye F.g). Rigurosa con los cuatro cierres: el rango termino a termino va redondeado hacia
+// fuera; knomial_interval (FB_KN) y product_blocks_bound (FB_PC, FB_FULL) recalculan el residuo a partir de H y de
+// los bloques con redondeo hacia +inf, para bloques cualesquiera. La busqueda de bloques de prodk.h sigue en dobles.
 inline void remainder_bound(const QF& F, int nvar, FinalBound fb, double& L, double& U) {
 	static thread_local QF R; static thread_local Vec H;
+	static thread_local std::vector<prodk::Block> blocks;
 	const RoundUp round_up;
 	R.c = 0; R.Q = F.Q; R.lin.clear();
 	for (size_t k = 0; k < F.lin.size(); k++) if (F.lin[k].first >= nvar) R.lin.push_back(F.lin[k]);
 	qf_range(R, L, U, false);
 	if (fb == FB_TT || R.Q.empty()) return;
 	const int s = homog(R.lin, R.Q, H);
-	double l2, u2, slack;
-	if (fb == FB_KN) {
-		knomial_interval(H, s, q2_kn_k(), l2, u2);
-		// las mitades de homog son exactas salvo en subnormales: a lo mas eta por entrada
-		slack = Q2_ETA * ((double) s * (double) s);
-	} else {
-		const prodk::Result res = prodk::prodk_interval(H, s, true, fb == FB_FULL ? 40 : 0, 12);
-		l2 = res.L; u2 = res.U;
-		slack = QUAD2_MARGIN * (lin_abs(R) + q_abs(R) + std::fabs(l2) + std::fabs(u2)) + 1e-300;
+	double l2, u2;
+	if (fb == FB_KN) knomial_interval(H, s, q2_kn_k(), l2, u2);
+	else {
+		prodk::prodk_interval(H, s, true, fb == FB_FULL ? 40 : 0, 12, &blocks);
+		product_blocks_bound(H, s, blocks, l2, u2);
 	}
+	// las mitades de homog son exactas salvo en subnormales: a lo mas eta por entrada
+	const double slack = Q2_ETA * ((double) s * (double) s);
 	l2 = -((-l2) + slack); u2 = u2 + slack;
 	L = std::max(L, l2); U = std::min(U, u2);
 }
