@@ -1,0 +1,7 @@
+fecha: 2026-12-04 00:42:58
+repo: 1c878e96a812a8eab070bea0ac6a0d8b0e126da4 (rama raak-experimentos) + cambios sin commit de raak/q2 (cierre por bloques riguroso)
+55a63d8dad6c3ef74119200fe136b4ea  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak
+284b80db181d09368268a5b1c40910f7  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexsolve-raak
+nproc 12
+6.18.33.1-microsoft-standard-WSL2
+P=8, 1800 s (opt), 900 s (csp), semilla por omision

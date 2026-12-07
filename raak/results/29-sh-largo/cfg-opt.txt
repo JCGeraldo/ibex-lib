@@ -1,0 +1,4 @@
+# etiqueta  ejecutable  aritmetica   (un solo binario, el congelado el 2026-12-03; md5 en meta.txt)
+af2  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak  af2
+sh  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak  sh
+q2kn  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak  q2kn

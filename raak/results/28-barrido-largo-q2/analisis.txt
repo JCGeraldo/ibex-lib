@@ -1,0 +1,84 @@
+===== Optimizacion, 1800 s (221 instancias completas)
+resueltas por familia (fqf 54, ibex 41, synl 24, synq 78, synt 24):
+   q2      total 203 | fqf 42  ibex 35  synl 24  synq 78  synt 24
+   q2kn    total 203 | fqf 42  ibex 35  synl 24  synq 78  synt 24
+   q2pc    total 203 | fqf 42  ibex 35  synl 24  synq 78  synt 24
+   q2full  total 199 | fqf 42  ibex 35  synl 24  synq 78  synt 20
+otros estados: {'q2': {'TIME': 16, 'ERROR': 2}, 'q2kn': {'TIME': 16, 'ERROR': 2}, 'q2pc': {'TIME': 16, 'ERROR': 2}, 'q2full': {'TIME': 20, 'ERROR': 2}}
+con ERROR: ['like', 'like-1']
+resueltas por las cuatro: 199 | por ninguna: 18
+inconsistencias de optimo: 0 []
+CPU total (h): {'q2': 9.6, 'q2kn': 8.8, 'q2pc': 9.3, 'q2full': 12.0}
+
+q2kn / q2: ambas 203; solo q2 (0) []; solo q2kn (0) []
+   TODAS  n=203 celdas 0.746 (min 0.12 max 2.43) tiempo 0.810 | >=1 s: n=69 celdas 0.686 tiempo 0.739 tiempo/celda 1.077 | >=30 s: n=20 celdas 0.510 tiempo 0.576
+   fqf    n= 42 celdas 0.651 (min 0.15 max 2.43) tiempo 0.657 | >=1 s: n=15 celdas 0.476 tiempo 0.443 tiempo/celda 0.931 | >=30 s: n=9 celdas 0.309 tiempo 0.338
+   ibex   n= 35 celdas 0.944 (min 0.15 max 1.25) tiempo 0.999 | >=1 s: n=22 celdas 0.915 tiempo 1.000 tiempo/celda 1.093 | >=30 s: n=7 celdas 0.762 tiempo 0.904
+   synl   n= 24 celdas 0.951 (min 0.65 max 1.33) tiempo 0.981 | >=1 s: n=5 celdas 0.861 tiempo 0.927 tiempo/celda 1.077
+   synq   n= 78 celdas 0.621 (min 0.12 max 1.30) tiempo 0.702 | >=1 s: n=15 celdas 0.477 tiempo 0.563 tiempo/celda 1.180
+   synt   n= 24 celdas 0.958 (min 0.55 max 1.61) tiempo 1.130 | >=1 s: n=12 celdas 0.916 tiempo 1.027 tiempo/celda 1.121 | >=30 s: n=4 celdas 0.780 tiempo 0.865
+   ninguna termina: 16; mejor cota inferior q2 4, q2kn 9
+
+q2pc / q2kn: ambas 203; solo q2kn (0) []; solo q2pc (0) []
+   TODAS  n=203 celdas 1.014 (min 0.23 max 242.52) tiempo 1.481 | >=1 s: n=68 celdas 1.024 tiempo 1.632 tiempo/celda 1.593 | >=30 s: n=25 celdas 1.078 tiempo 1.721
+   fqf    n= 42 celdas 0.947 (min 0.23 max 2.47) tiempo 1.099 | >=1 s: n=14 celdas 1.091 tiempo 1.339 tiempo/celda 1.228 | >=30 s: n=8 celdas 1.103 tiempo 1.404
+   ibex   n= 35 celdas 1.303 (min 0.56 max 242.52) tiempo 1.632 | >=1 s: n=22 celdas 0.972 tiempo 1.200 tiempo/celda 1.235 | >=30 s: n=7 celdas 0.957 tiempo 1.217
+   synl   n= 24 celdas 0.967 (min 0.62 max 1.53) tiempo 1.408 | >=1 s: n=5 celdas 1.084 tiempo 1.513 tiempo/celda 1.395 | >=30 s: n=1 celdas 1.034 tiempo 1.521
+   synq   n= 78 celdas 0.957 (min 0.46 max 2.33) tiempo 1.751 | >=1 s: n=15 celdas 1.022 tiempo 3.246 tiempo/celda 3.177 | >=30 s: n=3 celdas 1.268 tiempo 6.645
+   synt   n= 24 celdas 1.006 (min 0.84 max 1.36) tiempo 1.324 | >=1 s: n=12 celdas 1.027 tiempo 1.577 tiempo/celda 1.537 | >=30 s: n=6 celdas 1.113 tiempo 1.755
+   ninguna termina: 16; mejor cota inferior q2kn 13, q2pc 1
+
+q2full / q2kn: ambas 199; solo q2kn (4) ['synt_n10_d50_s3', 'synt_n10_d90_s1', 'synt_n10_d90_s2', 'synt_n10_d90_s3']; solo q2full (0) []
+   TODAS  n=199 celdas 0.887 (min 0.23 max 125.47) tiempo 2.649 | >=1 s: n=64 celdas 0.799 tiempo 4.042 tiempo/celda 5.059 | >=30 s: n=30 celdas 0.776 tiempo 5.327
+   fqf    n= 42 celdas 0.807 (min 0.23 max 2.39) tiempo 1.415 | >=1 s: n=14 celdas 0.822 tiempo 2.009 tiempo/celda 2.444 | >=30 s: n=8 celdas 0.819 tiempo 1.779
+   ibex   n= 35 celdas 1.232 (min 0.56 max 125.47) tiempo 2.147 | >=1 s: n=22 celdas 0.964 tiempo 1.788 tiempo/celda 1.854 | >=30 s: n=7 celdas 0.975 tiempo 1.267
+   synl   n= 24 celdas 0.902 (min 0.56 max 1.59) tiempo 6.167 | >=1 s: n=5 celdas 0.730 tiempo 19.421 tiempo/celda 26.594 | >=30 s: n=4 celdas 0.686 tiempo 19.761
+   synq   n= 78 celdas 0.818 (min 0.42 max 2.20) tiempo 2.515 | >=1 s: n=15 celdas 0.649 tiempo 5.885 tiempo/celda 9.071 | >=30 s: n=4 celdas 0.615 tiempo 10.646
+   synt   n= 20 celdas 0.818 (min 0.46 max 1.11) tiempo 6.329 | >=1 s: n=8 celdas 0.708 tiempo 24.006 tiempo/celda 33.885 | >=30 s: n=7 celdas 0.711 tiempo 24.954
+   ninguna termina: 16; mejor cota inferior q2kn 11, q2full 4
+
+q2full / q2pc: ambas 199; solo q2pc (4) ['synt_n10_d50_s3', 'synt_n10_d90_s1', 'synt_n10_d90_s2', 'synt_n10_d90_s3']; solo q2full (0) []
+   TODAS  n=199 celdas 0.876 (min 0.20 max 1.50) tiempo 1.793 | >=1 s: n=84 celdas 0.784 tiempo 2.234 tiempo/celda 2.851 | >=30 s: n=30 celdas 0.735 tiempo 3.119
+   fqf    n= 42 celdas 0.852 (min 0.35 max 1.15) tiempo 1.288 | >=1 s: n=16 celdas 0.761 tiempo 1.467 tiempo/celda 1.926 | >=30 s: n=8 celdas 0.742 tiempo 1.267
+   ibex   n= 35 celdas 0.946 (min 0.20 max 1.19) tiempo 1.315 | >=1 s: n=27 celdas 0.928 tiempo 1.348 tiempo/celda 1.453 | >=30 s: n=7 celdas 1.019 tiempo 1.041
+   synl   n= 24 celdas 0.933 (min 0.39 max 1.50) tiempo 4.379 | >=1 s: n=5 celdas 0.673 tiempo 12.837 tiempo/celda 19.060 | >=30 s: n=4 celdas 0.616 tiempo 12.541
+   synq   n= 78 celdas 0.856 (min 0.35 max 1.49) tiempo 1.436 | >=1 s: n=28 celdas 0.717 tiempo 1.934 tiempo/celda 2.696 | >=30 s: n=4 celdas 0.535 tiempo 1.783
+   synt   n= 20 celdas 0.823 (min 0.49 max 1.11) tiempo 5.036 | >=1 s: n=8 celdas 0.704 tiempo 15.877 tiempo/celda 22.564 | >=30 s: n=7 celdas 0.697 tiempo 16.256
+   ninguna termina: 16; mejor cota inferior q2pc 9, q2full 5
+
+q2pc / q2: ambas 203; solo q2 (0) []; solo q2pc (0) []
+   TODAS  n=203 celdas 0.757 (min 0.18 max 242.52) tiempo 1.199 | >=1 s: n=79 celdas 0.636 tiempo 1.219 tiempo/celda 1.917 | >=30 s: n=26 celdas 0.587 tiempo 1.063
+   fqf    n= 42 celdas 0.617 (min 0.22 max 1.07) tiempo 0.722 | >=1 s: n=16 celdas 0.437 tiempo 0.619 tiempo/celda 1.416 | >=30 s: n=9 celdas 0.361 tiempo 0.514
+   ibex   n= 35 celdas 1.230 (min 0.21 max 242.52) tiempo 1.631 | >=1 s: n=22 celdas 0.890 tiempo 1.201 tiempo/celda 1.349 | >=30 s: n=7 celdas 0.729 tiempo 1.100
+   synl   n= 24 celdas 0.920 (min 0.62 max 1.44) tiempo 1.382 | >=1 s: n=5 celdas 0.933 tiempo 1.402 tiempo/celda 1.502 | >=30 s: n=1 celdas 0.962 tiempo 1.535
+   synq   n= 78 celdas 0.594 (min 0.18 max 1.40) tiempo 1.229 | >=1 s: n=24 celdas 0.455 tiempo 1.636 tiempo/celda 3.593 | >=30 s: n=3 celdas 0.548 tiempo 3.421
+   synt   n= 24 celdas 0.963 (min 0.67 max 1.36) tiempo 1.496 | >=1 s: n=12 celdas 0.940 tiempo 1.620 tiempo/celda 1.722 | >=30 s: n=6 celdas 0.904 tiempo 1.591
+   ninguna termina: 16; mejor cota inferior q2 6, q2pc 8
+
+resueltas dentro de T segundos de CPU:
+   T=  30  q2 183  q2kn 185  q2pc 178  q2full 170
+   T= 300  q2 198  q2kn 202  q2pc 198  q2full 192
+   T= 900  q2 201  q2kn 203  q2pc 202  q2full 198
+   T=1800  q2 203  q2kn 203  q2pc 203  q2full 199
+
+===== Sistemas, 900 s (17)
+   Dietmaier      q2:NOT_A/50031 celdas/54 sol/174.567 s  q2kn:NOT_A/35031 celdas/54 sol/121.83 s  q2pc:NOT_A/37853 celdas/54 sol/148.609 s  q2full:SUCCE/34679 celdas/54 sol/138.859 s
+   Directkin      q2:SUCCE/1321 celdas/2 sol/3.74067 s  q2kn:SUCCE/1049 celdas/2 sol/3.38955 s  q2pc:SUCCE/1155 celdas/2 sol/6.0256 s  q2full:SUCCE/1027 celdas/2 sol/94.0335 s
+   Neveu1         q2:SUCCE/287 celdas/128 sol/1.20065 s  q2kn:SUCCE/277 celdas/128 sol/1.25574 s  q2pc:SUCCE/277 celdas/128 sol/1.31825 s  q2full:SUCCE/277 celdas/128 sol/1.20649 s
+   Pramanik       q2:SUCCE/1721 celdas/2 sol/0.89706 s  q2kn:SUCCE/1087 celdas/2 sol/1.25646 s  q2pc:SUCCE/1215 celdas/2 sol/4.48672 s  q2full:SUCCE/1215 celdas/2 sol/4.67391 s
+   Trigexp2-11    q2:INFEA/4845 celdas/0 sol/9.75638 s  q2kn:INFEA/4835 celdas/0 sol/9.79605 s  q2pc:INFEA/4825 celdas/0 sol/13.4027 s  q2full:INFEA/4819 celdas/0 sol/19.4184 s
+   Trigexp2-13    q2:INFEA/8299 celdas/0 sol/25.5781 s  q2kn:INFEA/8305 celdas/0 sol/25.9593 s  q2pc:INFEA/8273 celdas/0 sol/35.4267 s  q2full:INFEA/8277 celdas/0 sol/51.8923 s
+   Trigexp2-13sp  q2:INFEA/1 celdas/0 sol/0.00469 s  q2kn:INFEA/1 celdas/0 sol/0.00650 s  q2pc:INFEA/1 celdas/0 sol/0.00648 s  q2full:INFEA/1 celdas/0 sol/0.00690 s
+   Trigexp2-15    q2:INFEA/13707 celdas/0 sol/61.6903 s  q2kn:INFEA/13661 celdas/0 sol/63.047 s  q2pc:INFEA/13677 celdas/0 sol/83.342 s  q2full:INFEA/13593 celdas/0 sol/117.353 s
+   Trigexp2-17    q2:INFEA/22541 celdas/0 sol/133.257 s  q2kn:INFEA/22501 celdas/0 sol/135.781 s  q2pc:INFEA/22477 celdas/0 sol/177.785 s  q2full:INFEA/22431 celdas/0 sol/255.439 s
+   Trigexp2-19    q2:INFEA/37385 celdas/0 sol/268.825 s  q2kn:INFEA/37125 celdas/0 sol/273.721 s  q2pc:INFEA/37083 celdas/0 sol/367.226 s  q2full:INFEA/37137 celdas/0 sol/535.723 s
+   Trigexp2-21    q2:INFEA/62019 celdas/0 sol/535.304 s  q2kn:INFEA/64465 celdas/0 sol/564.119 s  q2pc:INFEA/65341 celdas/0 sol/838.82 s  q2full:TIME_/44817 celdas/0 sol/900.003 s
+   Trigexp2-23    q2:TIME_/89559 celdas/0 sol/900.004 s  q2kn:TIME_/86901 celdas/0 sol/900.009 s  q2pc:TIME_/50745 celdas/0 sol/900.009 s  q2full:TIME_/37941 celdas/0 sol/900.025 s
+   Trigexp2-3     q2:NOT_A/1160455 celdas/0 sol/321.214 s  q2kn:NOT_A/1160301 celdas/0 sol/342.571 s  q2pc:NOT_A/1160809 celdas/0 sol/554.727 s  q2full:NOT_A/1161285 celdas/0 sol/709.169 s
+   Trigexp2-5     q2:INFEA/855 celdas/0 sol/0.50215 s  q2kn:INFEA/855 celdas/0 sol/0.55316 s  q2pc:INFEA/855 celdas/0 sol/0.74472 s  q2full:INFEA/855 celdas/0 sol/0.98774 s
+   Trigexp2-7     q2:INFEA/1473 celdas/0 sol/1.44507 s  q2kn:INFEA/1469 celdas/0 sol/1.48142 s  q2pc:INFEA/1471 celdas/0 sol/2.17736 s  q2full:INFEA/1469 celdas/0 sol/3.11888 s
+   Trigexp2-9     q2:INFEA/2805 celdas/0 sol/4.25506 s  q2kn:INFEA/2797 celdas/0 sol/4.11577 s  q2pc:INFEA/2791 celdas/0 sol/6.0999 s  q2full:INFEA/2791 celdas/0 sol/9.01637 s
+   ponts-geo      q2:SUCCE/367 celdas/128 sol/2.43839 s  q2kn:SUCCE/367 celdas/128 sol/2.39558 s  q2pc:SUCCE/367 celdas/128 sol/2.46223 s  q2full:SUCCE/367 celdas/128 sol/2.52811 s
+   q2kn / q2: terminan ambas 16, mismas soluciones 16, celdas 0.936, tiempo 1.033
+   q2pc / q2kn: terminan ambas 16, mismas soluciones 16, celdas 1.018, tiempo 1.414
+   q2full / q2kn: terminan ambas 15, mismas soluciones 15, celdas 1.004, tiempo 2.079

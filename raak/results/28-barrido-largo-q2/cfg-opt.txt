@@ -1,0 +1,5 @@
+# etiqueta  ejecutable  aritmetica   (version rigurosa de los cuatro cierres; binario congelado el 2026-12-03, md5 en meta.txt)
+q2  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak  q2
+q2kn  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak  q2kn
+q2pc  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak  q2pc
+q2full  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak  q2full

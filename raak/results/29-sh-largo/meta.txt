@@ -1,0 +1,6 @@
+fecha: 2026-12-04 02:12:04
+repo: 040ae1bac73ca3b18e55fa1ec5ac06e386039a93 (rama raak-experimentos)
+55a63d8dad6c3ef74119200fe136b4ea  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak
+nproc 12
+6.18.33.1-microsoft-standard-WSL2
+P=8, 1800 s, semilla por omision; af2, sh y q2kn con el mismo binario, en una sesion
