@@ -32,6 +32,7 @@ inline Quad2Stats& quad2_stats() { static Quad2Stats s; return s; }
 class LinearizerQuad2 : public Linearizer {
 public:
 	LinearizerQuad2(const System& sys1, quad2::FinalBound fb) : Linearizer(sys1.nb_var), sys(sys1), fb(fb), E(sys1.nb_var) {
+		E.track_sq = (fb == quad2::FB_SQ);
 		for (int i = 0; i < sys.nb_ctr; i++) {
 			tapes.push_back(quad2::Tape::build(sys.ctrs[i].f));
 			if (!tapes.back().supported) quad2_stats().unsupported++;
@@ -84,7 +85,7 @@ public:
 			}
 			if (abort) continue;
 			double L, U;
-			quad2::remainder_bound(F, n, fb, L, U);
+			quad2::remainder_bound(F, n, fb, L, U, &E.sqpool);
 			if (!(std::isfinite(L) && std::isfinite(U) && std::isfinite(err))) { quad2_stats().failed++; continue; }
 			// g(x) - row.x en (c - center) + [L - err, U + err]
 			const Interval cst = Interval(F.c) - center;

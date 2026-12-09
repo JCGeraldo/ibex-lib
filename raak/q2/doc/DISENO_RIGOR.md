@@ -174,6 +174,7 @@ que con los demás linearizadores.
   redondeo hacia arriba (esquema del parche 0013), y la cota vale para bloques cualesquiera. La matriz
   homogeneizada se arma con mitades exactas; se agrega η por entrada para cubrir el caso subnormal.
 - **Bloques producto (`q2pc`, `q2full`).** Ver la sección 8.1.
+- **k-nomial con los cuadrados de la expresión (`q2sq`).** Ver la sección 8.2.
 
 ### 8.1 Bloques producto (3 de diciembre de 2026)
 
@@ -214,6 +215,32 @@ restricciones y sobre matrices aleatorias,
   índices o de factores, independientes del redondeo);
 - control: la cota en dobles de `prodk_interval`, sin margen, debe quedar por dentro de la referencia en una
   fracción apreciable de los casos.
+
+### 8.2 Cuadrados de la expresión (9 de diciembre de 2026)
+
+En una suma de cuadrados de expresiones compuestas (`ex8_4_4bis`) la búsqueda k-nomial no reconstruye, en la
+matriz sumada, los cuadrados que la formaron (`results/32-ex8_4_4bis-intervalos`). El cierre `q2sq` los recuerda:
+
+1. **Registro.** Con `Eval::track_sq`, cada producto X·X cuyo operando tiene dos o más símbolos en su parte
+   lineal a guarda a en `Eval::sqpool[b]` y anota (b, 1) en la lista `sq` del resultado: Q contiene (aᵀz)².
+2. **Propagación.** La lista sigue a la parte cuadrática: se suma en la suma, se escala con la forma (constantes,
+   pendiente de una función linealizada) y, en un producto, se multiplica por el centro del otro factor. Las
+   funciones por intervalos la vacían.
+3. **Cierre.** Los pares (b, γ) de la forma final se pasan como bloques dados sign(γ)(√|γ| u_bᵀz)², se restan de H
+   en dobles, la búsqueda k-nomial sigue sobre lo que queda, y la cota se calcula con todos los bloques por
+   `knomial_blocks_bound`, que es el cálculo riguroso de `knomial_interval` separado en una función. Un bloque
+   con un símbolo que ya no está en H o con coeficientes no finitos se descarta.
+4. **Intersección.** El resultado se intersecta con el k-nomial sin bloques dados y con el término a término: la
+   fila de `q2sq` nunca es peor que la de `q2kn`.
+
+La lista es una pista, no un invariante. La cota recalcula el residuo H − Σ c_b u_b u_bᵀ con redondeo hacia
+arriba para bloques cualesquiera, así que vale aunque la pista sea inexacta (redondeo de γ) o el cuadrado ya no
+esté en Q (cancelado por otros términos). No se agregan supuestos ni cotas nuevas.
+
+Con los otros cierres `track_sq` queda apagado y las listas vacías: su aritmética no cambia.
+
+**Verificación.** `test_q2_contencion` con `fb = 4` sobre los problemas de optimización, los sistemas y
+`q2_funciones.bch`; el barrido `results/33-q2sq` comprueba que `q2kn` da las mismas celdas que antes.
 
 ## 9. Fuera de alcance
 

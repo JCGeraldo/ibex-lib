@@ -1,0 +1,33 @@
+arith=q2kn knomial_k=0 lr=art trig=auto knomial_budget=0 knomial_bound=interval
+Resumen de Argumentos:
+Filename: /home/jgera/ibex-local/ibex-lib/benchs/optim/medium/ex8_4_4bis.bch
+Filtering: acidhc4
+Linear Relaxation: art
+Bisection: lsmearmg
+Strategy: bs
+Beamsize: 1
+Precision (eps_x): 0.000001
+Goal Precision (eps): 0.000001
+Time Limit: 900.000000
+Random Seed: 42
+affine_mode=AF2 knomial_max_k=0 linearizador=LinearizerQuad2
+
+
+running............
+
+[32m optimization successful!
+[0m
+ f* in	[0.212458950544,0.212459950544]
+	(best bound)
+
+ x* =	(0.606620259678 ; 0.556625916585 ; 1.131889655 ; 0.75 ; 0.621811783601)
+	(best feasible point)
+
+ relative precision on f*:	4.70679158203e-06
+ absolute precision on f*:	9.99999999946e-07[32m [passed] [0m
+ cpu time used:			15.5245740001s
+ number of cells:		17368
+
+LIN stats: llamadas=44245 filas=75300 infactibles=6595 segundos_linealizacion=9.6750
+QUAD2 stats: final=q2kn evaluaciones=232495 fallidas=0 restricciones_no_soportadas=0 filas=75300
+EXACT-MULT stats: productos=0 con_errores=0 acoplados=0 cuatro_vueltas=0

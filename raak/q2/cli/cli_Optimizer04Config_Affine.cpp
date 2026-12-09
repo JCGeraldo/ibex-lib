@@ -30,10 +30,10 @@ Linearizer* Optimizer04Config_Affine::get_linear_relax() {
 	if (linearrelaxation == "art" || linearrelaxation == "compo") {
 		if (arith == "aa")
 			affine = &rec(new LinearizerAffineT<AF_fAFFullI>(*ext_sys));
-		else if (arith == "q2" || arith == "q2kn" || arith == "q2pc" || arith == "q2full") {
+		else if (arith == "q2" || arith == "q2kn" || arith == "q2pc" || arith == "q2full" || arith == "q2sq") {
 			// [raak, este repo] formas afines de grado 2 (ibex/q2/ibex_LinearizerQuad2.h)
 			const quad2::FinalBound fb = arith == "q2kn" ? quad2::FB_KN : arith == "q2pc" ? quad2::FB_PC
-			                           : arith == "q2full" ? quad2::FB_FULL : quad2::FB_TT;
+			                           : arith == "q2full" ? quad2::FB_FULL : arith == "q2sq" ? quad2::FB_SQ : quad2::FB_TT;
 			affine = &rec(new LinearizerQuad2(*ext_sys, fb));
 		}
 		else

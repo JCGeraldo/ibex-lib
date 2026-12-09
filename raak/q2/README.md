@@ -1,8 +1,9 @@
-# Formas afines de grado 2 (`--arith=q2|q2kn|q2pc|q2full`)
+# Formas afines de grado 2 (`--arith=q2|q2kn|q2pc|q2full|q2sq`)
 
 Código del nuevo enfoque: cada restricción se evalúa como una forma F = c + aᵀz + zᵀQz, que se conserva completa
 hasta el final y se acota una sola vez. Lo que cambia entre variantes es ese cierre final: término a término
-(`q2`), k-nomial (`q2kn`), bloques producto cerrados con la regla exacta de Skalna y Hladík (`q2pc`, `q2full`).
+(`q2`), k-nomial (`q2kn`), bloques producto cerrados con la regla exacta de Skalna y Hladík (`q2pc`, `q2full`),
+k-nomial que además usa como bloques los cuadrados que vienen de la expresión (`q2sq`, del 9 de diciembre).
 El método está descrito en [`doc/README-q2-original.md`](doc/README-q2-original.md) y el cambio de enfoque en
 [`doc/raak-cambio-de-enfoque.md`](doc/raak-cambio-de-enfoque.md).
 
@@ -18,7 +19,7 @@ licencia (MIT) en [`LICENSE-origen`](LICENSE-origen). Los archivos están tal cu
 | Carpeta | Qué hay |
 |---|---|
 | `src/` | `ibex_Quad2.h` (formas, evaluación y cierres), `ibex_LinearizerQuad2.h` (fila del LP), `prodk.h` (bloques producto), `ibex_LinearizerCount.h` (contador de llamadas y filas) |
-| `cli/` | Fuentes de `ibexopt-raak` e `ibexsolve-raak`: las de `raak/cli` más `--arith=sh\|exact\|q2\|q2kn\|q2pc\|q2full` y `--ctc=default-xn+affine`. `raak/cli` queda como estaba, para reconstruir los binarios del parche 0015. |
+| `cli/` | Fuentes de `ibexopt-raak` e `ibexsolve-raak`: las de `raak/cli` más `--arith=sh\|exact\|q2\|q2kn\|q2pc\|q2full\|q2sq` y `--ctc=default-xn+affine`. `raak/cli` queda como estaba, para reconstruir los binarios del parche 0015. |
 | `patches/` | `0016` y `0017` (multiplicación exacta en ibex-affine), `0018` (optimizaciones de SoPlex en ibex-lib) y `soplex-4.0.2.timer.patch` |
 | `tests/` | `test_q2_contencion` y `test_q2_cierre` (nuevas), `test_q2_validez`, `test_q2_ancho`, `affine_containment_check`, `bench_mult` |
 | `scripts/` | `build.sh`, `prueba_contencion.sh`, barridos (`barrido_cfg.py`, `barrido_opt.py`, `barrido_solve.py`) y sus resúmenes |
@@ -51,7 +52,8 @@ cotas demostrables: cada forma lleva una cota g de su redondeo acumulado, las ba
 calculan con intervalos y la fila del LP no usa márgenes. Diseño, estado y resultados de las pruebas en
 [`doc/DISENO_RIGOR.md`](doc/DISENO_RIGOR.md).
 
-- Rigurosos los cuatro cierres: `q2`, `q2kn`, `q2pc` y `q2full`. En los dos últimos la búsqueda de bloques sigue
-  en dobles; lo riguroso es la cota que se calcula con los bloques que entrega.
+- Rigurosos los cinco cierres: `q2`, `q2kn`, `q2pc`, `q2full` y `q2sq`. En los que buscan bloques la búsqueda
+  sigue en dobles; lo riguroso es la cota que se calcula con los bloques que entrega.
+- `q2sq` (sección 8.2 del diseño) no cambia los otros cuatro: las listas de cuadrados solo se llenan con ese cierre.
 - Sin rigor queda solo la aproximación cuadrática de funciones (`Q2_UNARY`), apagada por omisión.
 - Pruebas: `bash raak/q2/scripts/prueba_contencion.sh` (unos 15 minutos con 8 procesos).

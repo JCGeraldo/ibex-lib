@@ -1,0 +1,3 @@
+fecha: 2026-12-09 11:46:22
+a479d863ad96c745f0caac538d9504e6  bin/ibexopt-raak
+P=8, 60 s, semilla por omision; sh, q2kn y q2sq con el mismo binario, en una sesion

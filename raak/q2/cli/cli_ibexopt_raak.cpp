@@ -9,7 +9,7 @@
 // Interruptores (Fase 1, parche 0004):
 //   --lr=xn|art|compo        relajacion lineal (sin cambio de significado)
 //   --arith=af2|raa|aa       aritmetica afin; solo tiene efecto con art/compo
-//   --arith=q2|q2kn|q2pc|q2full  formas afines de grado 2 (LinearizerQuad2, ibex/q2/), con encierro final
+//   --arith=q2|q2kn|q2pc|q2full|q2sq  formas afines de grado 2 (LinearizerQuad2, ibex/q2/), con encierro final
 //                            barato | k-nomial k=6 | bloques producto (pares + completo) | bloques producto completos
 //   --knomial_k=K            0 = sin reescritura k-nomial; K>=2 = reescritura con bloques de hasta K
 // Alias de compatibilidad con el prototipo (imprimen una linea "[compat]"):
@@ -136,9 +136,9 @@ int main(int argc, char** argv) {
         std::cerr << "--lr=" << lr << ": relajacion desconocida (xn | art | compo; alias raak | raakcompo)" << std::endl;
         return 1;
     }
-    const bool is_q2 = (arith == "q2" || arith == "q2kn" || arith == "q2pc" || arith == "q2full");
+    const bool is_q2 = (arith == "q2" || arith == "q2kn" || arith == "q2pc" || arith == "q2full" || arith == "q2sq");
     if (arith != "af2" && arith != "raa" && arith != "aa" && arith != "sh" && arith != "exact" && !is_q2) {
-        std::cerr << "--arith=" << arith << ": aritmetica desconocida (af2 | raa | sh | exact | aa | q2 | q2kn | q2pc | q2full)" << std::endl;
+        std::cerr << "--arith=" << arith << ": aritmetica desconocida (af2 | raa | sh | exact | aa | q2 | q2kn | q2pc | q2full | q2sq)" << std::endl;
         return 1;
     }
     if (knomial_k < 0 || knomial_k == 1) {

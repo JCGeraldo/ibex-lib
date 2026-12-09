@@ -1,0 +1,32 @@
+arith=exact knomial_k=0 lr=art trig=auto knomial_budget=0 knomial_bound=interval
+Resumen de Argumentos:
+Filename: /home/jgera/ibex-local/ibex-lib/benchs/optim/medium/ex8_4_4bis.bch
+Filtering: acidhc4
+Linear Relaxation: art
+Bisection: lsmearmg
+Strategy: bs
+Beamsize: 1
+Precision (eps_x): 0.000001
+Goal Precision (eps): 0.000001
+Time Limit: 900.000000
+Random Seed: 42
+affine_mode=EXACT knomial_max_k=0 linearizador=LinearizerAffine2
+
+
+running............
+
+[32m optimization successful!
+[0m
+ f* in	[0.212459141331,0.212460141331]
+	(best bound)
+
+ x* =	(0.606036071481 ; 0.556800826023 ; 1.13183671749 ; 0.75 ; 0.621874486533)
+	(best feasible point)
+
+ relative precision on f*:	4.70678735538e-06
+ absolute precision on f*:	9.99999999946e-07[32m [passed] [0m
+ cpu time used:			6.06826400001s
+ number of cells:		10294
+
+LIN stats: llamadas=27713 filas=45730 infactibles=4848 segundos_linealizacion=2.3655
+EXACT-MULT stats: productos=665112 con_errores=0 acoplados=0 cuatro_vueltas=0

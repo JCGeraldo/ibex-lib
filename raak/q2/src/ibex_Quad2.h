@@ -14,6 +14,7 @@
 // r(z) = sum_{simbolos de error} a_e e + z^T Q z se acota con un encierro final:
 //   TT    barato (cada simbolo exacto con su lineal y su diagonal + resto termino a termino)
 //   KN    k-nomial (k=3 por omision, variable Q2_KN_K; ibex_KNomial.h, parches 0012-0015)
+//   SQ    k-nomial intersectado con el que usa como bloques los cuadrados que vienen de la expresion
 //   PC    bloques producto, pares + soporte completo (m <= 12)   (prodk.h)
 //   FULL  bloques producto, pares + triples + completo            (prodk.h)
 // y se intersecta con TT.
@@ -48,7 +49,7 @@
 namespace ibex {
 namespace quad2 {
 
-enum FinalBound { FB_TT = 0, FB_KN = 1, FB_PC = 2, FB_FULL = 3 };
+enum FinalBound { FB_TT = 0, FB_KN = 1, FB_PC = 2, FB_FULL = 3, FB_SQ = 4 };
 // Margen heuristico (no riguroso). Solo queda en la aproximacion cuadratica de funciones (Q2_UNARY); el resto del
 // calculo usa las cotas de doc/DISENO_RIGOR.md.
 static const double QUAD2_MARGIN = 1e-13;
@@ -89,7 +90,10 @@ template <class T> inline T merge(const T& x, double sx, const T& y, double sy) 
 
 // g: cota del redondeo acumulado (invariante de la cabecera). nl, nq: sumas de |coeficientes| de lin y de Q,
 // redondeadas hacia arriba; las fija Eval::eval al terminar cada nodo.
-struct QF { double c; SV lin; SQ Q; bool ok; double g, nl, nq; QF() : c(0), ok(true), g(0), nl(0), nq(0) {} };
+// sq: cuadrados que vinieron de la expresion (solo si Eval::track_sq): pares (b, gamma) que dicen que Q contiene
+// gamma (u_b^T z)^2, con u_b = Eval::sqpool[b]. Son pistas para el cierre FB_SQ, no un invariante: el cierre
+// recalcula el residuo a partir de Q, asi que su cota vale aunque la pista sea inexacta o ya no este en Q.
+struct QF { double c; SV lin; SQ Q; bool ok; double g, nl, nq; SV sq; QF() : c(0), ok(true), g(0), nl(0), nq(0) {} };
 
 // Todas las funciones de rango suponen redondeo hacia +inf: las cotas superiores se acumulan directamente y las
 // inferiores negadas (nlo = -lo).
@@ -139,6 +143,7 @@ inline void qf_scale_into(QF& r, const QF& X, double s) {
 	r.c = s * X.c;
 	r.lin.resize(X.lin.size()); for (size_t k = 0; k < X.lin.size(); k++) r.lin[k] = std::make_pair(X.lin[k].first, s * X.lin[k].second);
 	r.Q.resize(X.Q.size()); for (size_t k = 0; k < X.Q.size(); k++) r.Q[k] = std::make_pair(X.Q[k].first, s * X.Q[k].second);
+	r.sq.resize(X.sq.size()); for (size_t k = 0; k < X.sq.size(); k++) r.sq[k] = std::make_pair(X.sq[k].first, s * X.sq[k].second);
 }
 inline QF qf_scale(const QF& X, double s) { QF r; qf_scale_into(r, X, s); return r; }
 
@@ -349,7 +354,11 @@ struct Eval {
 	// memoria que se reutiliza entre evaluaciones (sin reservas en el bucle una vez estabilizada la capacidad)
 	std::vector<QF> v; std::vector<Interval> d;
 	SQ outer, oc, qtmp;
-	explicit Eval(int nvar) : nvar(nvar), nsym(nvar) {}
+	// cuadrados de la expresion (cierre FB_SQ): si track_sq, cada X*X con dos o mas simbolos en la parte lineal de X
+	// deja en sqpool[b] esa parte lineal (el a de a a^T que entra en Q) y (b, 1) en la lista sq del resultado.
+	// Las listas se propagan como la parte cuadratica: suma, escala y producto por el centro del otro factor.
+	bool track_sq; std::vector<SV> sqpool; int nsq;
+	explicit Eval(int nvar) : nvar(nvar), nsym(nvar), track_sq(false), nsq(0) {}
 	void add_err(QF& F, double e) { if (e > 0) F.lin.push_back(std::make_pair(nsym++, e)); }
 
 	// r = X * Y (r no debe ser X ni Y). magx, magy: cotas de |f_x|, |f_y| en la caja (intervalos de los nodos).
@@ -382,6 +391,14 @@ struct Eval {
 			if (!oc.empty() && oc.back().first == outer[k].first) oc.back().second += outer[k].second; else oc.push_back(outer[k]);
 		}
 		merge_into(r.Q, qtmp, 1.0, oc, 1.0);
+		if (track_sq) {
+			merge_into(r.sq, X.sq, Cy, Y.sq, Cx);
+			if (same && X.lin.size() >= 2) {
+				if ((size_t) nsq == sqpool.size()) sqpool.push_back(SV());
+				sqpool[nsq] = X.lin;
+				r.sq.push_back(std::make_pair(nsq++, 1.0));       // nsq es mayor que todo indice anterior: sigue ordenada
+			}
+		} else r.sq.clear();
 		// resto T en [-tneg, tpos]: centro kap (cualquier doble) y radio rho hacia arriba
 		const double sa = X.nl, sb = Y.nl;
 		double tneg, tpos;
@@ -467,13 +484,13 @@ struct Eval {
 	}
 	bool eval(const Tape& T, const IntervalVector& box, Interval& ev) {
 		const RoundUp round_up;
-		nsym = nvar;
+		nsym = nvar; nsq = 0;
 		const size_t nn = T.nodes.size();
 		if (v.size() < nn) { v.resize(nn); d.resize(nn); }
 		for (size_t k = 0; k < nn; k++) {
 			const Node& N = T.nodes[k];
 			QF& r = v[k];
-			r.c = 0; r.g = 0; r.lin.clear(); r.Q.clear();
+			r.c = 0; r.g = 0; r.lin.clear(); r.Q.clear(); r.sq.clear();
 			Interval di;
 			// redondeo de los coeficientes que falta sumar a r.g cuando se conozcan las normas del resultado:
 			// 0 nada (exacto, o ya incluido); 1 suma (eps por |c| + normas); 2 escala (eps por normas + eta por coeficiente)
@@ -490,6 +507,7 @@ struct Eval {
 			case ADD: case SUB: {
 				const double sg = N.op == ADD ? 1 : -1;
 				r.c = v[N.a].c + sg * v[N.b].c; merge_into(r.lin, v[N.a].lin, 1.0, v[N.b].lin, sg); merge_into(r.Q, v[N.a].Q, 1.0, v[N.b].Q, sg);
+				if (track_sq) merge_into(r.sq, v[N.a].sq, 1.0, v[N.b].sq, sg);
 				r.g = v[N.a].g + v[N.b].g; post = 1;
 				di = N.op == ADD ? d[N.a] + d[N.b] : d[N.a] - d[N.b];
 				break; }
@@ -566,7 +584,7 @@ private:
 
 // ------------------------------------------------------------------ encierro final del resto
 // homogeneizada de c? no: de r(z) = lin^T z + z^T Q z  (sin constante); devuelve el tamano m+1
-inline int homog(const SV& lin, const SQ& Q, Vec& H) {
+inline int homog(const SV& lin, const SQ& Q, Vec& H, std::vector<int>* ids_out = NULL) {
 	static thread_local std::vector<int> ids;
 	ids.clear();
 	for (size_t k = 0; k < lin.size(); k++) ids.push_back(lin[k].first);
@@ -580,6 +598,7 @@ inline int homog(const SV& lin, const SQ& Q, Vec& H) {
 		if (a == b) H[a * s + a] += Q[k].second; else { H[a * s + b] += 0.5 * Q[k].second; H[b * s + a] += 0.5 * Q[k].second; }
 	}
 	for (size_t k = 0; k < lin.size(); k++) { const int a = ix(lin[k].first); H[a * s + m] += 0.5 * lin[k].second; H[m * s + a] += 0.5 * lin[k].second; }
+	if (ids_out) *ids_out = ids;
 	return s;
 }
 
@@ -588,11 +607,9 @@ inline int homog(const SV& lin, const SQ& Q, Vec& H) {
 // de cliques crece mucho); se puede cambiar con la variable de entorno Q2_KN_K.
 inline int q2_kn_k() { static int k = getenv("Q2_KN_K") ? std::atoi(getenv("Q2_KN_K")) : 3; return k; }
 
-inline void knomial_interval(const Vec& H0, int n, int k, double& L, double& U) {
-	static thread_local Vec Q, w;
-	static thread_local std::vector<KNomialBlock> blocks;
-	Q = H0; w.assign(n, 2.0); blocks.clear();
-	knomial_rewrite(Q, w, n, k, blocks);
+// Cota rigurosa [L, U] de z^T H0 z en [-1,1]^n con bloques c_b (u_b^T z)^2 cualesquiera, c_b = +-1: cada bloque
+// en c_b [0, (sum |u_b,i|)^2] y el residuo H0 - sum c_b u_b u_b^T entrada por entrada, todo hacia +inf.
+inline void knomial_blocks_bound(const Vec& H0, int n, const std::vector<KNomialBlock>& blocks, double& L, double& U) {
 	const int old = std::fegetround(); std::fesetround(FE_UPWARD);
 	double u = 0, negl = 0;
 	for (size_t b = 0; b < blocks.size(); b++) {
@@ -610,6 +627,53 @@ inline void knomial_interval(const Vec& H0, int n, int k, double& L, double& U) 
 	}
 	std::fesetround(old);
 	L = -negl; U = u;
+}
+
+inline void knomial_interval(const Vec& H0, int n, int k, double& L, double& U) {
+	static thread_local Vec Q, w;
+	static thread_local std::vector<KNomialBlock> blocks;
+	Q = H0; w.assign(n, 2.0); blocks.clear();
+	knomial_rewrite(Q, w, n, k, blocks);
+	knomial_blocks_bound(H0, n, blocks, L, U);
+}
+
+// Como knomial_interval, con los cuadrados de la expresion como bloques dados: sq son los pares (b, gamma) de la
+// forma, pool[b] el vector u_b por simbolo e ids el simbolo de cada fila de H0 (de homog; la ultima fila es la de
+// homogeneizacion y no entra en estos bloques). Se restan de H0 (en dobles), la busqueda k-nomial sigue sobre lo
+// que queda y la cota se calcula con todos los bloques, dados y encontrados. Un bloque con un simbolo que ya no
+// esta en H0, o con coeficientes no finitos, se descarta. Devuelve el numero de bloques dados que se usaron.
+inline int knomial_interval_sq(const Vec& H0, int n, int k, const std::vector<int>& ids, const SV& sq,
+                               const std::vector<SV>& pool, double& L, double& U) {
+	static thread_local Vec Q, w;
+	static thread_local std::vector<KNomialBlock> blocks, given;
+	size_t ng = 0;
+	for (size_t t = 0; t < sq.size(); t++) {
+		const double gam = sq[t].second;
+		if (gam == 0 || !std::isfinite(gam) || sq[t].first < 0 || (size_t) sq[t].first >= pool.size()) continue;
+		if (ng == given.size()) given.push_back(KNomialBlock());
+		KNomialBlock& B = given[ng];
+		B.c = gam > 0 ? 1.0 : -1.0; B.u.assign(n, 0.0);
+		const double f = std::sqrt(std::fabs(gam));
+		const SV& u = pool[sq[t].first];
+		bool ok = true;
+		for (size_t q = 0; q < u.size() && ok; q++) {
+			const int pos = (int) (std::lower_bound(ids.begin(), ids.end(), u[q].first) - ids.begin());
+			if (pos >= (int) ids.size() || ids[pos] != u[q].first) { ok = false; break; }
+			B.u[pos] = f * u[q].second;
+			ok = std::isfinite(B.u[pos]);
+		}
+		if (ok) ng++;
+	}
+	if (ng == 0) { knomial_interval(H0, n, k, L, U); return 0; }
+	Q = H0; w.assign(n, 2.0); blocks.clear();
+	for (size_t b = 0; b < ng; b++) {
+		const KNomialBlock& B = given[b];
+		for (int i = 0; i < n; i++) if (B.u[i] != 0) { const double ci = B.c * B.u[i]; for (int j = 0; j < n; j++) if (B.u[j] != 0) Q[i * n + j] -= ci * B.u[j]; }
+	}
+	knomial_rewrite(Q, w, n, k, blocks);
+	for (size_t b = 0; b < ng; b++) blocks.push_back(given[b]);
+	knomial_blocks_bound(H0, n, blocks, L, U);
+	return (int) ng;
 }
 
 // bloques producto: cota rigurosa [L, U] de z^T H z en [-1,1]^m (H simetrica) a partir de bloques (u_p, v_p)
@@ -662,18 +726,25 @@ inline void product_blocks_bound(const Vec& H, int m, const std::vector<prodk::B
 // fuera; tampoco incluye F.g). Rigurosa con los cuatro cierres: el rango termino a termino va redondeado hacia
 // fuera; knomial_interval (FB_KN) y product_blocks_bound (FB_PC, FB_FULL) recalculan el residuo a partir de H y de
 // los bloques con redondeo hacia +inf, para bloques cualesquiera. La busqueda de bloques de prodk.h sigue en dobles.
-inline void remainder_bound(const QF& F, int nvar, FinalBound fb, double& L, double& U) {
-	static thread_local QF R; static thread_local Vec H;
+inline void remainder_bound(const QF& F, int nvar, FinalBound fb, double& L, double& U, const std::vector<SV>* sqpool = NULL) {
+	static thread_local QF R; static thread_local Vec H; static thread_local std::vector<int> ids;
 	static thread_local std::vector<prodk::Block> blocks;
 	const RoundUp round_up;
 	R.c = 0; R.Q = F.Q; R.lin.clear();
 	for (size_t k = 0; k < F.lin.size(); k++) if (F.lin[k].first >= nvar) R.lin.push_back(F.lin[k]);
 	qf_range(R, L, U, false);
 	if (fb == FB_TT || R.Q.empty()) return;
-	const int s = homog(R.lin, R.Q, H);
+	const int s = homog(R.lin, R.Q, H, fb == FB_SQ ? &ids : NULL);
 	double l2, u2;
 	if (fb == FB_KN) knomial_interval(H, s, q2_kn_k(), l2, u2);
-	else {
+	else if (fb == FB_SQ) {
+		// k-nomial como FB_KN, intersectado con el que parte de los cuadrados de la expresion (si hay)
+		knomial_interval(H, s, q2_kn_k(), l2, u2);
+		if (sqpool && !F.sq.empty()) {
+			double l3, u3;
+			if (knomial_interval_sq(H, s, q2_kn_k(), ids, F.sq, *sqpool, l3, u3) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
+		}
+	} else {
 		prodk::prodk_interval(H, s, true, fb == FB_FULL ? 40 : 0, 12, &blocks);
 		product_blocks_bound(H, s, blocks, l2, u2);
 	}

@@ -1,0 +1,4 @@
+# etiqueta  ejecutable  aritmetica   (binario compilado el 2026-12-09 con el cierre q2sq)
+sh  /home/jgera/ibex-local/results/q2sq-20261209/bin/ibexopt-raak  sh
+q2kn  /home/jgera/ibex-local/results/q2sq-20261209/bin/ibexopt-raak  q2kn
+q2sq  /home/jgera/ibex-local/results/q2sq-20261209/bin/ibexopt-raak  q2sq

@@ -1,0 +1,80 @@
+===== Optimizacion, 60 s (221 instancias completas)
+instancias por familia: fqf 54, ibex 41, synl 24, synq 78, synt 24
+   sh    resueltas 161 | fqf 34  ibex 29  synl 23  synq 55  synt 20
+   q2kn  resueltas 190 | fqf 37  ibex 31  synl 24  synq 78  synt 20
+   q2sq  resueltas 190 | fqf 37  ibex 31  synl 24  synq 78  synt 20
+otros estados: {'sh': {'TIME': 58, 'ERROR': 2}, 'q2kn': {'TIME': 29, 'ERROR': 2}, 'q2sq': {'TIME': 29, 'ERROR': 2}}
+inconsistencias de optimo: 0 []
+CPU total (h): {'sh': 1.2, 'q2kn': 0.6, 'q2sq': 0.6}
+resueltas dentro de T segundos de CPU:
+   T=  10  sh 137  q2kn 178  q2sq 178
+   T=  30  sh 151  q2kn 186  q2sq 186
+   T=  60  sh 161  q2kn 190  q2sq 190
+
+q2sq / q2kn : ambas 190; solo q2kn 0; solo q2sq 0
+   TODAS  n=190 celdas 0.997 tiempo 1.006 (celdas: gana 2, empata 188, pierde 0; min 0.556 max 1.00) | >=30 s: n=4 celdas 1.000 tiempo 1.003 | t/celda (>=1 s, n=55) 1.013
+   fqf    n= 37 celdas 1.000 tiempo 1.008 (celdas: gana 0, empata 37, pierde 0; min 1.000 max 1.00) | >=30 s: n=2 celdas 1.000 tiempo 1.007 | t/celda (>=1 s, n=10) 1.011
+   ibex   n= 31 celdas 0.979 tiempo 0.984 (celdas: gana 2, empata 29, pierde 0; min 0.556 max 1.00) | >=30 s: n=2 celdas 1.000 tiempo 1.000 | t/celda (>=1 s, n=19) 1.022
+   synl   n= 24 celdas 1.000 tiempo 1.028 (celdas: gana 0, empata 24, pierde 0; min 1.000 max 1.00) | t/celda (>=1 s, n=5) 0.981
+   synq   n= 78 celdas 1.000 tiempo 1.014 (celdas: gana 0, empata 78, pierde 0; min 1.000 max 1.00) | t/celda (>=1 s, n=13) 1.015
+   synt   n= 20 celdas 1.000 tiempo 0.976 (celdas: gana 0, empata 20, pierde 0; min 1.000 max 1.00) | t/celda (>=1 s, n=8) 1.008
+   donde mas pierde q2sq: []
+   ninguna termina: 29; mejor cota inferior q2kn 15, q2sq 5
+
+q2kn / sh : ambas 161; solo sh 0; solo q2kn 29
+   TODAS  n=161 celdas 0.353 tiempo 0.368 (celdas: gana 107, empata 42, pierde 12; min 0.003 max 2.55) | >=30 s: n=10 celdas 0.021 tiempo 0.022 | t/celda (>=1 s, n=37) 0.955
+   fqf    n= 34 celdas 0.607 tiempo 0.562 (celdas: gana 19, empata 15, pierde 0; min 0.121 max 1.00) | >=30 s: n=1 celdas 0.121 tiempo 0.102 | t/celda (>=1 s, n=7) 0.723
+   ibex   n= 29 celdas 0.712 tiempo 0.707 (celdas: gana 16, empata 7, pierde 6; min 0.003 max 2.55) | >=30 s: n=1 celdas 0.003 tiempo 0.005 | t/celda (>=1 s, n=17) 1.007
+   synl   n= 23 celdas 0.715 tiempo 0.769 (celdas: gana 12, empata 7, pierde 4; min 0.254 max 1.37) | >=30 s: n=1 celdas 0.292 tiempo 0.264 | t/celda (>=1 s, n=4) 1.114
+   synq   n= 55 celdas 0.093 tiempo 0.107 (celdas: gana 52, empata 2, pierde 1; min 0.003 max 1.17) | >=30 s: n=6 celdas 0.008 tiempo 0.009 | t/celda (>=1 s, n=1) 1.011
+   synt   n= 20 celdas 0.879 tiempo 0.887 (celdas: gana 8, empata 11, pierde 1; min 0.390 max 1.20) | >=30 s: n=1 celdas 0.390 tiempo 0.403 | t/celda (>=1 s, n=8) 1.001
+   donde mas pierde q2kn: [('ex5_2_2_case3', 22, 56), ('ex8_4_4bis', 10294, 17368), ('synl_n10_d50_s1', 120, 164), ('synl_n03_d50_s3', 12, 16), ('synl_n08_d50_s2', 12, 16), ('himmel16', 3412, 4330)]
+   ninguna termina: 29; mejor cota inferior sh 4, q2kn 24
+
+q2sq / sh : ambas 161; solo sh 0; solo q2sq 29
+   TODAS  n=161 celdas 0.351 tiempo 0.370 (celdas: gana 108, empata 42, pierde 11; min 0.003 max 2.55) | >=30 s: n=10 celdas 0.021 tiempo 0.022 | t/celda (>=1 s, n=38) 0.978
+   fqf    n= 34 celdas 0.607 tiempo 0.567 (celdas: gana 19, empata 15, pierde 0; min 0.121 max 1.00) | >=30 s: n=1 celdas 0.121 tiempo 0.103 | t/celda (>=1 s, n=7) 0.732
+   ibex   n= 29 celdas 0.697 tiempo 0.695 (celdas: gana 17, empata 7, pierde 5; min 0.003 max 2.55) | >=30 s: n=1 celdas 0.003 tiempo 0.004 | t/celda (>=1 s, n=17) 1.032
+   synl   n= 23 celdas 0.715 tiempo 0.797 (celdas: gana 12, empata 7, pierde 4; min 0.254 max 1.37) | >=30 s: n=1 celdas 0.292 tiempo 0.265 | t/celda (>=1 s, n=4) 1.128
+   synq   n= 55 celdas 0.093 tiempo 0.108 (celdas: gana 52, empata 2, pierde 1; min 0.003 max 1.17) | >=30 s: n=6 celdas 0.008 tiempo 0.010 | t/celda (>=1 s, n=2) 1.133
+   synt   n= 20 celdas 0.879 tiempo 0.866 (celdas: gana 8, empata 11, pierde 1; min 0.390 max 1.20) | >=30 s: n=1 celdas 0.390 tiempo 0.403 | t/celda (>=1 s, n=8) 1.009
+   donde mas pierde q2sq: [('ex5_2_2_case3', 22, 56), ('synl_n10_d50_s1', 120, 164), ('synl_n03_d50_s3', 12, 16), ('synl_n08_d50_s2', 12, 16), ('synt_n05_d50_s1', 120, 144), ('himmel16', 3412, 4072)]
+   ninguna termina: 29; mejor cota inferior sh 5, q2sq 23
+
+--- sobre las 161 que resuelven las tres
+
+q2sq / q2kn (tres): ambas 161; solo q2kn 0; solo q2sq 0
+   TODAS  n=161 celdas 0.996 tiempo 1.005 (celdas: gana 2, empata 159, pierde 0; min 0.556 max 1.00) | t/celda (>=1 s, n=37) 1.018
+   fqf    n= 34 celdas 1.000 tiempo 1.008 (celdas: gana 0, empata 34, pierde 0; min 1.000 max 1.00) | t/celda (>=1 s, n=7) 1.013
+   ibex   n= 29 celdas 0.978 tiempo 0.983 (celdas: gana 2, empata 27, pierde 0; min 0.556 max 1.00) | t/celda (>=1 s, n=17) 1.025
+   synl   n= 23 celdas 1.000 tiempo 1.036 (celdas: gana 0, empata 23, pierde 0; min 1.000 max 1.00) | t/celda (>=1 s, n=4) 1.012
+   synq   n= 55 celdas 1.000 tiempo 1.013 (celdas: gana 0, empata 55, pierde 0; min 1.000 max 1.00) | t/celda (>=1 s, n=1) 1.032
+   synt   n= 20 celdas 1.000 tiempo 0.976 (celdas: gana 0, empata 20, pierde 0; min 1.000 max 1.00) | t/celda (>=1 s, n=8) 1.008
+   donde mas pierde q2sq: []
+
+q2kn / sh (tres): ambas 161; solo sh 0; solo q2kn 0
+   TODAS  n=161 celdas 0.353 tiempo 0.368 (celdas: gana 107, empata 42, pierde 12; min 0.003 max 2.55) | >=30 s: n=10 celdas 0.021 tiempo 0.022 | t/celda (>=1 s, n=37) 0.955
+   fqf    n= 34 celdas 0.607 tiempo 0.562 (celdas: gana 19, empata 15, pierde 0; min 0.121 max 1.00) | >=30 s: n=1 celdas 0.121 tiempo 0.102 | t/celda (>=1 s, n=7) 0.723
+   ibex   n= 29 celdas 0.712 tiempo 0.707 (celdas: gana 16, empata 7, pierde 6; min 0.003 max 2.55) | >=30 s: n=1 celdas 0.003 tiempo 0.005 | t/celda (>=1 s, n=17) 1.007
+   synl   n= 23 celdas 0.715 tiempo 0.769 (celdas: gana 12, empata 7, pierde 4; min 0.254 max 1.37) | >=30 s: n=1 celdas 0.292 tiempo 0.264 | t/celda (>=1 s, n=4) 1.114
+   synq   n= 55 celdas 0.093 tiempo 0.107 (celdas: gana 52, empata 2, pierde 1; min 0.003 max 1.17) | >=30 s: n=6 celdas 0.008 tiempo 0.009 | t/celda (>=1 s, n=1) 1.011
+   synt   n= 20 celdas 0.879 tiempo 0.887 (celdas: gana 8, empata 11, pierde 1; min 0.390 max 1.20) | >=30 s: n=1 celdas 0.390 tiempo 0.403 | t/celda (>=1 s, n=8) 1.001
+   donde mas pierde q2kn: [('ex5_2_2_case3', 22, 56), ('ex8_4_4bis', 10294, 17368), ('synl_n10_d50_s1', 120, 164), ('synl_n03_d50_s3', 12, 16), ('synl_n08_d50_s2', 12, 16), ('himmel16', 3412, 4330)]
+
+q2sq / sh (tres): ambas 161; solo sh 0; solo q2sq 0
+   TODAS  n=161 celdas 0.351 tiempo 0.370 (celdas: gana 108, empata 42, pierde 11; min 0.003 max 2.55) | >=30 s: n=10 celdas 0.021 tiempo 0.022 | t/celda (>=1 s, n=38) 0.978
+   fqf    n= 34 celdas 0.607 tiempo 0.567 (celdas: gana 19, empata 15, pierde 0; min 0.121 max 1.00) | >=30 s: n=1 celdas 0.121 tiempo 0.103 | t/celda (>=1 s, n=7) 0.732
+   ibex   n= 29 celdas 0.697 tiempo 0.695 (celdas: gana 17, empata 7, pierde 5; min 0.003 max 2.55) | >=30 s: n=1 celdas 0.003 tiempo 0.004 | t/celda (>=1 s, n=17) 1.032
+   synl   n= 23 celdas 0.715 tiempo 0.797 (celdas: gana 12, empata 7, pierde 4; min 0.254 max 1.37) | >=30 s: n=1 celdas 0.292 tiempo 0.265 | t/celda (>=1 s, n=4) 1.128
+   synq   n= 55 celdas 0.093 tiempo 0.108 (celdas: gana 52, empata 2, pierde 1; min 0.003 max 1.17) | >=30 s: n=6 celdas 0.008 tiempo 0.010 | t/celda (>=1 s, n=2) 1.133
+   synt   n= 20 celdas 0.879 tiempo 0.866 (celdas: gana 8, empata 11, pierde 1; min 0.390 max 1.20) | >=30 s: n=1 celdas 0.390 tiempo 0.403 | t/celda (>=1 s, n=8) 1.009
+   donde mas pierde q2sq: [('ex5_2_2_case3', 22, 56), ('synl_n10_d50_s1', 120, 164), ('synl_n03_d50_s3', 12, 16), ('synl_n08_d50_s2', 12, 16), ('synt_n05_d50_s1', 120, 144), ('himmel16', 3412, 4072)]
+
+q2sq cambia las celdas de q2kn en 2 de 161 (resueltas por las tres); baja en 2, sube en 0
+por familia: {'ibex': 2}
+   instancia, celdas q2kn, q2sq, sh
+   ex8_4_4bis                       17368      9648     10294  (0.556)
+   himmel16                          4330      4072      3412  (0.940)
+
+q2kn frente al barrido 29: 190 comunes resueltas, celdas distintas en 0 []
+sh frente al barrido 29: 161 comunes resueltas, celdas distintas en 0 []

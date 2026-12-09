@@ -12,7 +12,8 @@
 //        a la magnitud de los terminos (el redondeo en dobles es del orden de 2^-52).
 //
 // Uso: test_q2_contencion <sistema.bch> [cajas=200] [puntos por caja=20] [fb=0] [ext=0|1] [control=0|1|2] [semilla=1]
-//   fb       encierro final de la fila: 0 termino a termino, 1 k-nomial, 2 bloques producto, 3 bloques con triples
+//   fb       encierro final de la fila: 0 termino a termino, 1 k-nomial, 2 bloques producto, 3 bloques con triples,
+//            4 k-nomial con los cuadrados de la expresion (q2sq)
 //   ext=1    sistema extendido de ibexopt (objetivo como restriccion)
 //   control  0 prueba normal; 1 toma g = 0; 2 reduce los simbolos de error a [-0.9, 0.9]. Con 1 y 2 la prueba
 //            DEBE encontrar fallas: es el control de que detecta una cota insuficiente.
@@ -48,6 +49,7 @@ int main(int argc, char** argv) {
 	long chk2 = 0, bad2 = 0, nonzero2 = 0;
 	double max_ratio = 0, max_g_rel = 0;
 	quad2::Eval E(n);
+	E.track_sq = (fb == quad2::FB_SQ);
 	std::vector<Interval> P, Z;
 	std::vector<Q128> PQ, ZQ; std::vector<char> poly;
 	for (int b = 0; b < nb; b++) {
@@ -85,7 +87,7 @@ int main(int argc, char** argv) {
 				if (control != 1) err += (Interval(a[i]) - Interval(row[i]) * r).mag();
 			}
 			double L = 0, Uu = 0;
-			if (row_ok) { quad2::remainder_bound(F, n, fb, L, Uu); row_ok = std::isfinite(L) && std::isfinite(Uu) && std::isfinite(err); }
+			if (row_ok) { quad2::remainder_bound(F, n, fb, L, Uu, &E.sqpool); row_ok = std::isfinite(L) && std::isfinite(Uu) && std::isfinite(err); }
 			if (control == 2) { L *= 0.9; Uu *= 0.9; }
 			std::vector<double> xm(n), xr(n);
 			for (int i = 0; i < n; i++) quad2::mid_rad(box[i], xm[i], xr[i]);

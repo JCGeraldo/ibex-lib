@@ -1,0 +1,4 @@
+fecha: 2026-12-09 10:16:30
+55a63d8dad6c3ef74119200fe136b4ea  /home/jgera/ibex-local/results/q2pc-rigor-20261203/bin/rig/ibexopt-raak
+T=900 s, 6 corridas en paralelo, semilla por omision
+LISTO
