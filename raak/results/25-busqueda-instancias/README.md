@@ -57,6 +57,48 @@ instancia en `escaneo/`.
 La relajación continua de `johnall` (binarias en [0, 1], 194 variables) no devolvió nada en 200 s con un
 límite de 60 s; no se investigó. `saa_2` no se convirtió.
 
+## `johnall` en detalle
+
+Origen: MINLPLib, instancia `johnall` (añadida el 2001-05-01; fuente «GAMS Client», área «Asset Management»).
+La página no trae descripción ni referencia; lo que sigue se dedujo de las ecuaciones del modelo.
+
+- Variables continuas `x1`, `x2`, `x3`, `x4` en [0, 1], con `x1 + x2 + x3 + x4 = 1` (ecuación `e2`): reparto de
+  una cartera entre tres activos y un resto. `x4` solo aparece en esa ecuación.
+- Cada factor tiene la forma `1 + r1*x1 + r2*x2 + r3*x3`: el retorno de la cartera en un periodo. El producto
+  de 12 factores es la riqueza acumulada tras 12 periodos en un escenario.
+- Objetivo (`e1`): minimizar el negativo de la suma de 190 de esos productos (un producto por escenario).
+- Restricciones `e3` a `e192`: una por escenario, `producto - c_s * b_s >= 0` con `b_s` binaria y `c_s` entre
+  1,03 y 1,06 aproximadamente.
+- Restricción `e193`: `(1/190) * suma de b_s >= 0.1`, es decir, al menos el 10 % de los escenarios debe
+  superar su umbral.
+- En total 4 variables continuas, 190 binarias, 380 cadenas de 12 factores (190 en el objetivo y 190 en las
+  restricciones) y 12 540 productos de dos formas afines cuando la aritmética afín multiplica factor a factor.
+- Mejor valor conocido del modelo original (MINLPLib): −224.7301616.
+
+Conversión (desde `~/ibex-local`, con el modelo en `instancias/externas/minlplib/minlplib/gms/`):
+
+```
+python -I analysis/gams2minibex.py johnall.gms johnall_obj.bch --relax --solo-objetivo e2
+python -I analysis/gams2minibex.py johnall.gms johnall_rel.bch --relax
+python -I analysis/gams2minibex.py st_e25.gms st_e25.bch --cota x1=7.294,x2=56.05,x3=3.768,x4=16.91
+```
+
+En `st_e25.bch` el objetivo se reescribió a mano como `(A)*(B)`; el conversor deja `-(-(A)*(B))`.
+
+Corridas del 2026-11-20, una por variante, mientras corría la etapa 8 de `24-final-0015` (los tiempos no son
+comparables con nada): `ibexopt-raak --lr=art --arith=raa --knomial_k=<0|6> --trig=auto -t 45 <archivo>`.
+No se probaron AF2 ni k = 2, 3, 4.
+
+Pendiente:
+
+- `johnall_rel.bch` (binarias relajadas a [0, 1]; 194 variables, 192 restricciones) no está en el repositorio;
+  queda en `~/ibex-local/instancias/multiplicativos/`. Con `-t 60` no imprimió nada y se cortó a los 200 s en
+  las dos variantes: el solver no llega a revisar el límite de tiempo. No se sabe en qué fase se queda.
+- La coincidencia del óptimo de `johnall_obj` con el del modelo original se observó a la precisión del solver
+  (intervalo [−224.730387, −224.730162]); no se verificó que el punto encontrado cumpla las restricciones por
+  escenario con alguna asignación de binarias.
+- `saa_2` (5 activos, 2000 escenarios) no se convirtió.
+
 ## Lectura
 
 La estructura que aprovecha el k-nomial casi no aparece en estas bibliotecas, y donde aparece con datos
