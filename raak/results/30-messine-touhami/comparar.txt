@@ -1,0 +1,94 @@
+== caja inicial: intervalo de f (forma sola)
+ej41    f*=None
+   MT06 GQF              [-24, 24]   (cruces fusionados: [-24, 24]; errores e+ 0 e- 0 e 16)
+   nuestro (prod)  q2 [-18.25, 18.25]  q2kn [-18.25, 18.25]  q2pc [-18.25, 18.25]  q2full [-18.25, 18.25]  | nodo [-18.25, 18.25]  simbolos de error 2
+   nuestro (pow)  q2 [-14.25, 14.25]  q2kn [-14.25, 14.25]  q2pc [-14.25, 14.25]  q2full [-14.25, 14.25]  | nodo [-14.25, 14.25]  simbolos de error 2
+prop44  f*=None
+   MT06 GQF              [-92.17, 157.31]   (cruces fusionados: [-71.11, 136.25]; errores e+ 0 e- 0 e 0)
+   nuestro (prod)  q2 [-58.0511, 132.19]  q2kn [-58.0511, 132.19]  q2pc [-39.2361, 132.19]  q2full [-39.2182, 130.922]  | nodo [-58.0511, 132.19]  simbolos de error 0
+   nuestro (pow)  q2 [-58.0511, 132.19]  q2kn [-58.0511, 132.19]  q2pc [-39.2361, 132.19]  q2full [-39.2182, 130.922]  | nodo [-58.0511, 132.19]  simbolos de error 0
+n6      f*=None
+   MT06 GQF              [-813.546, 738.771]   (cruces fusionados: [-507.021, 432.246]; errores e+ 0 e- 0 e 0)
+   nuestro (prod)  q2 [-492.668, 349.716]  q2kn [-492.668, 302.232]  q2pc [-482.41, 227.182]  q2full [-481.177, 211.097]  | nodo [-492.668, 349.716]  simbolos de error 0
+   nuestro (pow)  q2 [-492.668, 349.716]  q2kn [-492.668, 302.232]  q2pc [-482.41, 227.182]  q2full [-481.177, 211.097]  | nodo [-492.668, 349.716]  simbolos de error 0
+f1      f*=-3.5
+   MT06 GQF              [-109, 261]   (cruces fusionados: [-109, 261]; errores e+ 0 e- 0 e 52.5)
+   nuestro (prod)  q2 [-68.4401, 261]  q2kn [-68.4401, 261]  q2pc [-56.0026, 261]  q2full [-56.0026, 261]  | nodo [-68.4401, 261]  simbolos de error 2
+   nuestro (pow)  q2 [-68.4401, 261]  q2kn [-68.4401, 261]  q2pc [-56.0026, 261]  q2full [-56.0026, 261]  | nodo [-59, 261]  simbolos de error 2
+f2      f*=-1042000
+   MT06 GQF              [-142000, 142000]   (cruces fusionados: [-142000, 142000]; errores e+ 0 e- 0 e 1.42e+05)
+   nuestro (prod)  q2 [-142000, 142000]  q2kn [-142000, 142000]  q2pc [-142000, 142000]  q2full [-142000, 142000]  | nodo [-142000, 142000]  simbolos de error 5
+   nuestro (pow)  q2 [-145849, 145849]  q2kn [-145849, 145849]  q2pc [-145849, 145849]  q2full [-145849, 145849]  | nodo [-142000, 142000]  simbolos de error 5
+f3      f*=0.45
+   MT06 GQF              [-89.5, 372.5]   (cruces fusionados: [-89.5, 372.5]; errores e+ 0 e- 0 e 0)
+   nuestro (prod)  q2 [0.45, 372.5]  q2kn [0.45, 372.5]  q2pc [0.45, 372.5]  q2full [0.45, 372.5]  | nodo [0.45, 372.5]  simbolos de error 0
+   nuestro (pow)  q2 [0.45, 372.5]  q2kn [0.45, 372.5]  q2pc [0.45, 372.5]  q2full [0.45, 372.5]  | nodo [0.45, 372.5]  simbolos de error 0
+f4      f*=3
+   MT06 GQF              [-1.53136e+08, 1.58871e+08]   (cruces fusionados: [-1.53136e+08, 1.58871e+08]; errores e+ 6.482e+06 e- 7.661e+05 e 1.523e+08)
+   nuestro (prod)  q2 [-7.92249e+07, 7.96043e+07]  q2kn [-7.92249e+07, 7.96043e+07]  q2pc [-7.86468e+07, 7.96043e+07]  q2full [-7.61986e+07, 7.96043e+07]  | nodo [-4.41949e+07, 7.96043e+07]  simbolos de error 3
+   nuestro (pow)  q2 [-7.92249e+07, 7.96043e+07]  q2kn [-7.92249e+07, 7.96043e+07]  q2pc [-7.86468e+07, 7.96043e+07]  q2full [-7.61986e+07, 7.96043e+07]  | nodo [-4.41949e+07, 7.96043e+07]  simbolos de error 3
+f5      f*=-36
+   MT06 GQF              [-304, 320]   (cruces fusionados: [-304, 320]; errores e+ 0 e- 0 e 304)
+   nuestro (prod)  q2 [-160, 160]  q2kn [-160, 160]  q2pc [-160, 160]  q2full [-160, 160]  | nodo [-160, 160]  simbolos de error 4
+   nuestro (pow)  q2 [-160, 153]  q2kn [-160, 153]  q2pc [-160, 148]  q2full [-160, 148]  | nodo [-160, 108]  simbolos de error 3
+f6      f*=5.77
+   MT06 GQF              [-201, 771]   (cruces fusionados: [-201, 771]; errores e+ 0 e- 0 e 0)
+   nuestro (prod)  q2 [-70.25, 771]  q2kn [-70.25, 771]  q2pc [-7.875, 771]  q2full [-7.875, 771]  | nodo [-70.25, 771]  simbolos de error 0
+   nuestro (pow)  q2 [-70.25, 771]  q2kn [-70.25, 771]  q2pc [-7.875, 771]  q2full [-7.875, 771]  | nodo [-70.25, 771]  simbolos de error 0
+f7      f*=-1667708716.3372
+   MT06 GQF              [-1.66681e+09, 1.66681e+09]   (cruces fusionados: [-1.66681e+09, 1.66681e+09]; errores e+ 0 e- 0 e 1.667e+09)
+   nuestro (prod)  q2 [-1.66681e+09, 1.66681e+09]  q2kn [-1.66681e+09, 1.66681e+09]  q2pc [-1.66681e+09, 1.66681e+09]  q2full [-1.66681e+09, 1.66681e+09]  | nodo [-1.66681e+09, 1.66681e+09]  simbolos de error 9
+   nuestro (pow)  q2 [-3.54316e+09, 3.54316e+09]  q2kn [-3.54316e+09, 3.54316e+09]  q2pc [-3.54316e+09, 3.54316e+09]  q2full [-3.54316e+09, 3.54316e+09]  | nodo [-1.66681e+09, 1.66681e+09]  simbolos de error 8
+f8      f*=-1.03162845348366
+   MT06 GQF              [-3.33339e+17, 3.33339e+17]   (cruces fusionados: [-3.33339e+17, 3.33339e+17]; errores e+ 0 e- 0 e 3.333e+17)
+   nuestro (prod)  q2 [-2.50003e+17, 3.33337e+17]  q2kn [-2.50003e+17, 3.33337e+17]  q2pc [-1.66669e+17, 3.33337e+17]  q2full [-1.66669e+17, 3.33337e+17]  | nodo [-2.50003e+17, 3.33337e+17]  simbolos de error 4
+   nuestro (pow)  q2 [-2.10001e+12, 3.33337e+17]  q2kn [-2.10001e+12, 3.33337e+17]  q2pc [-2.1e+12, 3.33337e+17]  q2full [-2.1e+12, 3.33337e+17]  | nodo [-2.10001e+12, 3.33337e+17]  simbolos de error 3
+f9      f*=-12001.8518518519
+   MT06 GQF              [-17600, 18200]   (cruces fusionados: [-17600, 18200]; errores e+ 0 e- 0 e 1.7e+04)
+   nuestro (prod)  q2 [-17400, 18200]  q2kn [-17400, 18200]  q2pc [-17225, 18200]  q2full [-17231.8, 17653.4]  | nodo [-17400, 18200]  simbolos de error 4
+   nuestro (pow)  q2 [-12784.9, 13584.9]  q2kn [-12784.9, 13584.9]  q2pc [-12609.9, 13584.9]  q2full [-12634.5, 13178.9]  | nodo [-12600, 13200]  simbolos de error 4
+f10     f*=-0.61585524178857
+   MT06 GQF              [-1.40469e+08, 1.40514e+08]   (cruces fusionados: [-1.40469e+08, 1.40514e+08]; errores e+ 0 e- 0 e 1.404e+08)
+   nuestro (prod)  q2 [-8.48577e+07, 1.21389e+08]  q2kn [-8.32003e+07, 1.21389e+08]  q2pc [-5.42262e+07, 1.21389e+08]  q2full [-5.42262e+07, 1.21389e+08]  | nodo [-8.48577e+07, 1.21389e+08]  simbolos de error 9
+   nuestro (pow)  q2 [-5.12914e+07, 1.30313e+08]  q2kn [-5.12914e+07, 1.14042e+08]  q2pc [-5.12914e+07, 1.14042e+08]  q2full [-5.12914e+07, 1.12212e+08]  | nodo [-5.00314e+07, 1.21389e+08]  simbolos de error 9
+
+== subcajas aleatorias: ancho nuestro / ancho GQF (media geometrica, 200 cajas por escala); y fraccion con cota inferior mejor que GQF
+ej41    escala 1      q2/prod 0.760 (100%)  q2kn/prod 0.760 (100%)  q2pc/prod 0.760 (100%)  q2full/prod 0.760 (100%)  q2/pow 0.594 (100%)  q2kn/pow 0.594 (100%)  q2pc/pow 0.594 (100%)  q2full/pow 0.594 (100%)
+ej41    escala 0.1    q2/prod 0.937 (100%)  q2kn/prod 0.937 (100%)  q2pc/prod 0.880 (100%)  q2full/prod 0.875 (100%)  q2/pow 0.928 (100%)  q2kn/pow 0.928 (100%)  q2pc/pow 0.868 (100%)  q2full/pow 0.864 (100%)
+ej41    escala 0.01   q2/prod 0.992 (100%)  q2kn/prod 0.992 (100%)  q2pc/prod 0.982 (100%)  q2full/prod 0.982 (100%)  q2/pow 0.992 (100%)  q2kn/pow 0.992 (100%)  q2pc/pow 0.982 (100%)  q2full/pow 0.982 (100%)
+prop44  escala 1      q2/prod 0.763 (100%)  q2kn/prod 0.763 (100%)  q2pc/prod 0.687 (100%)  q2full/prod 0.682 (100%)  q2/pow 0.763 (100%)  q2kn/pow 0.763 (100%)  q2pc/pow 0.687 (100%)  q2full/pow 0.682 (100%)
+prop44  escala 0.1    q2/prod 0.956 (100%)  q2kn/prod 0.956 (100%)  q2pc/prod 0.936 (100%)  q2full/prod 0.938 (100%)  q2/pow 0.956 (100%)  q2kn/pow 0.956 (100%)  q2pc/pow 0.936 (100%)  q2full/pow 0.938 (100%)
+prop44  escala 0.01   q2/prod 0.995 (100%)  q2kn/prod 0.995 (100%)  q2pc/prod 0.993 (100%)  q2full/prod 0.993 (100%)  q2/pow 0.995 (100%)  q2kn/pow 0.995 (100%)  q2pc/pow 0.993 (100%)  q2full/pow 0.993 (100%)
+n6      escala 1      q2/prod 0.543 (100%)  q2kn/prod 0.512 (100%)  q2pc/prod 0.457 (100%)  q2full/prod 0.446 (100%)  q2/pow 0.543 (100%)  q2kn/pow 0.512 (100%)  q2pc/pow 0.457 (100%)  q2full/pow 0.446 (100%)
+n6      escala 0.1    q2/prod 0.839 (100%)  q2kn/prod 0.830 (100%)  q2pc/prod 0.790 (100%)  q2full/prod 0.781 (100%)  q2/pow 0.839 (100%)  q2kn/pow 0.830 (100%)  q2pc/pow 0.790 (100%)  q2full/pow 0.781 (100%)
+n6      escala 0.01   q2/prod 0.978 (100%)  q2kn/prod 0.977 (100%)  q2pc/prod 0.971 (100%)  q2full/prod 0.970 (100%)  q2/pow 0.978 (100%)  q2kn/pow 0.977 (100%)  q2pc/pow 0.971 (100%)  q2full/pow 0.970 (100%)
+f1      escala 1      q2/prod 0.890 (100%)  q2kn/prod 0.890 (100%)  q2pc/prod 0.857 (100%)  q2full/prod 0.857 (100%)  q2/pow 0.890 (100%)  q2kn/pow 0.890 (100%)  q2pc/pow 0.857 (100%)  q2full/pow 0.857 (100%)
+f1      escala 0.1    q2/prod 0.923 (100%)  q2kn/prod 0.923 (100%)  q2pc/prod 0.899 (100%)  q2full/prod 0.898 (100%)  q2/pow 0.919 (100%)  q2kn/pow 0.919 (100%)  q2pc/pow 0.895 (100%)  q2full/pow 0.895 (100%)
+f1      escala 0.01   q2/prod 0.987 (100%)  q2kn/prod 0.987 (100%)  q2pc/prod 0.984 (100%)  q2full/prod 0.984 (100%)  q2/pow 0.987 (100%)  q2kn/pow 0.987 (100%)  q2pc/pow 0.984 (100%)  q2full/pow 0.984 (100%)
+f2      escala 1      q2/prod 1.000 (100%)  q2kn/prod 1.000 (100%)  q2pc/prod 1.000 (100%)  q2full/prod 1.000 (100%)  q2/pow 1.027 (0%)  q2kn/pow 1.027 (0%)  q2pc/pow 1.027 (0%)  q2full/pow 1.027 (0%)
+f2      escala 0.1    q2/prod 0.953 (100%)  q2kn/prod 0.952 (100%)  q2pc/prod 0.953 (100%)  q2full/prod 0.878 (100%)  q2/pow 0.955 (99%)  q2kn/pow 0.954 (99%)  q2pc/pow 0.852 (99%)  q2full/pow 0.837 (99%)
+f2      escala 0.01   q2/prod 0.993 (100%)  q2kn/prod 0.992 (100%)  q2pc/prod 0.993 (100%)  q2full/prod 0.980 (100%)  q2/pow 0.994 (100%)  q2kn/pow 0.994 (100%)  q2pc/pow 0.971 (100%)  q2full/pow 0.971 (100%)
+f3      escala 1      q2/prod 0.805 (100%)  q2kn/prod 0.805 (100%)  q2pc/prod 0.805 (100%)  q2full/prod 0.805 (100%)  q2/pow 0.805 (100%)  q2kn/pow 0.805 (100%)  q2pc/pow 0.805 (100%)  q2full/pow 0.805 (100%)
+f3      escala 0.1    q2/prod 0.971 (100%)  q2kn/prod 0.971 (100%)  q2pc/prod 0.971 (100%)  q2full/prod 0.971 (100%)  q2/pow 0.971 (100%)  q2kn/pow 0.971 (100%)  q2pc/pow 0.971 (100%)  q2full/pow 0.971 (100%)
+f3      escala 0.01   q2/prod 0.997 (100%)  q2kn/prod 0.997 (100%)  q2pc/prod 0.997 (100%)  q2full/prod 0.997 (100%)  q2/pow 0.997 (100%)  q2kn/pow 0.997 (100%)  q2pc/pow 0.997 (100%)  q2full/pow 0.997 (100%)
+f4      escala 1      q2/prod 0.509 (100%)  q2kn/prod 0.509 (100%)  q2pc/prod 0.507 (100%)  q2full/prod 0.499 (100%)  q2/pow 0.509 (100%)  q2kn/pow 0.509 (100%)  q2pc/pow 0.507 (100%)  q2full/pow 0.499 (100%)
+f4      escala 0.1    q2/prod 0.794 (100%)  q2kn/prod 0.791 (100%)  q2pc/prod 0.737 (100%)  q2full/prod 0.716 (100%)  q2/pow 0.794 (100%)  q2kn/pow 0.791 (100%)  q2pc/pow 0.737 (100%)  q2full/pow 0.716 (100%)
+f4      escala 0.01   q2/prod 0.962 (100%)  q2kn/prod 0.962 (100%)  q2pc/prod 0.934 (100%)  q2full/prod 0.934 (100%)  q2/pow 0.962 (100%)  q2kn/pow 0.962 (100%)  q2pc/pow 0.934 (100%)  q2full/pow 0.934 (100%)
+f5      escala 1      q2/prod 0.513 (100%)  q2kn/prod 0.513 (100%)  q2pc/prod 0.513 (100%)  q2full/prod 0.513 (100%)  q2/pow 0.502 (100%)  q2kn/pow 0.502 (100%)  q2pc/pow 0.494 (100%)  q2full/pow 0.494 (100%)
+f5      escala 0.1    q2/prod 0.925 (100%)  q2kn/prod 0.925 (100%)  q2pc/prod 0.833 (100%)  q2full/prod 0.828 (100%)  q2/pow 0.924 (100%)  q2kn/pow 0.923 (100%)  q2pc/pow 0.823 (100%)  q2full/pow 0.819 (100%)
+f5      escala 0.01   q2/prod 0.990 (100%)  q2kn/prod 0.990 (100%)  q2pc/prod 0.960 (100%)  q2full/prod 0.960 (100%)  q2/pow 0.990 (100%)  q2kn/pow 0.990 (100%)  q2pc/pow 0.960 (100%)  q2full/pow 0.960 (100%)
+f6      escala 1      q2/prod 0.865 (100%)  q2kn/prod 0.865 (100%)  q2pc/prod 0.801 (100%)  q2full/prod 0.801 (100%)  q2/pow 0.865 (100%)  q2kn/pow 0.865 (100%)  q2pc/pow 0.801 (100%)  q2full/pow 0.801 (100%)
+f6      escala 0.1    q2/prod 0.947 (100%)  q2kn/prod 0.947 (100%)  q2pc/prod 0.940 (100%)  q2full/prod 0.937 (100%)  q2/pow 0.947 (100%)  q2kn/pow 0.947 (100%)  q2pc/pow 0.940 (100%)  q2full/pow 0.937 (100%)
+f6      escala 0.01   q2/prod 0.994 (100%)  q2kn/prod 0.994 (100%)  q2pc/prod 0.993 (100%)  q2full/prod 0.993 (100%)  q2/pow 0.994 (100%)  q2kn/pow 0.994 (100%)  q2pc/pow 0.993 (100%)  q2full/pow 0.993 (100%)
+f7      escala 1      q2/prod 1.000 (100%)  q2kn/prod 1.000 (100%)  q2pc/prod 1.000 (100%)  q2full/prod 1.000 (100%)  q2/pow 2.126 (0%)  q2kn/pow 2.126 (0%)  q2pc/pow 2.126 (0%)  q2full/pow 2.126 (0%)
+f7      escala 0.1    q2/prod 0.926 (100%)  q2kn/prod 0.903 (100%)  q2pc/prod 0.925 (100%)  q2full/prod 0.832 (100%)  q2/pow 0.974 (96%)  q2kn/pow 0.974 (96%)  q2pc/pow 0.974 (96%)  q2full/pow 0.888 (96%)
+f7      escala 0.01   q2/prod 0.970 (100%)  q2kn/prod 0.967 (100%)  q2pc/prod 0.970 (100%)  q2full/prod 0.938 (100%)  q2/pow 0.992 (100%)  q2kn/pow 0.992 (100%)  q2pc/pow 0.992 (100%)  q2full/pow 0.965 (100%)
+f8      escala 1      q2/prod 0.875 (100%)  q2kn/prod 0.875 (100%)  q2pc/prod 0.750 (100%)  q2full/prod 0.750 (100%)  q2/pow 0.500 (100%)  q2kn/pow 0.500 (100%)  q2pc/pow 0.500 (100%)  q2full/pow 0.500 (100%)
+f8      escala 0.1    q2/prod 0.823 (100%)  q2kn/prod 0.823 (100%)  q2pc/prod 0.810 (100%)  q2full/prod 0.808 (100%)  q2/pow 0.979 (100%)  q2kn/pow 0.979 (100%)  q2pc/pow 0.979 (100%)  q2full/pow 0.979 (100%)
+f8      escala 0.01   q2/prod 0.968 (100%)  q2kn/prod 0.968 (100%)  q2pc/prod 0.968 (100%)  q2full/prod 0.968 (100%)  q2/pow 1.000 (100%)  q2kn/pow 1.000 (100%)  q2pc/pow 1.000 (100%)  q2full/pow 1.000 (100%)
+f9      escala 1      q2/prod 0.994 (100%)  q2kn/prod 0.994 (100%)  q2pc/prod 0.990 (100%)  q2full/prod 0.974 (100%)  q2/pow 0.737 (100%)  q2kn/pow 0.737 (100%)  q2pc/pow 0.732 (100%)  q2full/pow 0.721 (100%)
+f9      escala 0.1    q2/prod 0.960 (100%)  q2kn/prod 0.960 (100%)  q2pc/prod 0.932 (100%)  q2full/prod 0.892 (100%)  q2/pow 0.963 (100%)  q2kn/pow 0.963 (100%)  q2pc/pow 0.934 (100%)  q2full/pow 0.894 (100%)
+f9      escala 0.01   q2/prod 0.996 (100%)  q2kn/prod 0.996 (100%)  q2pc/prod 0.990 (100%)  q2full/prod 0.986 (100%)  q2/pow 0.996 (100%)  q2kn/pow 0.996 (100%)  q2pc/pow 0.991 (100%)  q2full/pow 0.987 (100%)
+f10     escala 1      q2/prod 0.734 (100%)  q2kn/prod 0.728 (100%)  q2pc/prod 0.625 (100%)  q2full/prod 0.625 (100%)  q2/pow 0.646 (100%)  q2kn/pow 0.588 (100%)  q2pc/pow 0.588 (100%)  q2full/pow 0.582 (100%)
+f10     escala 0.1    q2/prod 0.875 (100%)  q2kn/prod 0.875 (100%)  q2pc/prod 0.873 (100%)  q2full/prod 0.854 (100%)  q2/pow 0.996 (32%)  q2kn/pow 0.996 (32%)  q2pc/pow 0.973 (55%)  q2full/pow 0.967 (61%)
+f10     escala 0.01   q2/prod 0.984 (100%)  q2kn/prod 0.984 (100%)  q2pc/prod 0.984 (100%)  q2full/prod 0.981 (100%)  q2/pow 1.002 (2%)  q2kn/pow 1.002 (2%)  q2pc/pow 0.998 (50%)  q2full/pow 0.998 (49%)
