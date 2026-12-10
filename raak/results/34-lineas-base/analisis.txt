@@ -1,0 +1,94 @@
+===== e1: synp, 60 s (18 instancias; todas resueltas por todas: True)
+celdas             af2   splus      sh   exact      q2    q2kn    q2sq    q2pc   | articulo: af2 splus sh exact
+synp_n03_s1         34      34      30      32      22      22      22      20   | 36 36 30 32
+synp_n03_s2          6       6       6       6       4       4       4       4   | 6 6 6 6
+synp_n03_s3          6       6       6       6       6       6       6       6   | 6 6 6 6
+synp_n03_s4         18      18      18      18      16      16      16      14   | 18 18 18 18
+synp_n03_s5          6       6       4       4       6       6       6       6   | 6 6 4 4
+synp_n03_s6         12      12      12      12      10       8       8       8   | 12 12 12 12
+synp_n05_s1         32      32      32      32      36      32      32      32   | 32 32 32 32
+synp_n05_s2         42      42      44      36      36      30      30      30   | 46 46 46 42
+synp_n05_s3         14      14      14      14      14      14      14      14   | 14 14 14 14
+synp_n05_s4        100     100      62      60      76      42      42      58   | 100 100 64 60
+synp_n05_s5         40      40      40      38      28      28      28      28   | 42 42 40 40
+synp_n05_s6         68      68      64      62      38      36      36      36   | 68 68 64 62
+synp_n08_s1       1328    1328     870     806     478     382     382     354   | 1408 1408 1054 932
+synp_n08_s2        562     562     490     318     176     132     132     140   | 586 586 412 306
+synp_n08_s3        574     574     514     456     182     182     182     180   | 620 620 542 480
+synp_n08_s4        234     234     196     178      90      86      86      66   | 234 234 200 180
+synp_n08_s5       1896    1896     942     850     588     398     398     364   | 1898 1898 944 852
+synp_n08_s6        660     660     348     350     188     174     174     166   | 712 712 374 432
+media geometrica de celdas / splus: {'af2': 1.0, 'splus': 1.0, 'sh': 0.837, 'exact': 0.788, 'q2': 0.603, 'q2kn': 0.534, 'q2sq': 0.534, 'q2pc': 0.524}
+
+===== e2: 26 instancias reales con productos compuestos que no estaban en el conjunto, 300 s
+resueltas: {'splus': 12, 'sh': 12, 'exact': 12, 'q2kn': 13, 'q2sq': 13, 'q2pc': 13}
+otros estados: {'splus': {'TIME': 13, 'ERROR': 1}, 'sh': {'TIME': 13, 'ERROR': 1}, 'exact': {'TIME': 13, 'ERROR': 1}, 'q2kn': {'TIME': 13}, 'q2sq': {'TIME': 13}, 'q2pc': {'TIME': 13}}
+                           splus                  sh               exact                q2kn                q2sq                q2pc
+concon              1780    2.6s        1996    2.6s        1996    2.7s        2562    2.8s        2562    2.7s        2326    3.0s
+ex14_1_8              28    0.0s          28    0.0s          28    0.0s          30    0.0s          30    0.0s          28    0.0s
+ex14_1_9              16    0.0s          16    0.0s          16    0.0s          16    0.0s          16    0.0s          16    0.0s
+ex14_2_1             118    0.1s         118    0.1s         140    0.1s         198    0.2s         198    0.2s         208    0.5s
+ex14_2_4               ERRO lb=0        2994    1.9s        2774    1.9s        1688    1.1s        1442    0.9s        3136    2.0s
+ex14_2_5              14    0.0s          14    0.0s          16    0.0s          14    0.0s          14    0.0s          16    0.0s
+ex14_2_6             210    0.2s         226    0.3s         208    0.2s         204    0.2s         204    0.2s         232    0.3s
+ex14_2_8              22    0.0s          28    0.0s          36    0.0s          36    0.0s          36    0.0s          28    0.0s
+ex14_2_9              50    0.1s          48    0.1s          42    0.0s          46    0.0s          46    0.1s          40    0.1s
+ex3_1_4               42    0.0s          38    0.0s          38    0.0s          44    0.0s          44    0.0s          44    0.0s
+ex6_2_13       TIME lb=-0.216702   TIME lb=-0.216528   TIME lb=-0.216528   TIME lb=-0.216334   TIME lb=-0.216334   TIME lb=-0.216401
+ex6_2_5         TIME lb=-4988.65    TIME lb=-4195.98    TIME lb=-4238.53    TIME lb=-3615.94    TIME lb=-3639.13    TIME lb=-3925.51
+ex6_2_7         TIME lb=-75.3405    TIME lb=-63.2806    TIME lb=-63.2806    TIME lb=-54.1065    TIME lb=-54.0868    TIME lb=-55.7648
+ex7_3_2               90    0.0s          88    0.0s          92    0.0s          90    0.0s          90    0.0s          90    0.0s
+hs070                 TIME lb=-0           TIME lb=0          TIME lb=-0           TIME lb=0          TIME lb=-0          TIME lb=-0
+hs088                518   29.9s     ERRO lb=1.36266     ERRO lb=1.36266         366   75.8s         384  143.8s         378   46.5s
+hs090           TIME lb=0.138778    TIME lb=0.118976    TIME lb=0.072609           TIME lb=0           TIME lb=0           TIME lb=0
+hs111           TIME lb=-409.589    TIME lb=-330.116    TIME lb=-330.108    TIME lb=-406.428    TIME lb=-406.428    TIME lb=-341.411
+hs112           TIME lb=-50.1493    TIME lb=-48.7196    TIME lb=-48.7315    TIME lb=-49.4339    TIME lb=-49.4384     TIME lb=-49.442
+hs119                910    3.8s         832    3.7s         760    3.2s         228    1.1s         228    1.1s         352    1.5s
+orthregb       TIME lb=-1.56e+10   TIME lb=-1.56e+10   TIME lb=-1.56e+10   TIME lb=-1.56e+10   TIME lb=-1.56e+10   TIME lb=-1.56e+10
+polygon25        TIME lb=-7.1875     TIME lb=-7.1875     TIME lb=-7.1875     TIME lb=-7.1875     TIME lb=-7.1875     TIME lb=-7.1875
+water             TIME lb=631.89     TIME lb=632.027     TIME lb=632.027     TIME lb=635.152     TIME lb=634.666     TIME lb=632.111
+water-abs        TIME lb=219.078     TIME lb=214.397     TIME lb=221.531     TIME lb=221.401     TIME lb=221.401     TIME lb=215.159
+water1           TIME lb=634.276     TIME lb=634.531      TIME lb=634.56     TIME lb=632.843     TIME lb=632.843     TIME lb=631.256
+water1-abs       TIME lb=153.241      TIME lb=157.84     TIME lb=157.758     TIME lb=166.417     TIME lb=166.213     TIME lb=158.884
+resueltas por todas: 11; celdas / splus: {'splus': 1.0, 'sh': 1.016, 'exact': 1.044, 'q2kn': 0.999, 'q2sq': 0.999, 'q2pc': 1.017}
+ninguna termina: 13; veces con la mejor cota inferior: {'q2kn': 7, 'splus': 3, 'sh': 3, 'exact': 5, 'q2sq': 4, 'q2pc': 3}
+
+===== e3: 221 problemas, 60 s
+  splus  resueltas 144 | fqf 34  ibex 29  synl 20  synq 43  synt 18
+  sh     resueltas 162 | fqf 34  ibex 30  synl 23  synq 55  synt 20
+  exact  resueltas 161 | fqf 34  ibex 29  synl 23  synq 55  synt 20
+  q2kn   resueltas 190 | fqf 37  ibex 31  synl 24  synq 78  synt 20
+otros estados: {'splus': {'TIME': 75, 'ERROR': 2}, 'sh': {'TIME': 56, 'ERROR': 3}, 'exact': {'TIME': 57, 'ERROR': 3}, 'q2kn': {'TIME': 29, 'ERROR': 2}}
+ERROR: [('alkyl', 'sh'), ('alkyl', 'exact'), ('like-1', 'splus'), ('like-1', 'sh'), ('like-1', 'exact'), ('like-1', 'q2kn'), ('like', 'splus'), ('like', 'sh'), ('like', 'exact'), ('like', 'q2kn')]
+CPU h: {'splus': 1.37, 'sh': 1.19, 'exact': 1.18, 'q2kn': 0.61}
+resueltas por las cuatro: 143. cocientes celdas/tiempo (media geometrica):
+  sh/splus     0.617/0.665 | fqf(n=34) 1.001/1.035 ibex(n=28) 1.010/1.026 synl(n=20) 0.645/0.690 synq(n=43) 0.287/0.322 synt(n=18) 0.685/0.794
+  exact/splus  0.606/0.655 | fqf(n=34) 1.001/1.026 ibex(n=28) 0.991/1.015 synl(n=20) 0.637/0.663 synq(n=43) 0.286/0.323 synt(n=18) 0.618/0.754
+  exact/sh     0.981/0.985 | fqf(n=34) 1.000/0.991 ibex(n=28) 0.981/0.989 synl(n=20) 0.987/0.962 synq(n=43) 0.997/1.005 synt(n=18) 0.902/0.950
+  q2kn/splus   0.286/0.312 | fqf(n=34) 0.607/0.590 ibex(n=28) 0.736/0.746 synl(n=20) 0.544/0.584 synq(n=43) 0.046/0.058 synt(n=18) 0.617/0.682
+  q2kn/sh      0.463/0.470 | fqf(n=34) 0.607/0.570 ibex(n=28) 0.728/0.727 synl(n=20) 0.844/0.847 synq(n=43) 0.159/0.179 synt(n=18) 0.901/0.858
+  q2kn/exact   0.472/0.477 | fqf(n=34) 0.607/0.576 ibex(n=28) 0.742/0.735 synl(n=20) 0.855/0.881 synq(n=43) 0.160/0.178 synt(n=18) 0.999/0.904
+E / SH sobre las 161 que resuelven ambas:
+   fqf    n= 34 celdas 1.000; E menos (<0,99) 0, mas (>1,01) 0
+   ibex   n= 29 celdas 0.982; E menos (<0,99) 3, mas (>1,01) 3
+   synl   n= 23 celdas 0.980; E menos (<0,99) 9, mas (>1,01) 5
+   synq   n= 55 celdas 0.993; E menos (<0,99) 4, mas (>1,01) 5
+   synt   n= 20 celdas 0.893; E menos (<0,99) 11, mas (>1,01) 2
+   TODAS  n=161 celdas 0.978; E menos (<0,99) 27, mas (>1,01) 15
+
+splus frente a af2 de 29-sh-largo: 144 comunes, celdas distintas en 2 [('ex8_4_4bis', '120168', '10294'), ('himmel16', '4186', '4058')]
+sh (con el parche 0019) frente a sh de 29-sh-largo: 162 comunes, celdas distintas en 47; media geometrica del cociente 0.9916 sobre todas, 0.9713 sobre las distintas
+   por familia: {'ibex': 12, 'synq': 17, 'synl': 7, 'synt': 11} | cambian mas de 5 %: 18, mas de 20 %: 8
+   alkylbis                          30378 ->    12558  0.413
+   bearing                           32788 ->    15482  0.472
+   synq_n05_d20_posneg_normal_s2        28 ->       20  0.714
+   synl_n08_d50_s3                     566 ->      412  0.728
+   synl_n08_d90_s3                     414 ->      310  0.749
+   ex7_3_5bis                         5704 ->     4754  0.833
+   synl_n10_d50_s2                   13054 ->    14302  1.096
+   synt_n10_d50_s1                    1400 ->     1688  1.206
+   synt_n05_d50_s1                     120 ->      146  1.217
+   synl_n08_d50_s2                      12 ->       16  1.333
+   synt_n08_d90_s3                   12922 ->    17604  1.362
+   launch                              228 ->      364  1.596
+q2kn frente a 29-sh-largo: 190 comunes, celdas distintas en 0

@@ -20,7 +20,7 @@ licencia (MIT) en [`LICENSE-origen`](LICENSE-origen). Los archivos están tal cu
 |---|---|
 | `src/` | `ibex_Quad2.h` (formas, evaluación y cierres), `ibex_LinearizerQuad2.h` (fila del LP), `prodk.h` (bloques producto), `ibex_LinearizerCount.h` (contador de llamadas y filas) |
 | `cli/` | Fuentes de `ibexopt-raak` e `ibexsolve-raak`: las de `raak/cli` más `--arith=sh\|exact\|q2\|q2kn\|q2pc\|q2full\|q2sq` y `--ctc=default-xn+affine`. `raak/cli` queda como estaba, para reconstruir los binarios del parche 0015. |
-| `patches/` | `0016` y `0017` (multiplicación exacta en ibex-affine), `0018` (optimizaciones de SoPlex en ibex-lib) y `soplex-4.0.2.timer.patch` |
+| `patches/` | `0016` y `0017` (multiplicación exacta en ibex-affine), `0018-ibex-lib-soplex-…` (optimizaciones de SoPlex en ibex-lib), `soplex-4.0.2.timer.patch` y los cuatro parches de ibex-affine de `rilianx/exact-raf` (ver «Líneas base del artículo de la multiplicación exacta») |
 | `tests/` | `test_q2_contencion` y `test_q2_cierre` (nuevas), `test_q2_validez`, `test_q2_ancho`, `affine_containment_check`, `bench_mult` |
 | `scripts/` | `build.sh`, `prueba_contencion.sh`, barridos (`barrido_cfg.py`, `barrido_opt.py`, `barrido_solve.py`) y sus resúmenes |
 | `instancias/fqf/` | 163 formas cuadráticas generadas con `instancias/gen_fqf.py` |
@@ -44,6 +44,21 @@ parche 0015 con los que se hicieron los experimentos de `results/24-final-0015`.
   compilación con SoPlex falla. Viene de `ibex-team/ibex-lib`, commit `2db5d751`.
 - No se copiaron `bench_q2.sh` ni `barrido_soplex.sh`, que tienen rutas fijas de otra máquina.
 - `src/`, `tests/test_q2_validez.cpp`, `tests/test_q2_ancho.cpp`: modificados por el trabajo de rigor (abajo).
+
+## Líneas base del artículo de la multiplicación exacta
+
+Copiados el 10 de diciembre de 2026 de `rilianx/exact-raf` (commit `8421233`, licencia MIT, carpeta
+`ibex/patches`), sin cambios y con sus nombres. `build.sh` los aplica en cadena después del 0017. El número 0018
+se repite: el de SoPlex es de ibex-lib y el del cuadrado de Chebyshev de ibex-affine.
+
+| Parche | Qué agrega | Cómo se usa |
+|---|---|---|
+| `0018-ibex-affine-cuadrado-chebyshev-af2` | fAF2 con el cuadrado de Chebyshev: la línea base S⁺ del artículo | `IBEX_AF2_SQR=cheb` con `--arith=af2` |
+| `0019-ibex-affine-dos-esquinas-una-pasada` | La multiplicación E en un solo recorrido para dos esquinas | `--arith=exact` (mismo intervalo que antes, salvo redondeo) |
+| `0020-ibex-affine-cuadrado-exacto` | Rango exacto del cuadrado (Proposición 4 del artículo) | `IBEX_SQR_EXACT=1` con `sh` o `exact` |
+| `0021-ibex-affine-diagnostico-s-mas-ancho` | Contadores de productos en que fAF2 queda más ancho que SH o E | línea `EXACT-MULT stats` de `ibexopt-raak` |
+
+En el vocabulario del artículo: S = `--arith=af2`, SH = `--arith=sh`, E = `--arith=exact`.
 
 ## Rigor en punto flotante
 

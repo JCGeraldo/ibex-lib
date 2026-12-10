@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila Ibex + ibex-affine (parches 0001-0017) y el CLI ibexopt-raak / ibexsolve-raak con las formas afines de
+# Compila Ibex + ibex-affine (parches 0001-0017 y 0018-0021 de rilianx/exact-raf) y el CLI ibexopt-raak / ibexsolve-raak con las formas afines de
 # grado 2 (--arith=q2|q2kn|q2pc|q2full), todo desde este repo. Adaptado de ibex/build.sh de
 # rilianx/raa-affine-arithmetic (commit 13898ab); ver ../README.md.
 #
@@ -38,7 +38,7 @@ if has lib; then
   make -C jcgeraldo-ibex-lib/build install > ibexlib-install.log 2>&1
 fi
 
-# 2. ibex-affine en c219009c + parche consolidado (0001-0015) + 0016 + 0017
+# 2. ibex-affine en c219009c + parche consolidado (0001-0015) + 0016 + 0017 + 0018-0021 (exact-raf)
 if has affine; then
   if [ ! -d ibex-affine ]; then
     git clone -q https://github.com/ibex-team/ibex-affine.git ibex-affine
@@ -46,6 +46,14 @@ if has affine; then
     git -C ibex-affine apply "$REPO/raak/patches/raak-ibex-affine-consolidado.patch"
     git -C ibex-affine apply "$Q2/patches/0016-ibex-affine-multiplicacion-exacta.patch"
     git -C ibex-affine apply "$Q2/patches/0017-ibex-affine-multiplicacion-rapida.patch"
+  fi
+  # parches 0018-0021 de rilianx/exact-raf (S+ = fAF2 con cuadrado de Chebyshev, E en dos recorridos, cuadrado exacto y
+  # contadores de productos); en cadena, una sola vez (marca: el contador s_wider del ultimo)
+  if ! grep -q s_wider ibex-affine/src/arithmetic/ibex_ExactMult.h; then
+    for p in 0018-ibex-affine-cuadrado-chebyshev-af2 0019-ibex-affine-dos-esquinas-una-pasada \
+             0020-ibex-affine-cuadrado-exacto 0021-ibex-affine-diagnostico-s-mas-ancho; do
+      git -C ibex-affine apply "$Q2/patches/$p.patch"
+    done
   fi
   cmake -S ibex-affine -B ibex-affine/build -DCMAKE_BUILD_TYPE=Release -DIBEX_DIR="$PREFIX" \
         -DCMAKE_INSTALL_PREFIX="$PREFIX" > affine-cmake.log 2>&1
