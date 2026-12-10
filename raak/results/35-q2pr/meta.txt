@@ -1,0 +1,3 @@
+fecha: 2026-12-10 17:15:03
+a18176e3d1915d4e86435ba410d65624  bin/ibexopt-raak
+P=8, semilla por omision, una sesion, un binario. e1: 221 problemas 60 s (sh, q2kn, q2sq, q2pr, q2pc); e2: chem, chem-1, chembis y hs088 a 400 s

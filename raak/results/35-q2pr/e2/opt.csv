@@ -1,0 +1,21 @@
+instancia,conjunto,config,estado,celdas,f_lb,f_ub,cpu_s,quad2
+chem,hard,sh,SUCCESS,63196,-47.7065564389,-47.7065087323,137.811673001,
+chem,hard,q2kn,SUCCESS,112666,-47.7065564389,-47.7065087323,221.606935001,final=q2kn evaluaciones=2443518 fallidas=0 restricciones_no_soportadas=0 filas=2715020
+chem,hard,q2sq,SUCCESS,112666,-47.7065564389,-47.7065087323,231.857072001,final=q2sq evaluaciones=2443518 fallidas=0 restricciones_no_soportadas=0 filas=2715020
+chem,hard,q2pr,SUCCESS,64828,-47.7065564389,-47.7065087323,145.348042001,final=q2pr evaluaciones=1436238 fallidas=0 restricciones_no_soportadas=0 filas=1595820
+chem,hard,q2pc,SUCCESS,62722,-47.7065552996,-47.7065075931,141.712919001,final=q2pc evaluaciones=1388421 fallidas=0 restricciones_no_soportadas=0 filas=1542690
+chem-1,hard,sh,SUCCESS,63196,-47.7065564389,-47.7065087323,127.513209001,
+chem-1,hard,q2kn,SUCCESS,112666,-47.7065564389,-47.7065087323,231.572846001,final=q2kn evaluaciones=2443518 fallidas=0 restricciones_no_soportadas=0 filas=2715020
+chem-1,hard,q2sq,SUCCESS,112666,-47.7065564389,-47.7065087323,229.783269001,final=q2sq evaluaciones=2443518 fallidas=0 restricciones_no_soportadas=0 filas=2715020
+chem-1,hard,q2pr,SUCCESS,64828,-47.7065564389,-47.7065087323,123.238238001,final=q2pr evaluaciones=1436238 fallidas=0 restricciones_no_soportadas=0 filas=1595820
+chem-1,hard,q2pc,SUCCESS,62722,-47.7065552996,-47.7065075931,135.429303001,final=q2pc evaluaciones=1388421 fallidas=0 restricciones_no_soportadas=0 filas=1542690
+chembis,hard,sh,SUCCESS,39384,-47.7065557219,-47.7065080153,70.1008050001,
+chembis,hard,q2kn,SUCCESS,58334,-47.7065557219,-47.7065080153,97.5571000001,final=q2kn evaluaciones=1255932 fallidas=0 restricciones_no_soportadas=0 filas=1395480
+chembis,hard,q2sq,SUCCESS,58334,-47.7065557219,-47.7065080153,92.7751130001,final=q2sq evaluaciones=1255932 fallidas=0 restricciones_no_soportadas=0 filas=1395480
+chembis,hard,q2pr,SUCCESS,39414,-47.7065557219,-47.7065080153,64.6244400001,final=q2pr evaluaciones=868563 fallidas=0 restricciones_no_soportadas=0 filas=965070
+chembis,hard,q2pc,SUCCESS,39404,-47.7065557219,-47.7065080153,73.4604530001,final=q2pc evaluaciones=868392 fallidas=0 restricciones_no_soportadas=0 filas=964880
+hs088,coconut,sh,ERROR,522,1.36265662131,1.36265801099,47.3738650001,
+hs088,coconut,q2kn,SUCCESS,366,1.36265663831,1.36265800097,133.431368001,final=q2kn evaluaciones=1286 fallidas=0 restricciones_no_soportadas=0 filas=1839
+hs088,coconut,q2sq,SUCCESS,384,1.36265667255,1.36265803521,207.707510001,final=q2sq evaluaciones=1338 fallidas=0 restricciones_no_soportadas=0 filas=1913
+hs088,coconut,q2pr,SUCCESS,366,1.36265648019,1.36265784285,159.826614001,final=q2pr evaluaciones=1270 fallidas=0 restricciones_no_soportadas=0 filas=1813
+hs088,coconut,q2pc,SUCCESS,378,1.36265650179,1.36265786444,92.4860670001,final=q2pc evaluaciones=1282 fallidas=0 restricciones_no_soportadas=0 filas=1825

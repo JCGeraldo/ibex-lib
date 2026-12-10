@@ -175,6 +175,7 @@ que con los demás linearizadores.
   homogeneizada se arma con mitades exactas; se agrega η por entrada para cubrir el caso subnormal.
 - **Bloques producto (`q2pc`, `q2full`).** Ver la sección 8.1.
 - **k-nomial con los cuadrados de la expresión (`q2sq`).** Ver la sección 8.2.
+- **Con los cuadrados y los productos de la expresión (`q2pr`).** Ver la sección 8.3.
 
 ### 8.1 Bloques producto (3 de diciembre de 2026)
 
@@ -241,6 +242,33 @@ Con los otros cierres `track_sq` queda apagado y las listas vacías: su aritmét
 
 **Verificación.** `test_q2_contencion` con `fb = 4` sobre los problemas de optimización, los sistemas y
 `q2_funciones.bch`; el barrido `results/33-q2sq` comprueba que `q2kn` da las mismas celdas que antes.
+
+### 8.3 Productos de la expresión (10 de diciembre de 2026)
+
+En la familia `chem` (productos de una variable por una forma con error, x·(ln(x/y) − c)) `sh` usa la mitad de
+las celdas de `q2kn`, y `q2pc` lo iguala: lo que falta es el rango exacto de cada producto, que los bloques
+k-nomiales no dan. `q2pc` los encuentra buscando en la matriz; el cierre `q2pr` los recuerda, como `q2sq` con los
+cuadrados.
+
+1. **Registro.** Con `Eval::track_pr`, cada producto X·Y de operandos distintos con tres o más símbolos entre sus
+   dos partes lineales a_x, a_y guarda el par (a_x, a_y) en `Eval::prpool[p]` y anota (p, 1) en la lista `pr` del
+   resultado: Q contiene (a_xᵀz)(a_yᵀz). Con un símbolo en cada factor el producto es un solo término z_i z_j, que
+   el cierre término a término ya acota exacto. Los cuadrados (X·X) van a la lista `sq` de la sección 8.2.
+2. **Propagación.** Igual que `sq`: suma, escala y producto por el centro del otro factor.
+3. **Cierre.** Los pares (p, γ) se pasan como bloques (γ a_xᵀz)(a_yᵀz) junto con los cuadrados dados; se restan de H
+   en dobles, la búsqueda k-nomial sigue sobre lo que queda, y la cota es `mixed_blocks_bound`: cada producto con
+   el rango de x·y sobre su zonotopo plano (el recorrido con intervalos y el orden angular exacto de la sección
+   8.1), cada cuadrado en c[0, s²] y el residuo entrada por entrada, encerrado entre cotas acumuladas hacia arriba.
+4. **Límite.** Se usan a lo más `Q2_PR_MAX` productos (64 por omisión), los de mayor |γ|·‖a_x‖₁·‖a_y‖₁.
+5. **Intersección.** Con el k-nomial sin bloques dados y con el término a término: la fila de `q2pr` nunca es peor
+   que la de `q2kn`. Frente a `q2sq` no hay garantía fila a fila.
+
+El rigor es el de las secciones 8.1 y 8.2: la cota recalcula el residuo H − Σ ½(u vᵀ + v uᵀ) − Σ c u uᵀ para bloques
+cualesquiera, así que las listas son pistas y no invariantes. Lo que cierra `q2pr` con todos los bloques dados es
+lo que haría una aritmética que cierra cada producto donde aparece; la intersección con `q2kn` agrega lo que se
+gana al cerrar una sola vez.
+
+**Verificación.** `test_q2_contencion` con `fb = 5`; resultados en `results/35-q2pr`.
 
 ## 9. Fuera de alcance
 

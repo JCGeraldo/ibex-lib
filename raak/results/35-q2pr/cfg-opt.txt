@@ -1,0 +1,6 @@
+# etiqueta  ejecutable  aritmetica   (binario del 2026-12-10 con el cierre q2pr)
+sh /home/jgera/ibex-local/results/q2pr-20261210/bin/ibexopt-raak sh
+q2kn /home/jgera/ibex-local/results/q2pr-20261210/bin/ibexopt-raak q2kn
+q2sq /home/jgera/ibex-local/results/q2pr-20261210/bin/ibexopt-raak q2sq
+q2pr /home/jgera/ibex-local/results/q2pr-20261210/bin/ibexopt-raak q2pr
+q2pc /home/jgera/ibex-local/results/q2pr-20261210/bin/ibexopt-raak q2pc
