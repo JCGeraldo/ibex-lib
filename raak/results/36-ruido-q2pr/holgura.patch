@@ -1,0 +1,13 @@
+--- /tmp/claude-1000/s/624533325260/scratchpad/LinearizerQuad2.orig.h	2026-12-11 15:24:56.571727035 -0300
++++ src/q2/ibex_LinearizerQuad2.h	2026-12-11 15:24:56.581299164 -0300
+@@ -85,6 +85,10 @@
+ 				err += (Interval(a[i]) - rho * r).mag();
+ 			}
+ 			if (abort) continue;
++			{ // DIAGNOSTICO (no va al repo): holgura relativa extra, variable de entorno Q2_HOLGURA
++				static const double hol = getenv("Q2_HOLGURA") ? std::atof(getenv("Q2_HOLGURA")) : 0.0;
++				if (hol > 0) { double sc = std::fabs(F.c) + F.nl + F.nq; err += hol * sc; }
++			}
+ 			double L, U;
+ 			quad2::remainder_bound(F, n, fb, L, U, &E.sqpool, &E.prpool);
+ 			if (!(std::isfinite(L) && std::isfinite(U) && std::isfinite(err))) { quad2_stats().failed++; continue; }

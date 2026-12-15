@@ -260,8 +260,10 @@ cuadrados.
    el rango de x·y sobre su zonotopo plano (el recorrido con intervalos y el orden angular exacto de la sección
    8.1), cada cuadrado en c[0, s²] y el residuo entrada por entrada, encerrado entre cotas acumuladas hacia arriba.
 4. **Límite.** Se usan a lo más `Q2_PR_MAX` productos (64 por omisión), los de mayor |γ|·‖a_x‖₁·‖a_y‖₁.
-5. **Intersección.** Con el k-nomial sin bloques dados y con el término a término: la fila de `q2pr` nunca es peor
-   que la de `q2kn`. Frente a `q2sq` no hay garantía fila a fila.
+5. **Intersección.** Con el k-nomial sin bloques dados, con el de la sección 8.2 (solo los cuadrados dados) y con el
+   término a término: la fila de `q2pr` nunca es peor que la de `q2kn` ni que la de `q2sq`. La intersección con
+   `q2sq` se agregó el 15 de diciembre: con todos los productos como bloques dados no le queda nada a la búsqueda,
+   y en `ex8_4_4bis` la fila salía peor que la de `q2sq`.
 
 El rigor es el de las secciones 8.1 y 8.2: la cota recalcula el residuo H − Σ ½(u vᵀ + v uᵀ) − Σ c u uᵀ para bloques
 cualesquiera, así que las listas son pistas y no invariantes. Lo que cierra `q2pr` con todos los bloques dados es
@@ -269,6 +271,29 @@ lo que haría una aritmética que cierra cada producto donde aparece; la interse
 gana al cerrar una sola vez.
 
 **Verificación.** `test_q2_contencion` con `fb = 5`; resultados en `results/35-q2pr`.
+
+### 8.4 Símbolo de error antes del cuadrado (15 de diciembre de 2026)
+
+En el cuadrado de un operando con parte cuadrática, X = C_x + L_x + q̂_x con |q̂_x| ≤ r_x, la sección 4 guarda L_x² en
+la matriz y manda T = 2L_x q̂_x + q̂_x² a un símbolo nuevo, con T ∈ [−2‖a_x‖r_x, 2‖a_x‖r_x + r_x²]. Se pierde que
+(L_x + q̂_x)² ≥ 0: la cota inferior de las dos piezas baja hasta −2‖a_x‖r_x. En `ex8_4_4bis` eso deja la fila del
+objetivo 27,9 por debajo de f en la caja inicial, contra 1,7 de `sh`.
+
+Con los cierres que recuerdan cuadrados (`Eval::track_sq`) el cuadrado se arma así:
+
+1. Como |q̂_x(z)| ≤ r_x para todo z de la caja, existe z_e ∈ [−1, 1] con q̂_x = r_x z_e. Se crea ese símbolo.
+2. (L_x + q̂_x)² = (L_x + r_x z_e)² es un cuadrado exacto en los símbolos: entra completo en la matriz como a'a'ᵀ, con
+   a' = (a_x, r_x), y se anota como un solo cuadrado dado. No queda resto T ni corrección de centro.
+3. El término 2C_x q̂_x sigue exacto en la matriz, como antes: 2C_x Q_x y su constante.
+
+La identidad X² = C_x² + 2C_x L_x + 2C_x q̂_x + (L_x + r_x z_e)² vale para el z_e de cada punto, así que la forma
+encierra a X² con z_e libre en [−1, 1]. El redondeo se acota como en la sección 4 con ‖a'‖ = ‖a_x‖ + r_x en lugar
+de ‖a_x‖ en W. El número de símbolos no cambia (z_e reemplaza al símbolo de T).
+
+Cerrado término a término el resultado es el mismo intervalo que antes; la ganancia aparece cuando el cierre usa el
+cuadrado dado, que vale [0, (‖a_x‖ + r_x)²]. Por eso solo se activa con `q2sq` y `q2pr`; `Q2_SQ_SYM=0` lo apaga.
+
+**Verificación.** `test_q2_contencion` con `fb = 4` y `fb = 5`; resultados en `results/37-simbolo-cuadrado`.
 
 ## 9. Fuera de alcance
 

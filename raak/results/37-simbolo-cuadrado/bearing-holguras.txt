@@ -1,0 +1,6 @@
+bearing con q2sq, 300 s, binario de diagnostico (fuentes de hoy + ../36-ruido-q2pr/holgura.patch), 15-12-2026.
+Celdas con holgura relativa extra de la fila Q2_HOLGURA = 0, 1e-14, 1e-13, 1e-12, 1e-11. Todas terminan.
+
+Q2_SQ_SYM=0 (sin el simbolo):   9706  22598  48112  34248  15716    media geometrica 22400
+Q2_SQ_SYM=1 (con el simbolo):  33234  46092  13706  16820  19926    media geometrica 23400
+q2kn, sin holgura:              9706

@@ -1,0 +1,68 @@
+===== e1: 221 problemas, 60 s
+  q2kn      resueltas 190 | fqf 37  ibex 31  synl 24  synq 78  synt 20
+  q2sq_sin  resueltas 190 | fqf 37  ibex 31  synl 24  synq 78  synt 20
+  q2sq      resueltas 189 | fqf 37  ibex 30  synl 24  synq 78  synt 20
+  q2pr_sin  resueltas 191 | fqf 37  ibex 32  synl 24  synq 78  synt 20
+  q2pr      resueltas 190 | fqf 37  ibex 31  synl 24  synq 78  synt 20
+otros estados: {'q2kn': {'TIME': 29, 'ERROR': 2}, 'q2sq_sin': {'TIME': 29, 'ERROR': 2}, 'q2sq': {'TIME': 30, 'ERROR': 2}, 'q2pr_sin': {'TIME': 28, 'ERROR': 2}, 'q2pr': {'TIME': 29, 'ERROR': 2}}
+inconsistencias de optimo: 0 []
+
+q2sq / q2sq_sin: ambas 189; celdas 1.0000, tiempo 1.000; tiempo por celda (>= 1 s, n=52) 1.007; cambian las celdas en 1 (baja 1, sube 0) {'ibex': 1}
+    ex8_4_4bis                            9648 ->      9586  0.994
+
+q2pr / q2pr_sin: ambas 190; celdas 1.0000, tiempo 0.976; tiempo por celda (>= 1 s, n=53) 0.994; cambian las celdas en 1 (baja 1, sube 0) {'ibex': 1}
+    ex8_4_4bis                            9648 ->      9586  0.994
+
+q2sq / q2kn: ambas 189; celdas 0.9965, tiempo 1.011; tiempo por celda (>= 1 s, n=52) 1.016; cambian las celdas en 2 (baja 2, sube 0) {'ibex': 2}
+    ex8_4_4bis                           17368 ->      9586  0.552
+    himmel16                              4330 ->      4072  0.940
+
+q2pr / q2kn: ambas 189; celdas 0.9825, tiempo 1.033; tiempo por celda (>= 1 s, n=51) 1.093; cambian las celdas en 66 (baja 43, sube 23) {'ibex': 11, 'synq': 41, 'synl': 4, 'synt': 10}
+    ex8_4_4bis                           17368 ->      9586  0.552
+    synq_n08_d50_pos_normal_s1             712 ->       456  0.640
+    synq_n10_d50_posneg_normal_s1          660 ->       442  0.670
+    synq_n05_d20_pos_normal_s2              76 ->        56  0.737
+    synl_n03_d50_s3                         16 ->        12  0.750
+    synq_n08_d20_posneg_normal_s1           94 ->        74  0.787
+    synq_n10_d20_pos_normal_s2            1680 ->      1330  0.792
+    synq_n08_d20_posneg_normal_s3          316 ->       254  0.804
+    synq_n05_d50_pos_strong_s2             230 ->       248  1.078
+    synq_n08_d50_posneg_normal_s2          424 ->       458  1.080
+    synt_n10_d50_s2                       6690 ->      7246  1.083
+    ex8_5_1bis                            1292 ->      1532  1.186
+    synt_n08_d90_s3                      11014 ->     13286  1.206
+    synq_n08_d20_pos_normal_s2             556 ->       684  1.230
+    synl_n05_d50_s3                         30 ->        38  1.267
+    synq_n03_d50_pos_normal_s3              10 ->        18  1.800
+
+q2pr / q2sq: ambas 189; celdas 0.9859, tiempo 1.022; tiempo por celda (>= 1 s, n=51) 1.075; cambian las celdas en 64 (baja 41, sube 23) {'synq': 41, 'synl': 4, 'ibex': 9, 'synt': 10}
+    synq_n08_d50_pos_normal_s1             712 ->       456  0.640
+    synq_n10_d50_posneg_normal_s1          660 ->       442  0.670
+    synq_n05_d20_pos_normal_s2              76 ->        56  0.737
+    synl_n03_d50_s3                         16 ->        12  0.750
+    synq_n08_d20_posneg_normal_s1           94 ->        74  0.787
+    synq_n10_d20_pos_normal_s2            1680 ->      1330  0.792
+    synq_n08_d20_posneg_normal_s3          316 ->       254  0.804
+    synq_n10_d90_pos_normal_s2            5992 ->      4944  0.825
+    synq_n05_d50_pos_strong_s2             230 ->       248  1.078
+    synq_n08_d50_posneg_normal_s2          424 ->       458  1.080
+    synt_n10_d50_s2                       6690 ->      7246  1.083
+    ex8_5_1bis                            1292 ->      1532  1.186
+    synt_n08_d90_s3                      11014 ->     13286  1.206
+    synq_n08_d20_pos_normal_s2             556 ->       684  1.230
+    synl_n05_d50_s3                         30 ->        38  1.267
+    synq_n03_d50_pos_normal_s3              10 ->        18  1.800
+
+q2kn de 35-q2pr frente a q2kn de hoy: 190 comunes, celdas distintas en 0; cociente 1.0000
+
+q2sq de 35-q2pr frente a q2sq_sin de hoy: 190 comunes, celdas distintas en 0; cociente 1.0000
+
+q2pr de 35-q2pr frente a q2pr_sin de hoy: 191 comunes, celdas distintas en 1; cociente 0.9999
+    ex8_4_4bis                            9828 ->      9648
+
+===== e2: instancias largas, 400 s (celdas y segundos)
+                          q2kn            q2sq_sin                q2sq            q2pr_sin                q2pr
+chem           112666   129.3s     112666   130.0s     112666   130.8s      64828    82.0s      64828    82.0s
+chem-1         112666   130.1s     112666   131.1s     112666   131.2s      64828    82.6s      64828    82.9s
+chembis         58334    61.5s      58334    61.6s      58334    61.1s      39414    43.4s      39414    42.8s
+hs088             366    71.1s        384   131.2s        346   132.8s        384   147.3s        346   150.0s

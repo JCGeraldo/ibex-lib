@@ -1,0 +1,11 @@
+# etiqueta  ejecutable  aritmetica   (binario de diagnostico: fuentes del commit aa96fdba + holgura.patch)
+q2kn_h0 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h0 q2kn
+q2pr_h0 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h0 q2pr
+q2kn_h14 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h14 q2kn
+q2pr_h14 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h14 q2pr
+q2kn_h13 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h13 q2kn
+q2pr_h13 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h13 q2pr
+q2kn_h12 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h12 q2kn
+q2pr_h12 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h12 q2pr
+q2kn_h11 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h11 q2kn
+q2pr_h11 /home/jgera/ibex-local/results/ruido-q2pr-20261211/bin/ibexopt-h11 q2pr

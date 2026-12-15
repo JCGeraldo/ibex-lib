@@ -2,7 +2,7 @@
 // en cajas reducidas alrededor del optimo. Toda fila es  f(x) en  c + a^T t + [L, U],  t_i = (x_i - m_i)/r_i en [-1,1].
 // Salida (tabuladores): escala  funcion  metodo  c  sum|a|  L  U
 //   metodo: af2, sh, exact (Affine2Eval de ibex-affine: c = centro, [L,U] = [-err, err]);
-//           q2, q2kn, q2pc, q2full, q2sq (quad2: c = F.c, [L,U] = remainder_bound con nvar = n, ensanchado en g);
+//           q2, q2kn, q2pc, q2full, q2sq, q2pr (quad2: c = F.c, [L,U] = remainder_bound con nvar = n, ensanchado en g);
 //           cheb (solo cuadrados sueltos, NO riguroso): cuadrado de Chebyshev aplicado al operando que arma quad2;
 //           ref: c = f(centro), L = min y U = max de f - f(centro) por muestreo (cota interior del rango).
 #include <bits/stdc++.h>
@@ -35,15 +35,15 @@ static void affine_rows(double s, const string& fn, Function& f, const IntervalV
 }
 
 static void q2_rows(double s, const string& fn, Function& f, const IntervalVector& B) {
-	static const char* names[5] = {"q2", "q2kn", "q2pc", "q2full", "q2sq"};
+	static const char* names[6] = {"q2", "q2kn", "q2pc", "q2full", "q2sq", "q2pr"};
 	quad2::Tape T = quad2::Tape::build(f);
 	quad2::Eval E(n); Interval ev;
-	E.track_sq = true;       // las listas de cuadrados solo las usa el cierre q2sq
-	if (!T.supported || !E.eval(T, B, ev)) { for (int k = 0; k < 5; k++) out(s, fn, names[k], NAN, NAN, NAN, NAN); return; }
+	E.track_sq = true; E.track_pr = true;       // las listas solo las usan los cierres q2sq y q2pr
+	if (!T.supported || !E.eval(T, B, ev)) { for (int k = 0; k < 6; k++) out(s, fn, names[k], NAN, NAN, NAN, NAN); return; }
 	const quad2::QF& F = E.result();
 	double sa = 0; for (size_t i = 0; i < F.lin.size(); i++) if (F.lin[i].first < n) sa += fabs(F.lin[i].second);
-	for (int fb = 0; fb < 5; fb++) {
-		double L, U; quad2::remainder_bound(F, n, (quad2::FinalBound) fb, L, U, &E.sqpool);
+	for (int fb = 0; fb < 6; fb++) {
+		double L, U; quad2::remainder_bound(F, n, (quad2::FinalBound) fb, L, U, &E.sqpool, &E.prpool);
 		out(s, fn, names[fb], F.c, sa, L - F.g, U + F.g);
 	}
 }

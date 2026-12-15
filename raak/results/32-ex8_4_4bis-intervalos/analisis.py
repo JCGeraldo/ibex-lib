@@ -7,7 +7,7 @@ R = collections.defaultdict(dict)
 for s, fn, m, c, sa, L, U in csv.reader(open('filas.tsv'), delimiter='\t'):
     R[(float(s), fn)][m] = tuple(map(float, (c, sa, L, U)))
 scales = sorted({k[0] for k in R}, reverse=True)
-M = ['af2', 'sh', 'exact', 'q2', 'q2kn', 'q2pc', 'q2full'] + (['q2sq'] if any('q2sq' in d for d in R.values()) else [])
+M = ['af2', 'sh', 'exact', 'q2', 'q2kn', 'q2pc', 'q2full'] + [m for m in ('q2sq', 'q2pr') if any(m in d for d in R.values())]
 terms = ['t%02d' % i for i in range(1, 13)]
 def gap(d, m): return d['ref'][0] - (d[m][0] + d[m][2])
 def thick(d, m): return d[m][3] - d[m][2]

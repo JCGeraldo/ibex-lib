@@ -354,11 +354,15 @@ inline Interval eval_unary_interval(const ExprNode* e, const Interval& x) {
 }
 
 // ------------------------------------------------------------------ evaluador
+// Simbolo antes del cuadrado (doc/DISENO_RIGOR.md, 8.4): activo con los cierres que recuerdan cuadrados, salvo
+// que la variable de entorno Q2_SQ_SYM valga 0 (para comparar).
+inline bool q2_sq_sym() { static bool v = !(getenv("Q2_SQ_SYM") && std::string(getenv("Q2_SQ_SYM")) == "0"); return v; }
+
 struct Eval {
 	int nvar, nsym;
 	// memoria que se reutiliza entre evaluaciones (sin reservas en el bucle una vez estabilizada la capacidad)
 	std::vector<QF> v; std::vector<Interval> d;
-	SQ outer, oc, qtmp;
+	SQ outer, oc, qtmp; SV asym;
 	// cuadrados de la expresion (cierre FB_SQ): si track_sq, cada X*X con dos o mas simbolos en la parte lineal de X
 	// deja en sqpool[b] esa parte lineal (el a de a a^T que entra en Q) y (b, 1) en la lista sq del resultado.
 	// Las listas se propagan como la parte cuadratica: suma, escala y producto por el centro del otro factor.
@@ -391,9 +395,15 @@ struct Eval {
 		}
 		merge_into(r.lin, X.lin, Cy, Y.lin, Cx);
 		merge_into(qtmp, X.Q, Cy, Y.Q, Cx);
+		// Cuadrado de un operando con parte cuadratica, cuando se recuerdan los cuadrados (8.4): como |qhx| <= rx,
+		// qhx = rx z_e para algun z_e en [-1,1]; con ese simbolo nuevo (Lx + qhx)^2 = (Lx + rx z_e)^2 es un cuadrado
+		// exacto en los simbolos, entra completo en Q y no deja resto T.
+		const bool symsq = same && track_sq && rx > 0 && q2_sq_sym();
+		const SV* ax = &X.lin; const SV* ay = &Y.lin;
+		if (symsq) { asym = X.lin; asym.push_back(std::make_pair(nsym++, rx)); ax = ay = &asym; }
 		outer.clear();
-		for (size_t i = 0; i < X.lin.size(); i++) for (size_t j = 0; j < Y.lin.size(); j++)
-			outer.push_back(std::make_pair(qk(X.lin[i].first, Y.lin[j].first), X.lin[i].second * Y.lin[j].second));
+		for (size_t i = 0; i < ax->size(); i++) for (size_t j = 0; j < ay->size(); j++)
+			outer.push_back(std::make_pair(qk((*ax)[i].first, (*ay)[j].first), (*ax)[i].second * (*ay)[j].second));
 		std::sort(outer.begin(), outer.end());
 		oc.clear();
 		for (size_t k = 0; k < outer.size(); k++) {
@@ -402,9 +412,9 @@ struct Eval {
 		merge_into(r.Q, qtmp, 1.0, oc, 1.0);
 		if (track_sq) {
 			merge_into(r.sq, X.sq, Cy, Y.sq, Cx);
-			if (same && X.lin.size() >= 2) {
+			if (same && ax->size() >= 2) {
 				if ((size_t) nsq == sqpool.size()) sqpool.push_back(SV());
-				sqpool[nsq] = X.lin;
+				sqpool[nsq] = *ax;
 				r.sq.push_back(std::make_pair(nsq++, 1.0));       // nsq es mayor que todo indice anterior: sigue ordenada
 			}
 		} else r.sq.clear();
@@ -417,9 +427,10 @@ struct Eval {
 			}
 		} else r.pr.clear();
 		// resto T en [-tneg, tpos]: centro kap (cualquier doble) y radio rho hacia arriba
-		const double sa = X.nl, sb = Y.nl;
+		const double sa = symsq ? X.nl + rx : X.nl, sb = symsq ? sa : Y.nl;    // normas de los factores de a a^T
 		double tneg, tpos;
-		if (same) { tneg = 2 * sa * rx; tpos = tneg + rx * rx; }
+		if (symsq) { tneg = tpos = 0; }
+		else if (same) { tneg = 2 * sa * rx; tpos = tneg + rx * rx; }
 		else { tneg = tpos = sa * ry + sb * rx + rx * ry; }
 		const double kap = 0.5 * (tpos - tneg);
 		const double rho = std::max(tpos - kap, kap + tneg);
@@ -883,12 +894,12 @@ inline void remainder_bound(const QF& F, int nvar, FinalBound fb, double& L, dou
 			if (knomial_interval_sq(H, s, q2_kn_k(), ids, F.sq, *sqpool, l3, u3) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
 		}
 	} else if (fb == FB_PR) {
-		// k-nomial como FB_KN, intersectado con el que parte de los productos y cuadrados de la expresion (si hay)
+		// k-nomial como FB_KN, intersectado con el de FB_SQ (solo los cuadrados dados, la busqueda sigue sobre los
+		// productos) y con el que parte de los productos y los cuadrados de la expresion: nunca peor que FB_KN ni FB_SQ
 		knomial_interval(H, s, q2_kn_k(), l2, u2);
-		if (sqpool && prpool && (!F.sq.empty() || !F.pr.empty())) {
-			double l3, u3;
-			if (blocks_interval_pr(H, s, q2_kn_k(), ids, F.sq, *sqpool, F.pr, *prpool, l3, u3) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
-		}
+		double l3, u3;
+		if (sqpool && !F.sq.empty() && knomial_interval_sq(H, s, q2_kn_k(), ids, F.sq, *sqpool, l3, u3) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
+		if (sqpool && prpool && !F.pr.empty() && blocks_interval_pr(H, s, q2_kn_k(), ids, F.sq, *sqpool, F.pr, *prpool, l3, u3) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
 	} else {
 		prodk::prodk_interval(H, s, true, fb == FB_FULL ? 40 : 0, 12, &blocks);
 		product_blocks_bound(H, s, blocks, l2, u2);

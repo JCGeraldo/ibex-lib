@@ -1,0 +1,6 @@
+# etiqueta  ejecutable  aritmetica   (binario del 2026-12-15; *_sin = Q2_SQ_SYM=0)
+q2kn /home/jgera/ibex-local/results/simbolo-cuadrado-20261215/bin/ibexopt-raak q2kn
+q2sq_sin /home/jgera/ibex-local/results/simbolo-cuadrado-20261215/bin/ibexopt-sinsym q2sq
+q2sq /home/jgera/ibex-local/results/simbolo-cuadrado-20261215/bin/ibexopt-raak q2sq
+q2pr_sin /home/jgera/ibex-local/results/simbolo-cuadrado-20261215/bin/ibexopt-sinsym q2pr
+q2pr /home/jgera/ibex-local/results/simbolo-cuadrado-20261215/bin/ibexopt-raak q2pr

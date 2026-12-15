@@ -12,6 +12,10 @@ saca del objetivo, completo y cuadrado por cuadrado, en la caja inicial y en caj
 | `k6/` | Lo mismo con `Q2_KN_K=6` |
 | `con-q2sq/` | Lo mismo después de implementar el cierre `q2sq` (`33-q2sq`): `diag.cpp` agrega su fila; las demás no cambian |
 
+Desde el 15 de diciembre `diag.cpp` escribe también la fila de `q2pr` y evalúa con las listas de cuadrados y productos
+activas; con `Q2_SQ_SYM=0` reproduce las filas de los cierres de `q2` de esta carpeta (`37-simbolo-cuadrado/filas-sin`). Las de `sh`
+y `exact` cambian en el último dígito por el parche 0019 (`34-lineas-base`).
+
 Toda fila es f(x) ∈ c + aᵀt + [L, U], con t las variables normalizadas a [−1, 1]. La parte lineal resulta la misma
 en todas las aritméticas (Σ|aᵢ| = 7,673 en la caja inicial); lo que cambia es [L, U]. Se mide el **hueco inferior**
 f(centro) − (c + L): cuánto queda la fila por debajo de f en el centro de la caja. Es lo que importa para la cota
