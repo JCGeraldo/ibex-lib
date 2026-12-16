@@ -1,0 +1,4 @@
+fecha: 2026-12-16 00:37:13
+repo: e4280b04c924dea35403abc161677b13b063cb60 (rama raak-experimentos)
+d367b2be86b068e00384dd25f35564f7  bin/ibexopt-raak
+P=8, 1800 s, semilla por omision, un binario. splus, sh, exact, q2kn y q2pr sobre los 221 problemas

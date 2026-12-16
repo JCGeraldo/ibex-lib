@@ -1,0 +1,80 @@
+# Tabla principal: S⁺, SH, E, `q2kn` y `q2pr` a 1800 s (16 de diciembre de 2026)
+
+Los 221 problemas de optimización con las líneas base del artículo de la multiplicación exacta (S⁺ = `splus`, fAF2
+con cuadrado de Chebyshev; SH = `sh`; E = `exact`) y dos cierres de `q2`. Un solo binario, el del commit `e4280b04`
+(`meta.txt`), P = 8, 1800 s, semilla por omisión. Reemplaza a `29-sh-largo` como tabla frente a las líneas base:
+allí se comparaba contra `af2` y contra el `sh` anterior al parche 0019.
+
+| Archivo | Qué es |
+|---|---|
+| `e1/opt.csv` | Las 1 105 corridas |
+| `analisis.py`, `analisis.txt` | Tablas; el argumento es el CSV de `29-sh-largo` |
+| `cfg-opt.txt`, `lista-opt.txt`, `ibexopt-splus.sh`, `cola.sh`, `vigia.sh`, `cola.log`, `meta.txt` | Configuración y cola |
+
+**Dos tandas.** El barrido corrió de 00:37 a 07:50, se detuvo a pedido (`vigia.sh`) y se reanudó de 15:09 a 17:52. En
+la primera tanda quedaron Ibex, `synq` y 47 `fqf`; en la segunda, 7 `fqf` de 20 variables, `synt` y `synl`. Las
+celdas no dependen de la tanda. Los tiempos sí: la segunda corrió de día, con la máquina en uso. Frente a
+`29-sh-largo`, con las mismas celdas, `q2kn` tarda 0,98 a 1,03 veces en Ibex, `synq`, `fqf` y `synt`, y 1,39 en
+`synl`; algunas corridas largas de `splus` en `synt` tardaron entre 1,3 y 2 veces más. Por eso `splus` pierde dos
+`synt` que `af2` resolvía en 1 683 y 1 783 s. Los cocientes de tiempo y las resueltas de `synt` y `synl` son menos
+firmes que los del resto.
+
+## Resultados
+
+| | S⁺ | SH | E | `q2kn` | `q2pr` |
+|---|---:|---:|---:|---:|---:|
+| Resueltas, de 221 | 178 | 194 | 194 | 203 | 203 |
+| `fqf` (54) | 41 | 41 | 41 | 42 | 42 |
+| Ibex (41) | 35 | 34 | 34 | 35 | 35 |
+| `synl` (24) | 24 | 24 | 24 | 24 | 24 |
+| `synq` (78) | 57 | 71 | 71 | 78 | 78 |
+| `synt` (24) | 21 | 24 | 24 | 24 | 24 |
+| Dentro de 30 s | 141 | 148 | 149 | 187 | 184 |
+| Dentro de 300 s | 160 | 176 | 177 | 202 | 202 |
+| Dentro de 900 s | 171 | 187 | 187 | 203 | 203 |
+| Horas de CPU | 25,2 | 16,7 | 16,6 | 8,7 | 8,7 |
+
+Sin inconsistencias de óptimo. Ninguna variante resuelve 18: 12 `fqf` de 20 variables, `3pk-borne`, `ex6_2_6`,
+`mistake`, `s365mod`, `like` y `like-1` (estas dos terminan sin alcanzar la precisión con todas). `alkyl` termina sin
+alcanzar la precisión con `sh` y `exact` (1,004·10⁻⁶ relativa).
+
+**Sobre las 177 que resuelven las cinco** (celdas / tiempo, media geométrica):
+
+| | Todas | `fqf` (41) | Ibex (34) | `synl` (24) | `synq` (57) | `synt` (21) |
+|---|---:|---:|---:|---:|---:|---:|
+| `sh` / `splus` | 0,518 / 0,554 | 1,000 | 0,942 | 0,539 | 0,208 | 0,614 |
+| `exact` / `sh` | 0,981 / 0,961 | 1,000 | 0,996 | 0,981 | 0,993 | 0,893 |
+| `q2kn` / `splus` | 0,173 / 0,185 | 0,474 | 0,729 | 0,370 | 0,017 | 0,518 |
+| `q2kn` / `sh` | 0,334 / 0,334 | 0,474 | 0,774 | 0,686 | 0,083 | 0,843 |
+| `q2kn` / `exact` | 0,341 / 0,348 | 0,474 | 0,777 | 0,700 | 0,083 | 0,945 |
+| `q2pr` / `exact` | 0,337 / 0,365 | 0,474 | 0,750 | 0,693 | 0,082 | 0,952 |
+| `q2pr` / `q2kn` | 0,989 / 1,050 | 1,000 | 0,966 | 0,991 | 0,987 | 1,008 |
+
+En las 37 en que alguna variante tarda 30 s o más: `q2kn` / `exact` = 0,094 / 0,095 (`synq` 0,013; `fqf` 0,140;
+`synl` 0,256; `synt` 0,705; Ibex 0,962).
+
+**`q2kn` frente a E, sobre las 194 que resuelven ambas:** celdas 0,251, tiempo 0,252; gana en 135, empata en 40 y
+pierde en 19; `q2kn` resuelve además 9 que E no (7 `synq`, 1 `fqf`, `alkyl`). Tiempo por celda 0,905. Donde más
+pierde: `chem` y `chem-1` (112 666 contra 63 196), `chembis`, `ex8_4_4bis` (17 368 contra 10 294), `synt_n05_d50_s1`.
+
+**`q2pr` frente a `q2kn`, sobre las 203:** celdas 0,982, tiempo 1,050. Recupera `chem` (64 828), `chembis` (39 414) y
+`ex8_4_4bis` (9 586). `bearing` sube de 9 706 a 33 234, que es ruido (`37-simbolo-cuadrado/bearing-holguras.txt`).
+
+**E frente a SH, sobre las 194:** celdas 0,983; en `synt` 0,910 (gana en 13, pierde en 2); en el resto, entre 0,98 y
+1,00.
+
+**Frente a `29-sh-largo`:** `q2kn` da las mismas celdas en las 203. `sh` cambia en 68 de 194 (media geométrica
+0,990), por el parche 0019. `splus` difiere de `af2` en `ex8_4_4bis`, `himmel16` y `bearing`.
+
+## Lectura
+
+- Con las líneas base del artículo la conclusión no cambia: `q2kn` resuelve 203 contra 194 de E y SH y 178 de S⁺, y
+  en las comunes usa un tercio de las celdas y del tiempo de E (un cuarto si se cuentan las 194 que resuelven
+  ambas).
+- La ventaja está en `synq` (0,08) y `fqf` (0,47); en Ibex es 0,78, en `synl` 0,70 y en `synt` 0,95, donde E casi
+  alcanza a `q2kn`.
+- E y SH son equivalentes salvo en `synt`, donde E usa 9 a 11 % menos de celdas.
+- `q2pr` cuesta 5 % más de tiempo que `q2kn` y solo cambia el resultado en las instancias con productos o cuadrados
+  de la expresión; como cierre por omisión sigue siendo preferible `q2kn`.
+- Las cifras por instancia de `alkyl`, `alkylbis`, `bearing` y `launch` son una muestra del ruido
+  (`34-lineas-base`, `36-ruido-q2pr`).
