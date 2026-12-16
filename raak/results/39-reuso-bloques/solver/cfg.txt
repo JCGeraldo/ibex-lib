@@ -1,0 +1,11 @@
+# etiqueta  ejecutable  aritmetica   (binario de diagnostico: fuentes de e4280b04 + reuso.patch + holgura.patch)
+kn_h0 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-kn-h0 q2kn
+knr_h0 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-knr-h0 q2kn
+kn_h14 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-kn-h14 q2kn
+knr_h14 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-knr-h14 q2kn
+kn_h13 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-kn-h13 q2kn
+knr_h13 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-knr-h13 q2kn
+kn_h12 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-kn-h12 q2kn
+knr_h12 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-knr-h12 q2kn
+kn_h11 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-kn-h11 q2kn
+knr_h11 /home/jgera/ibex-local/results/reuso-bloques-20261216/bin/ibexopt-knr-h11 q2kn

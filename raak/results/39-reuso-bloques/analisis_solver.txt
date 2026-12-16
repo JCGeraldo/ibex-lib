@@ -1,0 +1,35 @@
+instancias: 132 {'synq': 78, 'fqf': 54}
+  kn  resueltas por holgura: [114, 114, 112, 114, 114]
+  knr resueltas por holgura: [112, 112, 113, 113, 113]
+resueltas en las 10 corridas: 112 {'fqf': 34, 'synq': 78}
+
+todas                  n=112  celdas reuso/nuevo: sin perturbar 1.005, promedio de 5 holguras 1.020 (sube 38, baja 33, igual 41)  tiempo 1.012 | rangos: reuso siempre arriba 21, siempre abajo 7, se mezclan 84 | tiempo por celda (>= 1 s, n=40) 0.974
+synq                   n= 78  celdas reuso/nuevo: sin perturbar 1.000, promedio de 5 holguras 1.021 (sube 30, baja 29, igual 19)  tiempo 0.968 | rangos: reuso siempre arriba 13, siempre abajo 3, se mezclan 62 | tiempo por celda (>= 1 s, n=29) 0.888
+fqf                    n= 34  celdas reuso/nuevo: sin perturbar 1.019, promedio de 5 holguras 1.019 (sube 8, baja 4, igual 22)  tiempo 1.122 | rangos: reuso siempre arriba 8, siempre abajo 4, se mezclan 22 | tiempo por celda (>= 1 s, n=11) 1.244
+n03                    n= 18  celdas reuso/nuevo: sin perturbar 1.005, promedio de 5 holguras 1.038 (sube 2, baja 1, igual 15)  tiempo 1.060 | rangos: reuso siempre arriba 1, siempre abajo 0, se mezclan 17 | tiempo por celda (>= 1 s, n=0) nan
+n05                    n= 24  celdas reuso/nuevo: sin perturbar 0.998, promedio de 5 holguras 1.007 (sube 10, baja 10, igual 4)  tiempo 0.970 | rangos: reuso siempre arriba 4, siempre abajo 0, se mezclan 20 | tiempo por celda (>= 1 s, n=1) 0.754
+n08                    n= 18  celdas reuso/nuevo: sin perturbar 1.010, promedio de 5 holguras 1.021 (sube 12, baja 6, igual 0)  tiempo 0.892 | rangos: reuso siempre arriba 5, siempre abajo 1, se mezclan 12 | tiempo por celda (>= 1 s, n=10) 0.822
+n10                    n= 43  celdas reuso/nuevo: sin perturbar 1.008, promedio de 5 holguras 1.024 (sube 12, baja 16, igual 15)  tiempo 1.048 | rangos: reuso siempre arriba 9, siempre abajo 6, se mezclan 28 | tiempo por celda (>= 1 s, n=24) 0.998
+n20                    n=  9  celdas reuso/nuevo: sin perturbar 1.003, promedio de 5 holguras 1.003 (sube 2, baja 0, igual 7)  tiempo 1.128 | rangos: reuso siempre arriba 2, siempre abajo 0, se mezclan 7 | tiempo por celda (>= 1 s, n=5) 1.281
+las de 1 s o mas       n= 40  celdas reuso/nuevo: sin perturbar 1.003, promedio de 5 holguras 1.023 (sube 19, baja 17, igual 4)  tiempo 0.997 | rangos: reuso siempre arriba 12, siempre abajo 5, se mezclan 23 | tiempo por celda (>= 1 s, n=40) 0.974
+las de 10 s o mas      n=  8  celdas reuso/nuevo: sin perturbar 0.987, promedio de 5 holguras 0.989 (sube 3, baja 4, igual 1)  tiempo 0.982 | rangos: reuso siempre arriba 2, siempre abajo 3, se mezclan 3 | tiempo por celda (>= 1 s, n=8) 0.993
+
+ninguna de las 10 corridas termina en 60 s: 18 instancias; celdas procesadas reuso/nuevo 1.057; cota inferior media mejor con reuso en 10
+
+== las que mas suben y mas bajan (celdas con holgura 0, 1e-14, 1e-13, 1e-12, 1e-11)
+synq_n03_d50_pos_normal_s3          2.000 arriba  nuevo 10 10 10 10 10                     reuso 20 20 20 20 20
+fqf_n10_d010_pos_s2                 1.478 arriba  nuevo 46 46 46 46 46                     reuso 68 68 68 68 68
+synq_n10_d50_pos_normal_s2          1.418 arriba  nuevo 422 414 408 374 392                reuso 584 544 586 588 548
+synq_n05_d50_pos_strong_s2          1.353 arriba  nuevo 230 242 250 250 240                reuso 320 344 338 310 328
+fqf_n10_d030_pos_s2                 1.350 arriba  nuevo 1630 1630 1630 1630 1630           reuso 2200 2200 2200 2200 2200
+synq_n05_d50_pos_normal_s2          1.214 arriba  nuevo 28 28 28 28 28                     reuso 34 34 34 34 34
+synq_n05_d90_pos_normal_s2          1.204 mezcla  nuevo 18 16 14 14 18                     reuso 20 22 18 18 18
+synq_n08_d90_posneg_normal_s3       1.193 arriba  nuevo 730 640 732 834 790                reuso 884 890 910 866 878
+synq_n10_d90_pos_normal_s3          1.158 arriba  nuevo 2634 2606 2562 2632 2644           reuso 3026 3050 3050 3062 2962
+synq_n08_d90_pos_normal_s3          1.153 arriba  nuevo 544 536 548 548 538                reuso 630 634 636 606 624
+synq_n05_d50_pos_normal_s3          0.928 mezcla  nuevo 86 78 74 82 74                     reuso 80 78 66 68 74
+synq_n05_d50_pos_weak_s2            0.902 mezcla  nuevo 26 16 28 28 18                     reuso 18 26 24 26 12
+synq_n05_d20_pos_normal_s2          0.832 mezcla  nuevo 76 78 70 78 80                     reuso 62 70 58 54 76
+fqf_n10_d100_pos_s1                 0.792 abajo   nuevo 15012 15012 15012 15012 15012      reuso 11890 11890 11890 11890 11890
+synq_n05_d50_posneg_normal_s1       0.756 mezcla  nuevo 6 10 14 10 10                      reuso 6 6 6 8 12
+synq_n08_d90_posneg_normal_s1       0.693 abajo   nuevo 324 332 322 330 328                reuso 230 228 232 218 226

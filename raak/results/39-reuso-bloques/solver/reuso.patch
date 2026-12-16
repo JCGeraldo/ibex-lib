@@ -1,0 +1,77 @@
+--- /tmp/claude-1000/s/624533325260/scratchpad/LQ2.orig.h	2026-12-16 16:09:52.748227123 -0300
++++ src/q2/ibex_LinearizerQuad2.h	2026-12-16 16:09:52.771651304 -0300
+@@ -29,7 +29,12 @@
+ struct Quad2Stats { long evals, failed, unsupported, rows; Quad2Stats() : evals(0), failed(0), unsupported(0), rows(0) {} };
+ inline Quad2Stats& quad2_stats() { static Quad2Stats s; return s; }
+ 
++struct ReuseStats { long cached, rows; ReuseStats() : cached(0), rows(0) {} };
++inline ReuseStats& reuse_stats() { static ReuseStats s; return s; }
++
+ class LinearizerQuad2 : public Linearizer {
++	struct XB { double c; std::vector<std::pair<int, double> > ux; };
++	std::vector<int> rstate; std::vector<std::vector<XB> > rcache;
+ public:
+ 	LinearizerQuad2(const System& sys1, quad2::FinalBound fb) : Linearizer(sys1.nb_var), sys(sys1), fb(fb), E(sys1.nb_var) {
+ 		E.track_sq = (fb == quad2::FB_SQ || fb == quad2::FB_PR);
+@@ -86,7 +91,60 @@
+ 			}
+ 			if (abort) continue;
+ 			double L, U;
+-			quad2::remainder_bound(F, n, fb, L, U, &E.sqpool, &E.prpool);
++			// DIAGNOSTICO (no va al repo): con Q2_KN_REUSE=1 y el cierre k-nomial, las restricciones puramente cuadraticas
++			// (sin simbolos de error) guardan los bloques de la primera caja en que se linealizan, en las variables
++			// (u_i / r_i), y en las demas cajas los reescalan en vez de buscarlos (results/39-reuso-bloques).
++			static const bool reuse = getenv("Q2_KN_REUSE") && std::string(getenv("Q2_KN_REUSE")) == "1";
++			bool reused = false;
++			if (reuse && fb == quad2::FB_KN) {
++				if (rstate.empty()) { rstate.assign(sys.nb_ctr, 0); rcache.resize(sys.nb_ctr); }
++				static thread_local quad2::QF R; static thread_local quad2::Vec H, Qw, w; static thread_local std::vector<int> ids;
++				static thread_local std::vector<KNomialBlock> blocks, rb;
++				if (rstate[ctr] == 0) {
++					rstate[ctr] = -1;
++					if (E.nsym == n && F.Q.size() >= 2) {
++						const quad2::SV nolin;
++						const int s = quad2::homog(nolin, F.Q, H, &ids);
++						Qw = H; w.assign(s, 2.0); blocks.clear();
++						knomial_rewrite(Qw, w, s, quad2::q2_kn_k(), blocks);
++						bool okc = true;
++						for (size_t b = 0; b < blocks.size() && okc; b++) {
++							XB x; x.c = blocks[b].c;
++							for (int i = 0; i < s - 1; i++) if (blocks[b].u[i] != 0) {
++								double m, r; quad2::mid_rad(box[ids[i]], m, r);
++								if (!(r > 0)) { okc = false; break; }
++								x.ux.push_back(std::make_pair(ids[i], blocks[b].u[i] / r));
++							}
++							rcache[ctr].push_back(x);
++						}
++						if (okc) { rstate[ctr] = 1; reuse_stats().cached++; } else rcache[ctr].clear();
++					}
++				}
++				if (rstate[ctr] == 1 && E.nsym == n) {
++					R.c = 0; R.lin.clear(); R.Q = F.Q;
++					quad2::qf_range(R, L, U, false);
++					if (!R.Q.empty()) {
++						const int s = quad2::homog(R.lin, R.Q, H, &ids);
++						rb.resize(rcache[ctr].size());
++						for (size_t b = 0; b < rb.size(); b++) {
++							rb[b].c = rcache[ctr][b].c; rb[b].u.assign(s, 0.0);
++							for (size_t q = 0; q < rcache[ctr][b].ux.size(); q++) {
++								const int v = rcache[ctr][b].ux[q].first;
++								const int pos = (int) (std::lower_bound(ids.begin(), ids.end(), v) - ids.begin());
++								if (pos >= (int) ids.size() || ids[pos] != v) continue;
++								double m, r; quad2::mid_rad(box[v], m, r);
++								rb[b].u[pos] = rcache[ctr][b].ux[q].second * r;
++							}
++						}
++						double l2, u2; quad2::knomial_blocks_bound(H, s, rb, l2, u2);
++						const double slack = quad2::Q2_ETA * ((double) s * (double) s);
++						l2 = -((-l2) + slack); u2 = u2 + slack;
++						L = std::max(L, l2); U = std::min(U, u2);
++					}
++					reused = true; reuse_stats().rows++;
++				}
++			}
++			if (!reused) quad2::remainder_bound(F, n, fb, L, U, &E.sqpool, &E.prpool);
+ 			if (!(std::isfinite(L) && std::isfinite(U) && std::isfinite(err))) { quad2_stats().failed++; continue; }
+ 			// g(x) - row.x en (c - center) + [L - err, U + err]
+ 			const Interval cst = Interval(F.c) - center;
