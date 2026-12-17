@@ -10,8 +10,20 @@ def load(p):
     return d
 FAM = lambda r: {"sinteticas": "synq", "sinteticas-log": "synl", "sinteticas-fun": "synt", "fqf": "fqf", "medium": "ibex", "hard": "ibex", "reales": "ibex"}.get(r["conjunto"], r["conjunto"])
 cl = lambda r: max(int(r['celdas']), 1); tm = lambda r: max(float(r['cpu_s']), 1e-4); ok = lambda r: r['estado'] == 'SUCCESS'
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]; ARG1 = ARGS[0] if ARGS else None
 C = ['splus', 'sh', 'exact', 'q2kn', 'q2pr']
 d = load(os.path.join(H, 'e1/opt.csv')); d = {i: c for i, c in d.items() if all(k in c for k in C)}
+# e2: repeticion de synt y synl con la maquina libre (noche del 16 de diciembre); reemplaza a las de e1, que corrieron
+# de dia. Con --dia se usa solo e1.
+dia = d
+if os.path.exists(os.path.join(H, 'e2/opt.csv')) and '--dia' not in sys.argv:
+    n2 = load(os.path.join(H, 'e2/opt.csv')); n2 = {i: c for i, c in n2.items() if all(k in c for k in C)}
+    d = dict(d); d.update(n2)
+    both = [i for i in n2 if i in dia]
+    print('e2 reemplaza %d instancias (synt y synl). Mismas celdas de dia y de noche en las resueltas en ambas: %s' % (len(n2),
+          {c: '%d de %d' % (sum(dia[i][c]['celdas'] == n2[i][c]['celdas'] for i in both if ok(dia[i][c]) and ok(n2[i][c])), sum(ok(dia[i][c]) and ok(n2[i][c]) for i in both)) for c in C}))
+    print('tiempo de noche / de dia (media geometrica, resueltas en ambas con 1 s o mas): %s' % {c: round(gm([tm(n2[i][c]) / tm(dia[i][c]) for i in both if ok(dia[i][c]) and ok(n2[i][c]) and tm(dia[i][c]) >= 1]), 3) for c in C})
+    print('cambian de estado: %s' % [(i, c, dia[i][c]['estado'], n2[i][c]['estado']) for i in both for c in C if dia[i][c]['estado'] != n2[i][c]['estado']])
 fam = {i: FAM(d[i]['sh']) for i in d}; fams = sorted(set(fam.values()))
 print('===== 1800 s, %d instancias completas; por familia: %s' % (len(d), ', '.join('%s %d' % (f, sum(v == f for v in fam.values())) for f in fams)))
 for c in C: print('  %-6s resueltas %3d | %s' % (c, sum(ok(d[i][c]) for i in d), '  '.join('%s %d' % (f, sum(ok(d[i][c]) for i in d if fam[i] == f)) for f in fams)))
@@ -55,8 +67,8 @@ def pair(a, b):
     w = sorted(((cl(d[i][b]) / cl(d[i][a]), i, d[i][a]['celdas'], d[i][b]['celdas']) for i in both), reverse=True)[:8]
     print('   donde mas pierde %s: %s' % (b, [(x[1], x[2], x[3]) for x in w if x[0] > 1.05]))
 pair('exact', 'q2kn'); pair('sh', 'q2kn'); pair('splus', 'q2kn'); pair('exact', 'q2pr'); pair('q2kn', 'q2pr'); pair('sh', 'exact'); pair('splus', 'sh')
-if len(sys.argv) > 1:
-    z = load(sys.argv[1])
+if ARG1:
+    z = load(ARG1)
     for a, b in (('q2kn', 'q2kn'), ('sh', 'sh'), ('af2', 'splus')):
         both = [i for i in d if i in z and a in z[i] and ok(z[i][a]) and ok(d[i][b])]
         dif = [(i, z[i][a]['celdas'], d[i][b]['celdas']) for i in both if z[i][a]['celdas'] != d[i][b]['celdas']]

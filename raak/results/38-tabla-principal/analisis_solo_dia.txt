@@ -1,0 +1,104 @@
+===== 1800 s, 221 instancias completas; por familia: fqf 54, ibex 41, synl 24, synq 78, synt 24
+  splus  resueltas 178 | fqf 41  ibex 35  synl 24  synq 57  synt 21
+  sh     resueltas 194 | fqf 41  ibex 34  synl 24  synq 71  synt 24
+  exact  resueltas 194 | fqf 41  ibex 34  synl 24  synq 71  synt 24
+  q2kn   resueltas 203 | fqf 42  ibex 35  synl 24  synq 78  synt 24
+  q2pr   resueltas 203 | fqf 42  ibex 35  synl 24  synq 78  synt 24
+otros estados: {'splus': {'TIME': 41, 'ERROR': 2}, 'sh': {'ERROR': 3, 'TIME': 24}, 'exact': {'ERROR': 3, 'TIME': 24}, 'q2kn': {'TIME': 16, 'ERROR': 2}, 'q2pr': {'TIME': 16, 'ERROR': 2}}
+ERROR: ['alkyl', 'like', 'like-1'] {'splus': ['like-1', 'like'], 'sh': ['alkyl', 'like-1', 'like'], 'exact': ['alkyl', 'like-1', 'like'], 'q2kn': ['like-1', 'like'], 'q2pr': ['like-1', 'like']}
+inconsistencias de optimo: 0 []
+CPU total (h): {'splus': 25.2, 'sh': 16.7, 'exact': 16.6, 'q2kn': 8.7, 'q2pr': 8.7}
+resueltas dentro de T segundos de CPU:
+   T=  30  splus 141  sh 148  exact 149  q2kn 187  q2pr 184
+   T=  60  splus 144  sh 161  exact 160  q2kn 190  q2pr 190
+   T= 300  splus 160  sh 176  exact 177  q2kn 202  q2pr 202
+   T= 900  splus 171  sh 187  exact 187  q2kn 203  q2pr 203
+   T=1800  splus 178  sh 194  exact 194  q2kn 203  q2pr 203
+ninguna la resuelve (18): ['3pk-borne', 'ex6_2_6', 'fqf_n20_d030_pos_s1', 'fqf_n20_d030_pos_s2', 'fqf_n20_d030_pos_s3', 'fqf_n20_d100_cero_s1', 'fqf_n20_d100_cero_s2', 'fqf_n20_d100_cero_s3', 'fqf_n20_d100_mixta_s1', 'fqf_n20_d100_mixta_s2', 'fqf_n20_d100_mixta_s3', 'fqf_n20_d100_pos_s1', 'fqf_n20_d100_pos_s2', 'fqf_n20_d100_pos_s3', 'like', 'like-1', 'mistake', 's365mod']
+  no resuelve splus  (y alguna otra si): 25 [('synq', 21), ('synt', 3), ('fqf', 1)]
+  no resuelve sh     (y alguna otra si): 9 [('synq', 7), ('ibex', 1), ('fqf', 1)]
+  no resuelve exact  (y alguna otra si): 9 [('synq', 7), ('ibex', 1), ('fqf', 1)]
+  no resuelve q2kn   (y alguna otra si): 0 []
+  no resuelve q2pr   (y alguna otra si): 0 []
+
+--- resueltas por las cinco (n=177): cocientes celdas / tiempo, media geometrica
+  sh/splus     0.518/0.554 | fqf(n=41) 1.000/1.015 ibex(n=34) 0.942/0.985 synl(n=24) 0.539/0.581 synq(n=57) 0.208/0.236 synt(n=21) 0.614/0.645
+  exact/sh     0.981/0.961 | fqf(n=41) 1.000/0.991 ibex(n=34) 0.996/0.985 synl(n=24) 0.981/0.920 synq(n=57) 0.993/0.968 synt(n=21) 0.893/0.897
+  q2kn/splus   0.173/0.185 | fqf(n=41) 0.474/0.446 ibex(n=34) 0.729/0.740 synl(n=24) 0.370/0.351 synq(n=57) 0.017/0.022 synt(n=21) 0.518/0.529
+  q2kn/sh      0.334/0.334 | fqf(n=41) 0.474/0.439 ibex(n=34) 0.774/0.751 synl(n=24) 0.686/0.604 synq(n=57) 0.083/0.095 synt(n=21) 0.843/0.820
+  q2kn/exact   0.341/0.348 | fqf(n=41) 0.474/0.443 ibex(n=34) 0.777/0.763 synl(n=24) 0.700/0.657 synq(n=57) 0.083/0.098 synt(n=21) 0.945/0.914
+  q2pr/exact   0.337/0.365 | fqf(n=41) 0.474/0.435 ibex(n=34) 0.750/0.816 synl(n=24) 0.693/0.698 synq(n=57) 0.082/0.105 synt(n=21) 0.952/0.992
+  q2pr/q2kn    0.989/1.050 | fqf(n=41) 1.000/0.981 ibex(n=34) 0.966/1.069 synl(n=24) 0.991/1.063 synq(n=57) 0.987/1.072 synt(n=21) 1.008/1.086
+
+--- resueltas por las cinco y alguna tarda 30 s o mas (n=37): cocientes celdas / tiempo, media geometrica
+  sh/splus     0.243/0.256 | fqf(n=8) 0.997/1.014 ibex(n=6) 0.682/0.709 synl(n=4) 0.220/0.270 synq(n=15) 0.074/0.079 synt(n=4) 0.292/0.272
+  exact/sh     0.977/0.964 | fqf(n=8) 1.000/1.002 ibex(n=6) 1.065/1.056 synl(n=4) 0.948/0.850 synq(n=15) 0.981/0.981 synt(n=4) 0.830/0.828
+  q2kn/splus   0.022/0.023 | fqf(n=8) 0.139/0.124 ibex(n=6) 0.699/0.705 synl(n=4) 0.054/0.051 synq(n=15) 0.001/0.001 synt(n=4) 0.171/0.156
+  q2kn/sh      0.092/0.092 | fqf(n=8) 0.140/0.122 ibex(n=6) 1.025/0.994 synl(n=4) 0.243/0.190 synq(n=15) 0.013/0.015 synt(n=4) 0.585/0.573
+  q2kn/exact   0.094/0.095 | fqf(n=8) 0.140/0.122 ibex(n=6) 0.962/0.941 synl(n=4) 0.256/0.224 synq(n=15) 0.013/0.016 synt(n=4) 0.705/0.692
+  q2pr/exact   0.092/0.099 | fqf(n=8) 0.140/0.123 ibex(n=6) 0.921/0.934 synl(n=4) 0.256/0.249 synq(n=15) 0.013/0.016 synt(n=4) 0.737/0.811
+  q2pr/q2kn    0.980/1.047 | fqf(n=8) 1.000/1.012 ibex(n=6) 0.957/0.992 synl(n=4) 1.000/1.115 synq(n=15) 0.957/1.039 synt(n=4) 1.046/1.172
+
+q2kn / exact sobre las 194 que resuelven ambas: celdas 0.251 tiempo 0.252; gana (<0,95) 135, empata 40, pierde (>1,05) 19; solo exact 0, solo q2kn 9; tiempo por celda (>= 1 s, n=60) 0.905
+   fqf   n= 41 celdas 0.474 tiempo 0.443 (gana 26, pierde 0)
+   ibex  n= 34 celdas 0.777 tiempo 0.763 (gana 17, pierde 9)
+   synl  n= 24 celdas 0.700 tiempo 0.657 (gana 13, pierde 6)
+   synq  n= 71 celdas 0.047 tiempo 0.052 (gana 68, pierde 1)
+   synt  n= 24 celdas 0.887 tiempo 0.839 (gana 11, pierde 3)
+   donde mas pierde q2kn: [('ex5_2_2_case3', '22', '56'), ('synt_n05_d50_s1', '72', '144'), ('chem-1', '63196', '112666'), ('chem', '63196', '112666'), ('ex8_4_4bis', '10294', '17368'), ('chembis', '39384', '58334'), ('synl_n05_d50_s1', '10', '14'), ('synl_n10_d50_s1', '120', '164')]
+
+q2kn / sh sobre las 194 que resuelven ambas: celdas 0.247 tiempo 0.243; gana (<0,95) 136, empata 44, pierde (>1,05) 14; solo sh 0, solo q2kn 9; tiempo por celda (>= 1 s, n=61) 0.897
+   fqf   n= 41 celdas 0.474 tiempo 0.439 (gana 26, pierde 0)
+   ibex  n= 34 celdas 0.774 tiempo 0.751 (gana 16, pierde 9)
+   synl  n= 24 celdas 0.686 tiempo 0.604 (gana 13, pierde 3)
+   synq  n= 71 celdas 0.046 tiempo 0.050 (gana 68, pierde 1)
+   synt  n= 24 celdas 0.807 tiempo 0.762 (gana 13, pierde 1)
+   donde mas pierde q2kn: [('ex5_2_2_case3', '22', '56'), ('chem-1', '63196', '112666'), ('chem', '63196', '112666'), ('ex8_4_4bis', '10294', '17368'), ('chembis', '39384', '58334'), ('synl_n10_d50_s1', '120', '164'), ('synl_n03_d50_s3', '12', '16'), ('himmel16', '3412', '4330')]
+
+q2kn / splus sobre las 178 que resuelven ambas: celdas 0.171 tiempo 0.184; gana (<0,95) 134, empata 37, pierde (>1,05) 7; solo splus 0, solo q2kn 25; tiempo por celda (>= 1 s, n=50) 0.962
+   fqf   n= 41 celdas 0.474 tiempo 0.446 (gana 26, pierde 0)
+   ibex  n= 35 celdas 0.669 tiempo 0.692 (gana 19, pierde 4)
+   synl  n= 24 celdas 0.370 tiempo 0.351 (gana 17, pierde 3)
+   synq  n= 57 celdas 0.017 tiempo 0.022 (gana 57, pierde 0)
+   synt  n= 21 celdas 0.518 tiempo 0.529 (gana 15, pierde 0)
+   donde mas pierde q2kn: [('ex5_2_2_case3', '22', '56'), ('ex8_4_4bis', '10294', '17368'), ('synl_n08_d50_s2', '12', '16'), ('synl_n05_d50_s2', '6', '8'), ('ex14_2_3', '302', '380'), ('synl_n05_d50_s1', '12', '14'), ('himmel16', '4058', '4330')]
+
+q2pr / exact sobre las 194 que resuelven ambas: celdas 0.247 tiempo 0.264; gana (<0,95) 130, empata 51, pierde (>1,05) 13; solo exact 0, solo q2pr 9; tiempo por celda (>= 1 s, n=60) 0.993
+   fqf   n= 41 celdas 0.474 tiempo 0.435 (gana 26, pierde 0)
+   ibex  n= 34 celdas 0.750 tiempo 0.816 (gana 15, pierde 4)
+   synl  n= 24 celdas 0.693 tiempo 0.698 (gana 12, pierde 5)
+   synq  n= 71 celdas 0.045 tiempo 0.055 (gana 67, pierde 1)
+   synt  n= 24 celdas 0.890 tiempo 0.914 (gana 10, pierde 3)
+   donde mas pierde q2pr: [('ex5_2_2_case3', '22', '56'), ('synt_n05_d50_s1', '72', '132'), ('bearing', '22548', '33234'), ('synl_n10_d50_s1', '120', '164'), ('synl_n05_d50_s2', '6', '8'), ('synl_n05_d50_s1', '10', '12'), ('himmel16', '3412', '4072'), ('synq_n03_d20_posneg_normal_s2', '12', '14')]
+
+q2pr / q2kn sobre las 203 que resuelven ambas: celdas 0.982 tiempo 1.050; gana (<0,95) 34, empata 156, pierde (>1,05) 13; solo q2kn 0, solo q2pr 0; tiempo por celda (>= 1 s, n=65) 1.092
+   fqf   n= 42 celdas 1.000 tiempo 0.982 (gana 0, pierde 0)
+   ibex  n= 35 celdas 0.967 tiempo 1.069 (gana 10, pierde 3)
+   synl  n= 24 celdas 0.991 tiempo 1.063 (gana 2, pierde 1)
+   synq  n= 78 celdas 0.969 tiempo 1.064 (gana 18, pierde 6)
+   synt  n= 24 celdas 1.003 tiempo 1.089 (gana 4, pierde 3)
+   donde mas pierde q2pr: [('bearing', '9706', '33234'), ('synq_n03_d50_pos_normal_s3', '10', '18'), ('synl_n05_d50_s3', '30', '38'), ('synq_n08_d20_pos_normal_s2', '556', '684'), ('synt_n08_d90_s3', '11014', '13286'), ('ex8_5_1bis', '1292', '1532'), ('synt_n10_d90_s3', '36128', '40654'), ('synt_n10_d50_s2', '6690', '7246')]
+
+exact / sh sobre las 194 que resuelven ambas: celdas 0.983 tiempo 0.964; gana (<0,95) 24, empata 159, pierde (>1,05) 11; solo sh 0, solo exact 0; tiempo por celda (>= 1 s, n=89) 0.992
+   fqf   n= 41 celdas 1.000 tiempo 0.991 (gana 0, pierde 0)
+   ibex  n= 34 celdas 0.996 tiempo 0.985 (gana 2, pierde 3)
+   synl  n= 24 celdas 0.981 tiempo 0.920 (gana 6, pierde 4)
+   synq  n= 71 celdas 0.995 tiempo 0.975 (gana 3, pierde 2)
+   synt  n= 24 celdas 0.910 tiempo 0.908 (gana 13, pierde 2)
+   donde mas pierde exact: [('synl_n08_d90_s3', '310', '454'), ('bearing', '15482', '22548'), ('synt_n10_d90_s3', '36890', '52546'), ('synl_n05_d50_s3', '32', '38'), ('ex7_3_5bis', '4754', '5612'), ('synt_n03_d50_s1', '14', '16'), ('ex14_2_7', '4040', '4538'), ('synq_n05_d20_posneg_normal_s2', '20', '22')]
+
+sh / splus sobre las 177 que resuelven ambas: celdas 0.518 tiempo 0.554; gana (<0,95) 103, empata 63, pierde (>1,05) 11; solo splus 1, solo sh 17; tiempo por celda (>= 1 s, n=73) 1.047
+   fqf   n= 41 celdas 1.000 tiempo 1.015 (gana 0, pierde 0)
+   ibex  n= 34 celdas 0.942 tiempo 0.985 (gana 16, pierde 7)
+   synl  n= 24 celdas 0.539 tiempo 0.581 (gana 17, pierde 4)
+   synq  n= 57 celdas 0.208 tiempo 0.236 (gana 55, pierde 0)
+   synt  n= 21 celdas 0.614 tiempo 0.645 (gana 15, pierde 0)
+   donde mas pierde sh: [('launch', '158', '364'), ('synl_n08_d50_s1', '54', '80'), ('synl_n08_d50_s2', '12', '16'), ('synl_n05_d50_s2', '6', '8'), ('alkylbis', '9708', '12558'), ('ex14_2_3', '302', '372'), ('ex5_3_2', '188', '226'), ('schwefel5', '1280', '1516')]
+
+q2kn de 29-sh-largo frente a q2kn de hoy: 203 comunes, celdas distintas en 0; cociente 1.0000; resueltas entonces 203, hoy 203
+    []
+
+sh de 29-sh-largo frente a sh de hoy: 194 comunes, celdas distintas en 68; cociente 0.9901; resueltas entonces 195, hoy 194
+
+af2 de 29-sh-largo frente a splus de hoy: 178 comunes, celdas distintas en 3; cociente 0.9865; resueltas entonces 180, hoy 178
+    [('bearing', '27630', '29756'), ('ex8_4_4bis', '120168', '10294'), ('himmel16', '4186', '4058')]

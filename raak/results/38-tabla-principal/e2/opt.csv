@@ -1,0 +1,241 @@
+instancia,conjunto,config,estado,celdas,f_lb,f_ub,cpu_s,quad2
+synt_n03_d50_s1,sinteticas-fun,splus,SUCCESS,16,-0.001280568112,-0.001279568112,0.00706300000001,
+synt_n03_d50_s1,sinteticas-fun,sh,SUCCESS,14,-0.0012806742604,-0.0012796742604,0.00483100000001,
+synt_n03_d50_s1,sinteticas-fun,exact,SUCCESS,16,-0.001280124631,-0.001279124631,0.00518800000001,
+synt_n03_d50_s1,sinteticas-fun,q2kn,SUCCESS,16,-0.00128007297105,-0.00127907297105,0.00575200000001,final=q2kn evaluaciones=82 fallidas=0 restricciones_no_soportadas=0 filas=79
+synt_n03_d50_s1,sinteticas-fun,q2pr,SUCCESS,16,-0.00128059357623,-0.00127959357623,0.00580500000001,final=q2pr evaluaciones=74 fallidas=0 restricciones_no_soportadas=0 filas=71
+synt_n03_d50_s2,sinteticas-fun,splus,SUCCESS,2,-2.72872691809,-2.72872418937,0.000738,
+synt_n03_d50_s2,sinteticas-fun,sh,SUCCESS,2,-2.72872691809,-2.72872418937,0.000671000000001,
+synt_n03_d50_s2,sinteticas-fun,exact,SUCCESS,2,-2.72872691809,-2.72872418937,0.00114200000001,
+synt_n03_d50_s2,sinteticas-fun,q2kn,SUCCESS,2,-2.72872691809,-2.72872418937,0.000754000000001,final=q2kn evaluaciones=2 fallidas=0 restricciones_no_soportadas=0 filas=3
+synt_n03_d50_s2,sinteticas-fun,q2pr,SUCCESS,2,-2.72872691809,-2.72872418937,0.000722000000001,final=q2pr evaluaciones=2 fallidas=0 restricciones_no_soportadas=0 filas=3
+synt_n03_d50_s3,sinteticas-fun,splus,SUCCESS,2,-2.15389643072,-2.15389427683,0.000794000000001,
+synt_n03_d50_s3,sinteticas-fun,sh,SUCCESS,2,-2.15389643072,-2.15389427683,0.000785000000001,
+synt_n03_d50_s3,sinteticas-fun,exact,SUCCESS,2,-2.15389643072,-2.15389427683,0.000720000000001,
+synt_n03_d50_s3,sinteticas-fun,q2kn,SUCCESS,2,-2.15389643072,-2.15389427683,0.00120200000001,final=q2kn evaluaciones=4 fallidas=0 restricciones_no_soportadas=0 filas=6
+synt_n03_d50_s3,sinteticas-fun,q2pr,SUCCESS,2,-2.15389643072,-2.15389427683,0.000841000000001,final=q2pr evaluaciones=4 fallidas=0 restricciones_no_soportadas=0 filas=6
+synt_n03_d90_s1,sinteticas-fun,splus,SUCCESS,8,-0.128431166866,-0.128430166866,0.00333300000001,
+synt_n03_d90_s1,sinteticas-fun,sh,SUCCESS,6,-0.128431166866,-0.128430166866,0.00315500000001,
+synt_n03_d90_s1,sinteticas-fun,exact,SUCCESS,6,-0.128431166866,-0.128430166866,0.00311,
+synt_n03_d90_s1,sinteticas-fun,q2kn,SUCCESS,6,-0.128431166866,-0.128430166866,0.00295600000001,final=q2kn evaluaciones=30 fallidas=0 restricciones_no_soportadas=0 filas=45
+synt_n03_d90_s1,sinteticas-fun,q2pr,SUCCESS,6,-0.128431166866,-0.128430166866,0.004038,final=q2pr evaluaciones=30 fallidas=0 restricciones_no_soportadas=0 filas=45
+synt_n03_d90_s2,sinteticas-fun,splus,SUCCESS,4,-1.69345211508,-1.69345042163,0.001486,
+synt_n03_d90_s2,sinteticas-fun,sh,SUCCESS,4,-1.69345211508,-1.69345042163,0.00179500000001,
+synt_n03_d90_s2,sinteticas-fun,exact,SUCCESS,4,-1.69345211508,-1.69345042163,0.001653,
+synt_n03_d90_s2,sinteticas-fun,q2kn,SUCCESS,4,-1.69345211508,-1.69345042163,0.00152100000001,final=q2kn evaluaciones=10 fallidas=0 restricciones_no_soportadas=0 filas=10
+synt_n03_d90_s2,sinteticas-fun,q2pr,SUCCESS,4,-1.69345211508,-1.69345042163,0.00262800000001,final=q2pr evaluaciones=10 fallidas=0 restricciones_no_soportadas=0 filas=10
+synt_n03_d90_s3,sinteticas-fun,splus,SUCCESS,4,-5.98276547514,-5.98275949237,0.00109000000001,
+synt_n03_d90_s3,sinteticas-fun,sh,SUCCESS,4,-5.98276547514,-5.98275949237,0.00137700000001,
+synt_n03_d90_s3,sinteticas-fun,exact,SUCCESS,4,-5.98276547514,-5.98275949237,0.00123000000001,
+synt_n03_d90_s3,sinteticas-fun,q2kn,SUCCESS,4,-5.98276547514,-5.98275949237,0.002103,final=q2kn evaluaciones=18 fallidas=0 restricciones_no_soportadas=0 filas=27
+synt_n03_d90_s3,sinteticas-fun,q2pr,SUCCESS,4,-5.98276547514,-5.98275949237,0.00170600000001,final=q2pr evaluaciones=20 fallidas=0 restricciones_no_soportadas=0 filas=30
+synt_n05_d50_s1,sinteticas-fun,splus,SUCCESS,182,-1.53652638558,-1.53652484905,0.0910170000001,
+synt_n05_d50_s1,sinteticas-fun,sh,SUCCESS,146,-1.53652638558,-1.53652484905,0.0905390000001,
+synt_n05_d50_s1,sinteticas-fun,exact,SUCCESS,72,-1.53652638558,-1.53652484905,0.0558390000001,
+synt_n05_d50_s1,sinteticas-fun,q2kn,SUCCESS,144,-1.53652638558,-1.53652484905,0.0823100000001,final=q2kn evaluaciones=733 fallidas=0 restricciones_no_soportadas=0 filas=822
+synt_n05_d50_s1,sinteticas-fun,q2pr,SUCCESS,132,-1.53652638558,-1.53652484905,0.0869800000001,final=q2pr evaluaciones=667 fallidas=0 restricciones_no_soportadas=0 filas=757
+synt_n05_d50_s2,sinteticas-fun,splus,SUCCESS,16,-6.56365188209,-6.56364531844,0.0153290000001,
+synt_n05_d50_s2,sinteticas-fun,sh,SUCCESS,16,-6.56365188209,-6.56364531844,0.0143720000001,
+synt_n05_d50_s2,sinteticas-fun,exact,SUCCESS,14,-6.56365188209,-6.56364531844,0.0121470000001,
+synt_n05_d50_s2,sinteticas-fun,q2kn,SUCCESS,16,-6.56365188209,-6.56364531844,0.0143510000001,final=q2kn evaluaciones=40 fallidas=0 restricciones_no_soportadas=0 filas=36
+synt_n05_d50_s2,sinteticas-fun,q2pr,SUCCESS,16,-6.56365188209,-6.56364531844,0.0113740000001,final=q2pr evaluaciones=40 fallidas=0 restricciones_no_soportadas=0 filas=36
+synt_n05_d50_s3,sinteticas-fun,splus,SUCCESS,8,-4.7914334496,-4.79142865817,0.00783800000001,
+synt_n05_d50_s3,sinteticas-fun,sh,SUCCESS,8,-4.7914334496,-4.79142865817,0.00682800000001,
+synt_n05_d50_s3,sinteticas-fun,exact,SUCCESS,8,-4.7914334496,-4.79142865817,0.0102830000001,
+synt_n05_d50_s3,sinteticas-fun,q2kn,SUCCESS,6,-4.7914334496,-4.79142865817,0.00622800000001,final=q2kn evaluaciones=16 fallidas=0 restricciones_no_soportadas=0 filas=18
+synt_n05_d50_s3,sinteticas-fun,q2pr,SUCCESS,6,-4.7914334496,-4.79142865817,0.006703,final=q2pr evaluaciones=16 fallidas=0 restricciones_no_soportadas=0 filas=18
+synt_n05_d90_s1,sinteticas-fun,splus,SUCCESS,20,-8.38678875678,-8.38678036999,0.0182550000001,
+synt_n05_d90_s1,sinteticas-fun,sh,SUCCESS,18,-8.38678321603,-8.38677482924,0.0213430000001,
+synt_n05_d90_s1,sinteticas-fun,exact,SUCCESS,18,-8.38678325991,-8.38677487313,0.0169780000001,
+synt_n05_d90_s1,sinteticas-fun,q2kn,SUCCESS,18,-8.38678694221,-8.38677855543,0.0175930000001,final=q2kn evaluaciones=86 fallidas=0 restricciones_no_soportadas=0 filas=73
+synt_n05_d90_s1,sinteticas-fun,q2pr,SUCCESS,18,-8.38678694221,-8.38677855543,0.0197470000001,final=q2pr evaluaciones=86 fallidas=0 restricciones_no_soportadas=0 filas=73
+synt_n05_d90_s2,sinteticas-fun,splus,SUCCESS,578,-3.51847180471,-3.51846828624,0.280960000001,
+synt_n05_d90_s2,sinteticas-fun,sh,SUCCESS,256,-3.5184716356,-3.51846811713,0.141134000001,
+synt_n05_d90_s2,sinteticas-fun,exact,SUCCESS,240,-3.51847211031,-3.51846859184,0.138345000001,
+synt_n05_d90_s2,sinteticas-fun,q2kn,SUCCESS,252,-3.5184721793,-3.51846866083,0.125139000001,final=q2kn evaluaciones=1490 fallidas=0 restricciones_no_soportadas=0 filas=1220
+synt_n05_d90_s2,sinteticas-fun,q2pr,SUCCESS,238,-3.51847238051,-3.51846886204,0.144525000001,final=q2pr evaluaciones=1442 fallidas=0 restricciones_no_soportadas=0 filas=1176
+synt_n05_d90_s3,sinteticas-fun,splus,SUCCESS,292,-4.55585115843,-4.55584660258,0.166144000001,
+synt_n05_d90_s3,sinteticas-fun,sh,SUCCESS,194,-4.55585088363,-4.55584632778,0.105565000001,
+synt_n05_d90_s3,sinteticas-fun,exact,SUCCESS,150,-4.55584980715,-4.5558452513,0.0929300000001,
+synt_n05_d90_s3,sinteticas-fun,q2kn,SUCCESS,142,-4.55585136644,-4.55584681059,0.0847690000001,final=q2kn evaluaciones=768 fallidas=0 restricciones_no_soportadas=0 filas=797
+synt_n05_d90_s3,sinteticas-fun,q2pr,SUCCESS,148,-4.55585133264,-4.55584677679,0.0902890000001,final=q2pr evaluaciones=732 fallidas=0 restricciones_no_soportadas=0 filas=765
+synt_n08_d50_s1,sinteticas-fun,splus,SUCCESS,2044,-5.30824688038,-5.30824157213,3.10687400001,
+synt_n08_d50_s1,sinteticas-fun,sh,SUCCESS,1086,-5.30824593443,-5.30824062618,1.87476900001,
+synt_n08_d50_s1,sinteticas-fun,exact,SUCCESS,1138,-5.30824622188,-5.30824091364,1.89609100001,
+synt_n08_d50_s1,sinteticas-fun,q2kn,SUCCESS,1004,-5.30824562974,-5.3082428212,1.68732500001,final=q2kn evaluaciones=9678 fallidas=0 restricciones_no_soportadas=0 filas=8622
+synt_n08_d50_s1,sinteticas-fun,q2pr,SUCCESS,1008,-5.30824503238,-5.30823972413,1.86717300001,final=q2pr evaluaciones=9730 fallidas=0 restricciones_no_soportadas=0 filas=8644
+synt_n08_d50_s2,sinteticas-fun,splus,SUCCESS,1222,-7.57448416104,-7.57447658656,1.75173100001,
+synt_n08_d50_s2,sinteticas-fun,sh,SUCCESS,716,-7.574486416,-7.57447884152,1.05461400001,
+synt_n08_d50_s2,sinteticas-fun,exact,SUCCESS,584,-7.57448580916,-7.57447823467,0.880303000001,
+synt_n08_d50_s2,sinteticas-fun,q2kn,SUCCESS,652,-7.57448410325,-7.57447652876,0.919801000001,final=q2kn evaluaciones=5830 fallidas=0 restricciones_no_soportadas=0 filas=6343
+synt_n08_d50_s2,sinteticas-fun,q2pr,SUCCESS,678,-7.57448579782,-7.57447822334,1.12005900001,final=q2pr evaluaciones=5849 fallidas=0 restricciones_no_soportadas=0 filas=6264
+synt_n08_d50_s3,sinteticas-fun,splus,SUCCESS,10134,-6.77513741421,-6.77513063907,14.9497940001,
+synt_n08_d50_s3,sinteticas-fun,sh,SUCCESS,4502,-6.77513760848,-6.77513083334,7.10860700001,
+synt_n08_d50_s3,sinteticas-fun,exact,SUCCESS,4164,-6.77513853017,-6.77513175503,6.34394600001,
+synt_n08_d50_s3,sinteticas-fun,q2kn,SUCCESS,4100,-6.77513833757,-6.77513156243,6.26934900001,final=q2kn evaluaciones=36196 fallidas=0 restricciones_no_soportadas=0 filas=38363
+synt_n08_d50_s3,sinteticas-fun,q2pr,SUCCESS,4298,-6.77513955736,-6.77513278222,7.32851600001,final=q2pr evaluaciones=37271 fallidas=0 restricciones_no_soportadas=0 filas=39085
+synt_n08_d90_s1,sinteticas-fun,splus,SUCCESS,25570,-5.28979364948,-5.28978835969,51.2821930001,
+synt_n08_d90_s1,sinteticas-fun,sh,SUCCESS,5710,-5.28979335187,-5.28978806208,10.9463290001,
+synt_n08_d90_s1,sinteticas-fun,exact,SUCCESS,4604,-5.28979343731,-5.28978814752,9.20696100001,
+synt_n08_d90_s1,sinteticas-fun,q2kn,SUCCESS,3690,-5.28979394495,-5.28978915511,7.65700200001,final=q2kn evaluaciones=32785 fallidas=0 restricciones_no_soportadas=0 filas=37649
+synt_n08_d90_s1,sinteticas-fun,q2pr,SUCCESS,3576,-5.28979031441,-5.28978502462,8.13319800001,final=q2pr evaluaciones=31721 fallidas=0 restricciones_no_soportadas=0 filas=36529
+synt_n08_d90_s2,sinteticas-fun,splus,SUCCESS,2338,-14.6006936082,-14.6006790075,4.20206100001,
+synt_n08_d90_s2,sinteticas-fun,sh,SUCCESS,860,-14.6006936082,-14.6006790075,1.54298800001,
+synt_n08_d90_s2,sinteticas-fun,exact,SUCCESS,736,-14.6006936082,-14.6006790075,1.35380700001,
+synt_n08_d90_s2,sinteticas-fun,q2kn,SUCCESS,560,-14.6006936082,-14.6006790075,0.993024000001,final=q2kn evaluaciones=4127 fallidas=0 restricciones_no_soportadas=0 filas=4528
+synt_n08_d90_s2,sinteticas-fun,q2pr,SUCCESS,560,-14.6006936082,-14.6006790075,1.07574600001,final=q2pr evaluaciones=4132 fallidas=0 restricciones_no_soportadas=0 filas=4534
+synt_n08_d90_s3,sinteticas-fun,splus,SUCCESS,60860,-9.47103228737,-9.47102281634,134.336151001,
+synt_n08_d90_s3,sinteticas-fun,sh,SUCCESS,17604,-9.47102322879,-9.47101375777,36.8468300001,
+synt_n08_d90_s3,sinteticas-fun,exact,SUCCESS,16724,-9.47103083214,-9.47102136111,34.8470530001,
+synt_n08_d90_s3,sinteticas-fun,q2kn,SUCCESS,11014,-9.47103034241,-9.47102087138,22.5394770001,final=q2kn evaluaciones=88994 fallidas=0 restricciones_no_soportadas=0 filas=99803
+synt_n08_d90_s3,sinteticas-fun,q2pr,SUCCESS,13286,-9.47103009652,-9.47102062549,31.1682470001,final=q2pr evaluaciones=111151 fallidas=0 restricciones_no_soportadas=0 filas=123766
+synt_n10_d50_s1,sinteticas-fun,splus,SUCCESS,2406,-14.5324333699,-14.5324188375,6.85808800001,
+synt_n10_d50_s1,sinteticas-fun,sh,SUCCESS,1688,-14.5324332237,-14.5324186913,5.18588900001,
+synt_n10_d50_s1,sinteticas-fun,exact,SUCCESS,1354,-14.5324327066,-14.5324181741,3.62256100001,
+synt_n10_d50_s1,sinteticas-fun,q2kn,SUCCESS,1314,-14.5324330461,-14.5324185137,3.56060900001,final=q2kn evaluaciones=11589 fallidas=0 restricciones_no_soportadas=0 filas=11285
+synt_n10_d50_s1,sinteticas-fun,q2pr,SUCCESS,1318,-14.5324333382,-14.5324188058,4.34113800001,final=q2pr evaluaciones=11595 fallidas=0 restricciones_no_soportadas=0 filas=11269
+synt_n10_d50_s2,sinteticas-fun,splus,SUCCESS,26532,-13.963529102,-13.9635151385,83.9258340001,
+synt_n10_d50_s2,sinteticas-fun,sh,SUCCESS,17806,-13.9635292907,-13.9635153272,59.0669070001,
+synt_n10_d50_s2,sinteticas-fun,exact,SUCCESS,12484,-13.9635293249,-13.9635153614,38.5494390001,
+synt_n10_d50_s2,sinteticas-fun,q2kn,SUCCESS,6690,-13.9635289497,-13.9635149862,20.2794740001,final=q2kn evaluaciones=59263 fallidas=0 restricciones_no_soportadas=0 filas=62733
+synt_n10_d50_s2,sinteticas-fun,q2pr,SUCCESS,7246,-13.9635290555,-13.963515092,24.6447500001,final=q2pr evaluaciones=65499 fallidas=0 restricciones_no_soportadas=0 filas=69393
+synt_n10_d50_s3,sinteticas-fun,splus,TIME,349828,-8.4485874053,-5.29216048626,1799.99733701,
+synt_n10_d50_s3,sinteticas-fun,sh,SUCCESS,314880,-5.73471667578,-5.73471094106,1395.43838401,
+synt_n10_d50_s3,sinteticas-fun,exact,SUCCESS,295670,-5.73471572183,-5.73470998712,1282.89779901,
+synt_n10_d50_s3,sinteticas-fun,q2kn,SUCCESS,151982,-5.73471516282,-5.7347094281,459.328036001,final=q2kn evaluaciones=1490439 fallidas=0 restricciones_no_soportadas=0 filas=1604276
+synt_n10_d50_s3,sinteticas-fun,q2pr,SUCCESS,126980,-5.73471588273,-5.73471109522,441.574809001,final=q2pr evaluaciones=1243008 fallidas=0 restricciones_no_soportadas=0 filas=1343359
+synt_n10_d90_s1,sinteticas-fun,splus,SUCCESS,232984,-13.318156964,-13.3181436458,1320.89987801,
+synt_n10_d90_s1,sinteticas-fun,sh,SUCCESS,38872,-13.3181561843,-13.3181428661,174.566631001,
+synt_n10_d90_s1,sinteticas-fun,exact,SUCCESS,34274,-13.3181570386,-13.3181437204,153.748956001,
+synt_n10_d90_s1,sinteticas-fun,q2kn,SUCCESS,29942,-13.3181493942,-13.3181360761,123.029592001,final=q2kn evaluaciones=291144 fallidas=0 restricciones_no_soportadas=0 filas=323669
+synt_n10_d90_s1,sinteticas-fun,q2pr,SUCCESS,28298,-13.3181550382,-13.31814172,128.250031001,final=q2pr evaluaciones=280410 fallidas=0 restricciones_no_soportadas=0 filas=311932
+synt_n10_d90_s2,sinteticas-fun,splus,TIME,276028,-20.4973098625,-15.386577826,1799.99166301,
+synt_n10_d90_s2,sinteticas-fun,sh,SUCCESS,101014,-17.4174370864,-17.417419669,504.102784001,
+synt_n10_d90_s2,sinteticas-fun,exact,SUCCESS,86186,-17.4174291915,-17.417411774,421.614166001,
+synt_n10_d90_s2,sinteticas-fun,q2kn,SUCCESS,45310,-17.4174282061,-17.4174107887,189.741637001,final=q2kn evaluaciones=414230 fallidas=0 restricciones_no_soportadas=0 filas=418843
+synt_n10_d90_s2,sinteticas-fun,q2pr,SUCCESS,43864,-17.4174334153,-17.4174159979,193.842193001,final=q2pr evaluaciones=405455 fallidas=0 restricciones_no_soportadas=0 filas=409658
+synt_n10_d90_s3,sinteticas-fun,splus,SUCCESS,393940,-11.5840218745,-11.5840102905,1689.21007001,
+synt_n10_d90_s3,sinteticas-fun,sh,SUCCESS,36890,-11.5840246428,-11.5840130587,180.588997001,
+synt_n10_d90_s3,sinteticas-fun,exact,SUCCESS,52546,-11.5840257839,-11.5840141998,258.347786001,
+synt_n10_d90_s3,sinteticas-fun,q2kn,SUCCESS,36128,-11.5840205483,-11.5840089643,148.300910001,final=q2kn evaluaciones=351025 fallidas=0 restricciones_no_soportadas=0 filas=387458
+synt_n10_d90_s3,sinteticas-fun,q2pr,SUCCESS,40654,-11.5840259051,-11.5840143211,184.255401001,final=q2pr evaluaciones=385641 fallidas=0 restricciones_no_soportadas=0 filas=425456
+synl_n03_d50_s1,sinteticas-log,splus,SUCCESS,2,-1.83330573982,-1.83330390652,0.000467000000001,
+synl_n03_d50_s1,sinteticas-log,sh,SUCCESS,2,-1.83330573982,-1.83330390652,0.000924000000001,
+synl_n03_d50_s1,sinteticas-log,exact,SUCCESS,2,-1.83330573982,-1.83330390652,0.000675000000001,
+synl_n03_d50_s1,sinteticas-log,q2kn,SUCCESS,2,-1.83330573982,-1.83330390652,0.000680000000001,final=q2kn evaluaciones=3 fallidas=0 restricciones_no_soportadas=0 filas=4
+synl_n03_d50_s1,sinteticas-log,q2pr,SUCCESS,2,-1.83330573982,-1.83330390652,0.000702,final=q2pr evaluaciones=3 fallidas=0 restricciones_no_soportadas=0 filas=4
+synl_n03_d50_s2,sinteticas-log,splus,SUCCESS,0,-0.172076896508,-0.172075896508,2.00000000001e-06,
+synl_n03_d50_s2,sinteticas-log,sh,SUCCESS,0,-0.172076896508,-0.172075896508,1e-06,
+synl_n03_d50_s2,sinteticas-log,exact,SUCCESS,0,-0.172076896508,-0.172075896508,1e-06,
+synl_n03_d50_s2,sinteticas-log,q2kn,SUCCESS,0,-0.172076896508,-0.172075896508,1.00000000001e-06,final=q2kn evaluaciones=6 fallidas=0 restricciones_no_soportadas=0 filas=8
+synl_n03_d50_s2,sinteticas-log,q2pr,SUCCESS,0,-0.172076896508,-0.172075896508,1e-06,final=q2pr evaluaciones=6 fallidas=0 restricciones_no_soportadas=0 filas=8
+synl_n03_d50_s3,sinteticas-log,splus,SUCCESS,16,0.386122631709,0.386123631709,0.00400600000001,
+synl_n03_d50_s3,sinteticas-log,sh,SUCCESS,12,0.386122646761,0.386123646761,0.00590200000001,
+synl_n03_d50_s3,sinteticas-log,exact,SUCCESS,12,0.386122646761,0.386123646761,0.00487700000001,
+synl_n03_d50_s3,sinteticas-log,q2kn,SUCCESS,16,0.386122631709,0.386123631709,0.00598800000001,final=q2kn evaluaciones=99 fallidas=0 restricciones_no_soportadas=0 filas=132
+synl_n03_d50_s3,sinteticas-log,q2pr,SUCCESS,12,0.386122646761,0.386123646761,0.003892,final=q2pr evaluaciones=105 fallidas=0 restricciones_no_soportadas=0 filas=140
+synl_n03_d90_s1,sinteticas-log,splus,SUCCESS,2,-0.481338724405,-0.481337724405,0.001104,
+synl_n03_d90_s1,sinteticas-log,sh,SUCCESS,2,-0.481338724405,-0.481337724405,0.00109500000001,
+synl_n03_d90_s1,sinteticas-log,exact,SUCCESS,2,-0.481338724405,-0.481337724405,0.001057,
+synl_n03_d90_s1,sinteticas-log,q2kn,SUCCESS,2,-0.481338724405,-0.481337724405,0.001051,final=q2kn evaluaciones=9 fallidas=0 restricciones_no_soportadas=0 filas=12
+synl_n03_d90_s1,sinteticas-log,q2pr,SUCCESS,2,-0.481338724405,-0.481337724405,0.00162200000001,final=q2pr evaluaciones=9 fallidas=0 restricciones_no_soportadas=0 filas=12
+synl_n03_d90_s2,sinteticas-log,splus,SUCCESS,48,-0.407132608815,-0.407131608815,0.0146420000001,
+synl_n03_d90_s2,sinteticas-log,sh,SUCCESS,38,-0.407132608815,-0.407131608815,0.0128140000001,
+synl_n03_d90_s2,sinteticas-log,exact,SUCCESS,38,-0.407132608815,-0.407131608815,0.0182430000001,
+synl_n03_d90_s2,sinteticas-log,q2kn,SUCCESS,32,-0.407132608815,-0.407131608815,0.0137780000001,final=q2kn evaluaciones=223 fallidas=0 restricciones_no_soportadas=0 filas=296
+synl_n03_d90_s2,sinteticas-log,q2pr,SUCCESS,32,-0.407132608815,-0.407131608815,0.0136550000001,final=q2pr evaluaciones=223 fallidas=0 restricciones_no_soportadas=0 filas=296
+synl_n03_d90_s3,sinteticas-log,splus,SUCCESS,6,0.214659307168,0.214660307168,0.003243,
+synl_n03_d90_s3,sinteticas-log,sh,SUCCESS,4,0.214659307168,0.214660307168,0.002417,
+synl_n03_d90_s3,sinteticas-log,exact,SUCCESS,4,0.214659307168,0.214660307168,0.00246200000001,
+synl_n03_d90_s3,sinteticas-log,q2kn,SUCCESS,4,0.214659307168,0.214660307168,0.002191,final=q2kn evaluaciones=27 fallidas=0 restricciones_no_soportadas=0 filas=36
+synl_n03_d90_s3,sinteticas-log,q2pr,SUCCESS,4,0.214659307168,0.214660307168,0.00229500000001,final=q2pr evaluaciones=27 fallidas=0 restricciones_no_soportadas=0 filas=36
+synl_n05_d50_s1,sinteticas-log,splus,SUCCESS,12,-0.725938532626,-0.725937532626,0.0166190000001,
+synl_n05_d50_s1,sinteticas-log,sh,SUCCESS,14,-0.725938532626,-0.725937532626,0.0176950000001,
+synl_n05_d50_s1,sinteticas-log,exact,SUCCESS,10,-0.725938532626,-0.725937532626,0.00992100000001,
+synl_n05_d50_s1,sinteticas-log,q2kn,SUCCESS,14,-0.725938532626,-0.725937532626,0.0140990000001,final=q2kn evaluaciones=85 fallidas=0 restricciones_no_soportadas=0 filas=94
+synl_n05_d50_s1,sinteticas-log,q2pr,SUCCESS,12,-0.725938532626,-0.725937532626,0.0160660000001,final=q2pr evaluaciones=93 fallidas=0 restricciones_no_soportadas=0 filas=100
+synl_n05_d50_s2,sinteticas-log,splus,SUCCESS,6,-0.976683162461,-0.976682162461,0.00689500000001,
+synl_n05_d50_s2,sinteticas-log,sh,SUCCESS,8,-0.976683162461,-0.976682162461,0.00769300000001,
+synl_n05_d50_s2,sinteticas-log,exact,SUCCESS,6,-0.976683162461,-0.976682162461,0.005959,
+synl_n05_d50_s2,sinteticas-log,q2kn,SUCCESS,8,-0.976683162461,-0.976682162461,0.0108760000001,final=q2kn evaluaciones=48 fallidas=0 restricciones_no_soportadas=0 filas=54
+synl_n05_d50_s2,sinteticas-log,q2pr,SUCCESS,8,-0.976683162461,-0.976682162461,0.0196040000001,final=q2pr evaluaciones=48 fallidas=0 restricciones_no_soportadas=0 filas=54
+synl_n05_d50_s3,sinteticas-log,splus,SUCCESS,48,-1.3125701447,-1.31256883213,0.0638600000001,
+synl_n05_d50_s3,sinteticas-log,sh,SUCCESS,32,-1.31257014386,-1.31256883129,0.0210990000001,
+synl_n05_d50_s3,sinteticas-log,exact,SUCCESS,38,-1.31256912431,-1.31256781174,0.0334770000001,
+synl_n05_d50_s3,sinteticas-log,q2kn,SUCCESS,30,-1.31257014446,-1.31256883189,0.0296310000001,final=q2kn evaluaciones=237 fallidas=0 restricciones_no_soportadas=0 filas=293
+synl_n05_d50_s3,sinteticas-log,q2pr,SUCCESS,38,-1.31257014415,-1.31256883158,0.0342710000001,final=q2pr evaluaciones=313 fallidas=0 restricciones_no_soportadas=0 filas=385
+synl_n05_d90_s1,sinteticas-log,splus,SUCCESS,46,-1.28001715828,-1.28001587826,0.0547410000001,
+synl_n05_d90_s1,sinteticas-log,sh,SUCCESS,32,-1.28001697312,-1.2800156931,0.0396550000001,
+synl_n05_d90_s1,sinteticas-log,exact,SUCCESS,32,-1.28001697312,-1.2800156931,0.0288530000001,
+synl_n05_d90_s1,sinteticas-log,q2kn,SUCCESS,34,-1.28001710503,-1.28001582502,0.0349630000001,final=q2kn evaluaciones=282 fallidas=0 restricciones_no_soportadas=0 filas=293
+synl_n05_d90_s1,sinteticas-log,q2pr,SUCCESS,34,-1.28001710503,-1.28001582502,0.0403470000001,final=q2pr evaluaciones=282 fallidas=0 restricciones_no_soportadas=0 filas=293
+synl_n05_d90_s2,sinteticas-log,splus,SUCCESS,62,-1.46554649971,-1.46554503416,0.0618370000001,
+synl_n05_d90_s2,sinteticas-log,sh,SUCCESS,38,-1.46554652134,-1.46554505579,0.0387490000001,
+synl_n05_d90_s2,sinteticas-log,exact,SUCCESS,40,-1.46554652135,-1.4655450558,0.0415190000001,
+synl_n05_d90_s2,sinteticas-log,q2kn,SUCCESS,38,-1.46554649432,-1.46554502878,0.0352570000001,final=q2kn evaluaciones=228 fallidas=0 restricciones_no_soportadas=0 filas=280
+synl_n05_d90_s2,sinteticas-log,q2pr,SUCCESS,38,-1.46554649432,-1.46554502878,0.0404490000001,final=q2pr evaluaciones=228 fallidas=0 restricciones_no_soportadas=0 filas=280
+synl_n05_d90_s3,sinteticas-log,splus,SUCCESS,142,-0.812927514998,-0.812926514998,0.125800000001,
+synl_n05_d90_s3,sinteticas-log,sh,SUCCESS,68,-0.812927514998,-0.812926514998,0.0619410000001,
+synl_n05_d90_s3,sinteticas-log,exact,SUCCESS,66,-0.812927514998,-0.812926514998,0.0708460000001,
+synl_n05_d90_s3,sinteticas-log,q2kn,SUCCESS,50,-0.812927514998,-0.812926514998,0.0467750000001,final=q2kn evaluaciones=335 fallidas=0 restricciones_no_soportadas=0 filas=364
+synl_n05_d90_s3,sinteticas-log,q2pr,SUCCESS,50,-0.812927514998,-0.812926514998,0.0497080000001,final=q2pr evaluaciones=335 fallidas=0 restricciones_no_soportadas=0 filas=364
+synl_n08_d50_s1,sinteticas-log,splus,SUCCESS,54,-1.75607636093,-1.75607460485,0.188493000001,
+synl_n08_d50_s1,sinteticas-log,sh,SUCCESS,80,-1.75607633794,-1.75607458187,0.262428000001,
+synl_n08_d50_s1,sinteticas-log,exact,SUCCESS,74,-1.75607634812,-1.75607459205,0.214751000001,
+synl_n08_d50_s1,sinteticas-log,q2kn,SUCCESS,34,-1.75607633217,-1.75607457609,0.0949250000001,final=q2kn evaluaciones=415 fallidas=0 restricciones_no_soportadas=0 filas=416
+synl_n08_d50_s1,sinteticas-log,q2pr,SUCCESS,34,-1.75607633217,-1.75607457609,0.108078000001,final=q2pr evaluaciones=415 fallidas=0 restricciones_no_soportadas=0 filas=416
+synl_n08_d50_s2,sinteticas-log,splus,SUCCESS,12,-4.08049634446,-4.08049226396,0.052021,
+synl_n08_d50_s2,sinteticas-log,sh,SUCCESS,16,-4.08049634446,-4.08049226396,0.0649110000001,
+synl_n08_d50_s2,sinteticas-log,exact,SUCCESS,14,-4.08049634446,-4.08049226396,0.0556700000001,
+synl_n08_d50_s2,sinteticas-log,q2kn,SUCCESS,16,-4.08049634446,-4.08049226396,0.0533680000001,final=q2kn evaluaciones=151 fallidas=0 restricciones_no_soportadas=0 filas=152
+synl_n08_d50_s2,sinteticas-log,q2pr,SUCCESS,16,-4.08049634446,-4.08049226396,0.0668830000001,final=q2pr evaluaciones=151 fallidas=0 restricciones_no_soportadas=0 filas=152
+synl_n08_d50_s3,sinteticas-log,splus,SUCCESS,848,-1.47188982867,-1.47188835678,1.54380400001,
+synl_n08_d50_s3,sinteticas-log,sh,SUCCESS,412,-1.4718898347,-1.47188836281,0.762960000001,
+synl_n08_d50_s3,sinteticas-log,exact,SUCCESS,452,-1.4718898486,-1.47188837671,0.818776000001,
+synl_n08_d50_s3,sinteticas-log,q2kn,SUCCESS,210,-1.47188985314,-1.47188838125,0.438273000001,final=q2kn evaluaciones=2347 fallidas=0 restricciones_no_soportadas=0 filas=2314
+synl_n08_d50_s3,sinteticas-log,q2pr,SUCCESS,210,-1.47188985314,-1.47188838125,0.482293000001,final=q2pr evaluaciones=2347 fallidas=0 restricciones_no_soportadas=0 filas=2314
+synl_n08_d90_s1,sinteticas-log,splus,SUCCESS,2396,-1.77430073401,-1.77429895971,5.35578000001,
+synl_n08_d90_s1,sinteticas-log,sh,SUCCESS,382,-1.77430073401,-1.77429895971,1.01018500001,
+synl_n08_d90_s1,sinteticas-log,exact,SUCCESS,378,-1.77430073401,-1.77429895971,1.06721100001,
+synl_n08_d90_s1,sinteticas-log,q2kn,SUCCESS,252,-1.77430073401,-1.77429895971,0.690794000001,final=q2kn evaluaciones=2413 fallidas=0 restricciones_no_soportadas=0 filas=2520
+synl_n08_d90_s1,sinteticas-log,q2pr,SUCCESS,252,-1.77430073401,-1.77429895971,0.731226000001,final=q2pr evaluaciones=2413 fallidas=0 restricciones_no_soportadas=0 filas=2520
+synl_n08_d90_s2,sinteticas-log,splus,SUCCESS,3390,-0.876163268973,-0.876162268973,8.43103300001,
+synl_n08_d90_s2,sinteticas-log,sh,SUCCESS,686,-0.876163268973,-0.876162268973,1.70222300001,
+synl_n08_d90_s2,sinteticas-log,exact,SUCCESS,688,-0.876163268973,-0.876162268973,1.77523100001,
+synl_n08_d90_s2,sinteticas-log,q2kn,SUCCESS,462,-0.876163258145,-0.876162258145,1.28427100001,final=q2kn evaluaciones=5944 fallidas=0 restricciones_no_soportadas=0 filas=5851
+synl_n08_d90_s2,sinteticas-log,q2pr,SUCCESS,454,-0.876163258145,-0.876162258145,1.34269300001,final=q2pr evaluaciones=5894 fallidas=0 restricciones_no_soportadas=0 filas=5811
+synl_n08_d90_s3,sinteticas-log,splus,SUCCESS,1044,-2.45045934166,-2.4504568912,2.45453100001,
+synl_n08_d90_s3,sinteticas-log,sh,SUCCESS,310,-2.45045934166,-2.4504568912,0.716540000001,
+synl_n08_d90_s3,sinteticas-log,exact,SUCCESS,454,-2.45045934166,-2.4504568912,1.06261300001,
+synl_n08_d90_s3,sinteticas-log,q2kn,SUCCESS,168,-2.45045934166,-2.4504568912,0.420412000001,final=q2kn evaluaciones=1590 fallidas=0 restricciones_no_soportadas=0 filas=1724
+synl_n08_d90_s3,sinteticas-log,q2pr,SUCCESS,168,-2.45045934166,-2.4504568912,0.467861000001,final=q2pr evaluaciones=1590 fallidas=0 restricciones_no_soportadas=0 filas=1724
+synl_n10_d50_s1,sinteticas-log,splus,SUCCESS,386,-1.3109718039,-1.31097049293,1.69630500001,
+synl_n10_d50_s1,sinteticas-log,sh,SUCCESS,120,-1.3109718039,-1.31097049293,0.609315000001,
+synl_n10_d50_s1,sinteticas-log,exact,SUCCESS,120,-1.3109718039,-1.31097049293,0.616084000001,
+synl_n10_d50_s1,sinteticas-log,q2kn,SUCCESS,164,-1.3109718039,-1.31097049293,0.779527000001,final=q2kn evaluaciones=1936 fallidas=0 restricciones_no_soportadas=0 filas=1987
+synl_n10_d50_s1,sinteticas-log,q2pr,SUCCESS,164,-1.3109718039,-1.31097049293,0.785768000001,final=q2pr evaluaciones=1936 fallidas=0 restricciones_no_soportadas=0 filas=1987
+synl_n10_d50_s2,sinteticas-log,splus,SUCCESS,32512,-0.930214393596,-0.930213393596,105.713674001,
+synl_n10_d50_s2,sinteticas-log,sh,SUCCESS,14302,-0.930214547007,-0.930213547007,49.9437940001,
+synl_n10_d50_s2,sinteticas-log,exact,SUCCESS,12134,-0.930214518656,-0.930213518656,38.7696640001,
+synl_n10_d50_s2,sinteticas-log,q2kn,SUCCESS,3806,-0.930214547152,-0.930213547152,11.9799680001,final=q2kn evaluaciones=52279 fallidas=0 restricciones_no_soportadas=0 filas=54241
+synl_n10_d50_s2,sinteticas-log,q2pr,SUCCESS,3806,-0.930214547152,-0.930213547152,13.3955170001,final=q2pr evaluaciones=52279 fallidas=0 restricciones_no_soportadas=0 filas=54241
+synl_n10_d50_s3,sinteticas-log,splus,SUCCESS,280,-2.85942730849,-2.85942444906,1.16241800001,
+synl_n10_d50_s3,sinteticas-log,sh,SUCCESS,180,-2.85942730849,-2.85942444906,0.770143000001,
+synl_n10_d50_s3,sinteticas-log,exact,SUCCESS,166,-2.85942730849,-2.85942444906,0.649297000001,
+synl_n10_d50_s3,sinteticas-log,q2kn,SUCCESS,104,-2.85942730849,-2.85942444906,0.455441000001,final=q2kn evaluaciones=1035 fallidas=0 restricciones_no_soportadas=0 filas=1072
+synl_n10_d50_s3,sinteticas-log,q2pr,SUCCESS,104,-2.85942730849,-2.85942444906,0.480128000001,final=q2pr evaluaciones=1035 fallidas=0 restricciones_no_soportadas=0 filas=1072
+synl_n10_d90_s1,sinteticas-log,splus,SUCCESS,16636,-1.22656607988,-1.22656485331,77.3805580001,
+synl_n10_d90_s1,sinteticas-log,sh,SUCCESS,4556,-1.22656594315,-1.22656471658,22.1447700001,
+synl_n10_d90_s1,sinteticas-log,exact,SUCCESS,4630,-1.22656557482,-1.22656434825,20.6846960001,
+synl_n10_d90_s1,sinteticas-log,q2kn,SUCCESS,1390,-1.22656567948,-1.22656445291,6.52582900001,final=q2kn evaluaciones=17436 fallidas=0 restricciones_no_soportadas=0 filas=17067
+synl_n10_d90_s1,sinteticas-log,q2pr,SUCCESS,1390,-1.22656567948,-1.22656445291,7.32925400001,final=q2pr evaluaciones=17436 fallidas=0 restricciones_no_soportadas=0 filas=17067
+synl_n10_d90_s2,sinteticas-log,splus,SUCCESS,174698,-0.619418119292,-0.619417119292,615.598679001,
+synl_n10_d90_s2,sinteticas-log,sh,SUCCESS,27858,-0.619417989773,-0.619416989773,135.847774001,
+synl_n10_d90_s2,sinteticas-log,exact,SUCCESS,27412,-0.619417930227,-0.619416930227,133.506349001,
+synl_n10_d90_s2,sinteticas-log,q2kn,SUCCESS,4714,-0.619417878735,-0.619416878735,22.3206870001,final=q2kn evaluaciones=64547 fallidas=0 restricciones_no_soportadas=0 filas=69409
+synl_n10_d90_s2,sinteticas-log,q2pr,SUCCESS,4714,-0.619417878735,-0.619416878735,25.5418420001,final=q2pr evaluaciones=64547 fallidas=0 restricciones_no_soportadas=0 filas=69409
+synl_n10_d90_s3,sinteticas-log,splus,SUCCESS,59776,-1.02587879831,-1.02587777243,217.361024001,
+synl_n10_d90_s3,sinteticas-log,sh,SUCCESS,7316,-1.02587879831,-1.02587777243,34.2748060001,
+synl_n10_d90_s3,sinteticas-log,exact,SUCCESS,6964,-1.02587879831,-1.02587777243,32.8457020001,
+synl_n10_d90_s3,sinteticas-log,q2kn,SUCCESS,1860,-1.02587879831,-1.02587777243,7.99920500001,final=q2kn evaluaciones=19365 fallidas=0 restricciones_no_soportadas=0 filas=20220
+synl_n10_d90_s3,sinteticas-log,q2pr,SUCCESS,1860,-1.02587879831,-1.02587777243,7.32207700001,final=q2pr evaluaciones=19365 fallidas=0 restricciones_no_soportadas=0 filas=20220
