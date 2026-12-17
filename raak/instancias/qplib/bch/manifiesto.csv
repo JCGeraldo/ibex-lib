@@ -1,0 +1,65 @@
+instancia,tipo,variables,restricciones,estado
+QPLIB_0018,QCL,50,1,convertida (caja no acotada)
+QPLIB_0067,QBL,80,1,mas de 60 variables
+QPLIB_0343,QCL,50,1,convertida
+QPLIB_0633,QBL,75,1,mas de 60 variables
+QPLIB_0911,QCQ,50,50,convertida
+QPLIB_0975,QCQ,50,10,convertida
+QPLIB_10040,QBL,125,6,mas de 60 variables
+QPLIB_10041,QBL,125,6,mas de 60 variables
+QPLIB_10042,QBL,125,5,mas de 60 variables
+QPLIB_10043,QBL,150,10,mas de 60 variables
+QPLIB_10044,QBL,150,6,mas de 60 variables
+QPLIB_10045,QBL,150,10,mas de 60 variables
+QPLIB_10046,QBL,150,6,mas de 60 variables
+QPLIB_10047,QBL,150,10,mas de 60 variables
+QPLIB_10048,QBL,150,5,mas de 60 variables
+QPLIB_10049,QBL,150,10,mas de 60 variables
+QPLIB_10051,QBL,150,10,mas de 60 variables
+QPLIB_10052,QBL,150,6,mas de 60 variables
+QPLIB_10053,QBL,150,10,mas de 60 variables
+QPLIB_10054,QBL,175,11,mas de 60 variables
+QPLIB_10072,QBL,75,10,mas de 60 variables
+QPLIB_10073,QBL,75,6,mas de 60 variables
+QPLIB_10074,QBL,75,10,mas de 60 variables
+QPLIB_1055,QCQ,40,20,convertida
+QPLIB_1143,QCQ,40,24,convertida
+QPLIB_1157,QCQ,40,9,convertida
+QPLIB_1353,QCQ,50,6,convertida
+QPLIB_1423,QCQ,40,24,convertida
+QPLIB_1437,QCQ,50,11,convertida
+QPLIB_1451,QCQ,60,66,convertida
+QPLIB_1493,QCQ,40,5,convertida
+QPLIB_1507,QCQ,30,33,convertida
+QPLIB_1535,QCQ,60,66,convertida
+QPLIB_1619,QCQ,50,30,convertida
+QPLIB_1661,QCQ,60,13,convertida
+QPLIB_1675,QCQ,60,13,convertida
+QPLIB_1703,QCQ,60,36,convertida
+QPLIB_1745,QCQ,50,55,convertida
+QPLIB_1773,QCQ,60,7,convertida
+QPLIB_1886,QCQ,50,50,convertida
+QPLIB_1913,QCQ,48,48,convertida
+QPLIB_1922,QCQ,30,60,convertida
+QPLIB_1931,QCQ,40,40,convertida
+QPLIB_1940,QCQ,48,96,convertida
+QPLIB_1967,QCQ,50,75,convertida
+QPLIB_1976,QBQ,152,152,mas de 60 variables
+QPLIB_2416,LCQ,25,686,convertida
+QPLIB_2512,QBL,100,20,mas de 60 variables
+QPLIB_2590,LCQ,25,494,convertida
+QPLIB_2894,LCQ,17,209,convertida
+QPLIB_2967,QCC,38,191,convertida (caja no acotada)
+QPLIB_3318,LCQ,25,474,convertida
+QPLIB_3402,QBL,144,24,mas de 60 variables
+QPLIB_3714,QBL,120,40,mas de 60 variables
+QPLIB_3751,QBL,150,50,mas de 60 variables
+QPLIB_3762,QBL,90,480,mas de 60 variables
+QPLIB_3834,QBL,50,1,variables binarias
+QPLIB_5881,QBN,120,0,mas de 60 variables
+QPLIB_5882,QBN,150,0,mas de 60 variables
+QPLIB_5935,QBL,100,1237,mas de 60 variables
+QPLIB_5944,QBL,100,2475,mas de 60 variables
+QPLIB_5962,QBL,150,2793,mas de 60 variables
+QPLIB_5971,QBL,150,5587,mas de 60 variables
+QPLIB_5980,QBL,150,8381,mas de 60 variables

@@ -1,0 +1,51 @@
+instancia,variables,restricciones,estado
+IQCP5_10_10_01,10,5,convertida
+IQCP5_10_10_02,10,5,convertida
+IQCP5_10_10_03,10,5,convertida
+IQCP5_10_10_04,10,5,convertida
+IQCP5_10_10_05,10,5,convertida
+IQCP5_10_10_06,10,5,convertida
+IQCP5_10_10_07,10,5,convertida
+IQCP5_10_10_08,10,5,convertida
+IQCP5_10_10_09,10,5,convertida
+IQCP5_10_10_10,10,5,convertida
+IQCP5_20_20_01,20,5,convertida
+IQCP5_20_20_02,20,5,convertida
+IQCP5_20_20_03,20,5,convertida
+IQCP5_20_20_04,20,5,convertida
+IQCP5_20_20_05,20,5,convertida
+IQCP5_20_20_06,20,5,convertida
+IQCP5_20_20_07,20,5,convertida
+IQCP5_20_20_08,20,5,convertida
+IQCP5_20_20_09,20,5,convertida
+IQCP5_20_20_10,20,5,convertida
+IQCP5_30_30_01,30,5,convertida
+IQCP5_30_30_02,30,5,convertida
+IQCP5_30_30_03,30,5,convertida
+IQCP5_30_30_04,30,5,convertida
+IQCP5_30_30_05,30,5,convertida
+IQCP5_30_30_06,30,5,convertida
+IQCP5_30_30_07,30,5,convertida
+IQCP5_30_30_08,30,5,convertida
+IQCP5_30_30_09,30,5,convertida
+IQCP5_30_30_10,30,5,convertida
+IQCP5_40_40_01,40,5,mas de 30 variables
+IQCP5_40_40_02,40,5,mas de 30 variables
+IQCP5_40_40_03,40,5,mas de 30 variables
+IQCP5_40_40_04,40,5,mas de 30 variables
+IQCP5_40_40_05,40,5,mas de 30 variables
+IQCP5_40_40_06,40,5,mas de 30 variables
+IQCP5_40_40_07,40,5,mas de 30 variables
+IQCP5_40_40_08,40,5,mas de 30 variables
+IQCP5_40_40_09,,,no se pudo leer: seccion desconocida: 'Ql'
+IQCP5_40_40_10,40,5,mas de 30 variables
+IQCP5_50_50_01,50,5,mas de 30 variables
+IQCP5_50_50_02,50,5,mas de 30 variables
+IQCP5_50_50_03,50,5,mas de 30 variables
+IQCP5_50_50_04,50,5,mas de 30 variables
+IQCP5_50_50_05,50,5,mas de 30 variables
+IQCP5_50_50_06,50,5,mas de 30 variables
+IQCP5_50_50_07,50,5,mas de 30 variables
+IQCP5_50_50_08,,,no se pudo leer: invalid literal for int() with base 10: 'l'
+IQCP5_50_50_09,50,5,mas de 30 variables
+IQCP5_50_50_10,50,5,mas de 30 variables
