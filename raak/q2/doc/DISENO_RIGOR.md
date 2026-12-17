@@ -295,6 +295,99 @@ cuadrado dado, que vale [0, (‖a_x‖ + r_x)²]. Por eso solo se activa con `q2
 
 **Verificación.** `test_q2_contencion` con `fb = 4` y `fb = 5`; resultados en `results/37-simbolo-cuadrado`.
 
+### 8.5 Cierre conjunto de un cuadrado con su término lineal (17 de diciembre de 2026, experimental)
+
+Apagado por omisión: sin las variables de entorno de abajo el comportamiento es el de 8.4, bit a bit
+(`results/44-cierre-conjunto`). Queda por decidir si se activa.
+
+**El caso.** Para (x₁² − x₂)² en [−10, 10]², cuyo rango es [0, 12100], la multiplicación E da [−1900, 12100] y la
+forma de grado 2 da [−3500, 12100] con todos los cierres. El operando es X = 50 − 10z₂ + q̂, con q̂ = 100z₁² − 50 y
+|q̂| ≤ 50. La forma reducida escribe q̂ = 50ε y acota junto 2·50·50ε + (−10z₂ + 50ε)², que vale al menos −3400
+(en ε = −1 el cuadrado no baja de 40²). La forma de grado 2 de 8.4 deja 2C_x q̂ exacto en la matriz (10000z₁²) y el
+cuadrado con un símbolo z_e que ya no está ligado a z₁: acota las dos piezas por separado y obtiene 0 + 0.
+
+**Cierre conjunto** (`Q2_SQ_LIN=1`; `sq_lin_J`, `sq_dominant`). En la matriz homogeneizada la última fila vale 1 y la
+entrada (e, h) del residuo es la mitad del coeficiente lineal α de z_e. Si en un bloque (uᵀz)² el símbolo e domina,
+U = |u_e| > S = Σ_{i≠e}|u_i|, entonces para todo z de la caja
+
+    α z_e + (uᵀz)²  ≥  min_{t ∈ [0,1]}  −|α| t + max(0, U t − S)²  =: −J,     J ≤ |α|,
+
+porque para z_e fijo el cuadrado no baja de max(0, U|z_e| − S)². El mínimo es −|α| + (U − S)² si |α| ≥ 2U(U − S), y
+−|α|S/U − α²/(4U²) si no. Por separado se obtiene −|α| + 0, así que la cota inferior sube en |α| − J (la superior,
+para un bloque con signo negativo). Rigor: el mínimo decrece con |α| y con S, de modo que basta evaluarlo en cotas
+superiores de ambos; las dos fórmulas se calculan hacia +∞ y la segunda rama solo se usa si la comparación
+|α| ≥ 2U(U − S) se cumple con el lado derecho redondeado hacia arriba. La primera fórmula es una cota válida en
+cualquier caso (es el mínimo sin la restricción t ≤ 1). El término lineal de cada símbolo se une a lo más a un
+bloque por lado, el de mayor ganancia. Vale para bloques cualesquiera, dados o encontrados por la búsqueda.
+
+**Reducción del operando** (`Q2_SQ_SYM=2`). El cierre conjunto solo actúa si el término lineal está en el símbolo
+del cuadrado, y con 8.4 no lo está. Cuando la parte cuadrática del operando domina a la lineal, r_x > ‖a_x‖₁, el
+operando entero se reduce a la forma afín C_x + L_x + r_x z_e antes de elevar al cuadrado, como en una forma
+reducida: X² = C_x² + 2C_x(L_x + r_x z_e) + (L_x + r_x z_e)². Se pierde 2C_x Q_x exacto en la matriz (y los cuadrados
+y productos anotados del operando), y se gana que 2C_x r_x z_e queda ligado al cuadrado. La condición de dominancia
+es la misma que hace positivo |α| − J. `Q2_SQ_SYM=3` reduce siempre (solo para medir: empeora Rosenbrock).
+
+**Medición** (`results/44-cierre-conjunto`). En las nueve funciones de Skalna y Hladík, con las dos opciones,
+Colville pasa de 22,4 a 13,6 % de sobrestimación y Dixon de 22,4 a 13,5 (E: 13,6 y 13,6); Leon de 24,4 a 22,4,
+Rosenbrock de 32,3 a 28,1, Booth de 19,9 a 14,7 (`q2sq`). En las filas del LP de 435 instancias casi no cambia nada:
+69 filas de 33 581 más angostas, en 11 instancias (`dixchlng` 0,979, `rosenbrock10` 0,982), y 4 más gruesas en la
+última cifra. La dominancia solo se da en cajas grandes; en las del árbol la parte cuadrática es chica frente a la
+lineal. En los rangos, buena parte de la ganancia viene de unir el cuadrado con el término lineal de una variable,
+que en la fila del LP queda fuera del resto.
+
+**Verificación.** `results/44-cierre-conjunto/test_sqlin.cpp`: `sq_lin_J` contra el mínimo en precisión cuádruple
+(200 000 casos, sin fallas, holgura relativa menor que 10⁻¹⁵) y las cotas con bloques contra muestreo de la forma
+(20 000 matrices, sin fallas, nunca peor que sin el cierre conjunto). `test_q2_contencion` con las tres
+combinaciones de las variables.
+
+**Lo mismo para los productos (no implementado).** La ganancia de E sobre SH en `synt` viene de acotar juntos el
+producto (L_x + x_r ε_x)(L_y + y_r ε_y) y los términos x₀y_rε_y + y₀x_rε_x. Con los productos anotados de `q2pr` se
+puede hacer igual: la suma es afín en cada símbolo de error propio de un factor, sus extremos están en las cuatro
+esquinas de (ε_x, ε_y), y por simetría bastan dos recorridos del zonotopo con desplazamiento
+(`shifted_product_range`).
+
+### 8.6 Pendiente de la linealización de funciones (17 de diciembre de 2026, experimental)
+
+Apagado por omisión (`Q2_SLOPE`); sin la variable el comportamiento no cambia. Queda por decidir si se activa.
+
+La sección 5 usa la pendiente de la secante, que da la banda más angosta. La banda es rigurosa con cualquier
+pendiente α: sus extremos se buscan en los extremos del dominio y en las soluciones de f′(t) = α, encerradas con
+intervalos, sea cual sea α. Lo que cambia con α es la fila, no su validez.
+
+La banda más angosta no da la mejor cota. Para una función convexa creciente sumada al objetivo, el hiperplano
+inferior es una tangente; con la secante es la tangente en el punto donde f′ iguala a la secante, y su mínimo en la
+caja queda por debajo del de la tangente en el punto medio. Para x³ en [1, 3]: secante 13, banda de 6,04 y cota
+inferior −5,04; derivada en el punto medio 12, banda de 7 y cota −4. La fila de E para x³ (producto x·x·x)
+coincide con la del promedio de las dos pendientes: 12,5, banda de 6,51 y cota −4,51.
+
+| `Q2_SLOPE` | Pendiente |
+|---|---|
+| 0 | Secante (por omisión) |
+| 1 | Derivada en el punto medio del dominio, en dobles |
+| 2 | Promedio de las dos |
+| 4, 5 | 1 y 2 en las funciones cuyo resultado no entra después en un producto de dos formas, una potencia u otra función (`Tape::under_nl`); la secante en las demás |
+
+Los modos 6 y 7 son 4 y 5 con una condición más: que la función sea convexa o cóncava en todo el dominio
+(`conv_dom`, decidido con intervalos: exp, log y sqrt siempre; 1/x y las potencias impares si el dominio no cruza
+el cero; sin y cos si la función no cambia de signo en el dominio). La tangente en el punto medio es un buen
+hiperplano para una función convexa o cóncava y no para una que oscila. Esa condición solo elige la pendiente.
+
+`Tape::under_nl` se calcula una vez al armar la cinta, con un recorrido hacia atrás: suma, resta, cambio de signo y
+producto por una constante heredan la marca de su nodo; cualquier otra operación marca a sus hijos. Una derivada
+no finita deja la secante; `abs` no cambia.
+
+**Medición** (`results/46-pendiente-funciones`, solo celdas). En `harker`, `q2kn` pasa de 79 274 celdas a 26 460
+con el modo 4 (E: 52 784), estable con cinco holguras; en `ex8_2_4` de 5 104 a 3 006 (E: 3 454); en `ex7_2_3` de
+27 544 a 17 530 (E: 17 532), con más ruido. Cambiar la pendiente en todas las funciones (modos 1 y 2) empeora
+`synt` (1,44 y 1,22 veces las celdas): cuando la función entra en un producto, la banda angosta vale más. Con la
+regla estructural `synt` y `synl` no cambian y el conjunto del artículo mejora 1 % en celdas en promedio. El modo 6
+da lo mismo en promedio y quita la pérdida de `hs099` (cosenos sobre dominios anchos). Con tiempos, en 215
+instancias del artículo: el modo 6 da 0,989 de las celdas y 0,978 del tiempo de la secante con `q2kn`, y 0,993 y
+0,980 con `q2pr`; `harker` baja de 186,7 s a 59,2 s.
+
+**Verificación.** `test_q2_contencion` con las pendientes 1 y 2 (los modos 4 y 5 usan en cada función una de las
+pendientes 0, 1 o 2).
+
 ## 9. Fuera de alcance
 
 - La aproximación cuadrática de funciones (`Q2_UNARY=quad|quadmuestreo`), apagada por omisión y documentada

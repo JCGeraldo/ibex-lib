@@ -1,0 +1,6 @@
+# etiqueta  ejecutable  aritmetica   (binario de diagnostico: fuentes de trabajo del 17-12; s6 = Q2_SLOPE=6)
+exact /home/jgera/ibex-local/results/pendiente-20261217/bin/ibexopt-raak exact
+q2kn /home/jgera/ibex-local/results/pendiente-20261217/bin/ibexopt-raak q2kn
+q2kn_s6 /home/jgera/ibex-local/results/pendiente-20261217/bin/ibexopt-s6 q2kn
+q2pr /home/jgera/ibex-local/results/pendiente-20261217/bin/ibexopt-raak q2pr
+q2pr_s6 /home/jgera/ibex-local/results/pendiente-20261217/bin/ibexopt-s6 q2pr

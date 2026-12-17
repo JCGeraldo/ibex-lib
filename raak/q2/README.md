@@ -75,4 +75,8 @@ calculan con intervalos y la fila del LP no usa márgenes. Diseño, estado y res
 - Con esos dos cierres, el cuadrado de un operando con parte cuadrática crea el símbolo de error antes de elevar
   al cuadrado (sección 8.4, del 15 de diciembre); `Q2_SQ_SYM=0` vuelve al producto de la sección 4.
 - Sin rigor queda solo la aproximación cuadrática de funciones (`Q2_UNARY`), apagada por omisión.
+- Opciones experimentales del 17 de diciembre, rigurosas y apagadas por omisión (sin ellas nada cambia): `Q2_SQ_LIN=1`
+  y `Q2_SQ_SYM=2` (cierre conjunto de un cuadrado con su término lineal y reducción del operando antes del cuadrado,
+  sección 8.5, `results/44-cierre-conjunto`) y `Q2_SLOPE` (pendiente de la linealización de funciones, sección 8.6,
+  `results/46-pendiente-funciones`; el candidato es `Q2_SLOPE=6`).
 - Pruebas: `bash raak/q2/scripts/prueba_contencion.sh` (unos 15 minutos con 8 procesos).

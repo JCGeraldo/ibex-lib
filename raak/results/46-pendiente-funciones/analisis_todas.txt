@@ -1,0 +1,59 @@
+instancias: 247 (resueltas por q2kn con la secante en menos de 60 s)
+no terminan en 120 s: pendiente 1: []; pendiente 2: []
+
+== articulo: 203 instancias
+  pendiente 1 (punto medio) / secante: celdas 0.994 | cambian 89: gana (<0,95) 27, pierde (>1,05) 29; media entre las que cambian 0.987
+  pendiente 2 (promedio) / secante: celdas 0.994 | cambian 88: gana (<0,95) 25, pierde (>1,05) 25; media entre las que cambian 0.987
+  q2kn con secante     / E (201 comunes): celdas 0.862 | gana 58, empata 109, pierde 34
+  q2kn con punto medio / E (201 comunes): celdas 0.857 | gana 69, empata 94, pierde 38
+  q2kn con promedio    / E (201 comunes): celdas 0.857 | gana 69, empata 104, pierde 28
+
+== synt: 20 instancias
+  pendiente 1 (punto medio) / secante: celdas 1.439 | cambian 12: gana (<0,95) 1, pierde (>1,05) 11; media entre las que cambian 1.835
+  pendiente 2 (promedio) / secante: celdas 1.224 | cambian 12: gana (<0,95) 1, pierde (>1,05) 11; media entre las que cambian 1.401
+  q2kn con secante     / E (20 comunes): celdas 0.948 | gana 7, empata 10, pierde 3
+  q2kn con punto medio / E (20 comunes): celdas 1.365 | gana 1, empata 7, pierde 12
+  q2kn con promedio    / E (20 comunes): celdas 1.161 | gana 0, empata 9, pierde 11
+
+== synl: 24 instancias
+  pendiente 1 (punto medio) / secante: celdas 0.991 | cambian 16: gana (<0,95) 6, pierde (>1,05) 8; media entre las que cambian 0.986
+  pendiente 2 (promedio) / secante: celdas 0.949 | cambian 17: gana (<0,95) 8, pierde (>1,05) 6; media entre las que cambian 0.929
+  q2kn con secante     / E (24 comunes): celdas 0.700 | gana 13, empata 5, pierde 6
+  q2kn con punto medio / E (24 comunes): celdas 0.693 | gana 14, empata 8, pierde 2
+  q2kn con promedio    / E (24 comunes): celdas 0.664 | gana 16, empata 6, pierde 2
+
+== TODAS: 247 instancias
+  pendiente 1 (punto medio) / secante: celdas 1.024 | cambian 117: gana (<0,95) 34, pierde (>1,05) 48; media entre las que cambian 1.051
+  pendiente 2 (promedio) / secante: celdas 1.007 | cambian 117: gana (<0,95) 34, pierde (>1,05) 42; media entre las que cambian 1.014
+  q2kn con secante     / E (245 comunes): celdas 0.851 | gana 78, empata 124, pierde 43
+  q2kn con punto medio / E (245 comunes): celdas 0.872 | gana 84, empata 109, pierde 52
+  q2kn con promedio    / E (245 comunes): celdas 0.857 | gana 85, empata 119, pierde 41
+
+mayores cambios con la pendiente 1 (instancia, conjunto, E, secante, punto medio, promedio):
+  hhfair1                    articulo       2504      2182       404      1830   0.185
+  ex7_2_3                    articulo      17532     27544     14760     17148   0.536
+  bearing                    articulo      22548      9706      5300     13220   0.546
+  synl_n10_d50_s1            synl            120       164        90        94   0.549
+  ex8_2_4                    articulo       3454      5104      3006      3004   0.589
+  chance                     articulo         10        18        12        10   0.667
+  ramseybis                  articulo        340       324       216       306   0.667
+  synl_n05_d50_s1            synl             10        14        10        12   0.714
+  synl_n05_d50_s2            synl              6         8         6         6   0.750
+  ex7_2_10                   articulo         16        16        12        12   0.750
+  ex14_2_8                   articulo         36        36        28        28   0.778
+  ex14_1_8                   articulo         28        30        24        28   0.800
+  ex14_1_1                   articulo         26        30        24        18   0.800
+  hs100                      articulo       1724      1884      1536      1730   0.815
+  ex14_2_2                   articulo         18        22        18        16   0.818
+  ex7_3_5                    articulo        752       508       696       696   1.370
+  synl_n08_d50_s3            synl            452       210       288       226   1.371
+  synt_n05_d90_s3            synt            150       142       206       168   1.451
+  synt_n08_d50_s3            synt           4164      4100      6966      5194   1.699
+  synt_n08_d90_s3            synt          16724     11014     23736     19812   2.155
+  synt_n08_d50_s2            synt            584       652      1422       846   2.181
+  synt_n08_d50_s1            synt           1138      1004      2206      1488   2.197
+  ship-1                     articulo     246718     90718    230506    178432   2.541
+  synt_n08_d90_s1            synt           4604      3690      9686      5846   2.625
+  launch                     articulo        200       134       358       270   2.672
+  synt_n10_d50_s2            synt          12484      6690     20114     17390   3.007
+  synt_n08_d90_s2            synt            736       560      1926      1032   3.439

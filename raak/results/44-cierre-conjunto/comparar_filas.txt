@@ -1,0 +1,22 @@
+== filas_sym1_lin1.tsv (filas comunes: 62832 de 62832)
+ q2kn: 33581 filas en 435 instancias; filas mas angostas 119 (en 11 instancias), mas gruesas 0 (en 0 instancias)
+   media geometrica del cociente por instancia, entre las que cambian (9): 0.9988; entre todas: 1.0000
+   mayores mejoras: schaffer 0.993, hs070 0.998, hhfair1 0.999, hs088 1.000, cresc4 1.000, ex8_4_6bis 1.000, least 1.000, eigencco 1.000, hs099 1.000
+   mayores perdidas: 
+   frente a E (angosta/igual/gruesa): base (196, 215, 24) -> (196, 215, 24)
+ q2pr: 33581 filas en 435 instancias; filas mas angostas 31 (en 4 instancias), mas gruesas 0 (en 0 instancias)
+   media geometrica del cociente por instancia, entre las que cambian (4): 0.9960; entre todas: 1.0000
+   mayores mejoras: polak6 0.993, schaffer 0.994, hs070 0.998, cresc4 1.000
+   mayores perdidas: 
+   frente a E (angosta/igual/gruesa): base (202, 222, 11) -> (202, 222, 11)
+== filas_sym2_lin1.tsv (filas comunes: 62832 de 62832)
+ q2kn: 33581 filas en 435 instancias; filas mas angostas 149 (en 17 instancias), mas gruesas 8 (en 4 instancias)
+   media geometrica del cociente por instancia, entre las que cambian (13): 0.9977; entre todas: 0.9999
+   mayores mejoras: dixchlng 0.989, rosenbrock10 0.993, schaffer 0.993, hs070 0.998, hhfair1 0.999, hs088 1.000, cresc4 1.000, ex8_4_5bis 1.000, ex8_4_6bis 1.000, least 1.000, rosenbrock 1.000, hs099 1.000
+   mayores perdidas: eigencco 1.000
+   frente a E (angosta/igual/gruesa): base (196, 215, 24) -> (196, 215, 24)
+ q2pr: 33581 filas en 435 instancias; filas mas angostas 69 (en 11 instancias), mas gruesas 4 (en 2 instancias)
+   media geometrica del cociente por instancia, entre las que cambian (9): 0.9939; entre todas: 0.9999
+   mayores mejoras: dixchlng 0.979, rosenbrock10 0.982, polak6 0.993, schaffer 0.993, hs070 0.998, cresc4 1.000, rosenbrock 1.000, ex8_4_5bis 1.000, eigencco 1.000
+   mayores perdidas: eigencco 1.000
+   frente a E (angosta/igual/gruesa): base (202, 222, 11) -> (202, 222, 11)

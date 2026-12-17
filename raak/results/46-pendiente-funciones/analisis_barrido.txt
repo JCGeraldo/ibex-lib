@@ -1,0 +1,44 @@
+instancias completas: 215 (de 215 con alguna corrida); configuraciones: exact q2kn q2kn_s6 q2pr q2pr_s6; referencia: q2kn
+
+resueltas                       n        exact        q2kn     q2kn_s6        q2pr     q2pr_s6
+coconut                       215          212         214         214         214         214
+otros estados: {'exact': {'ERROR': 2, 'TIME': 1}, 'q2kn': {'TIME': 1}, 'q2kn_s6': {'TIME': 1}, 'q2pr': {'TIME': 1}, 'q2pr_s6': {'TIME': 1}}
+horas de CPU: exact 0.63 q2kn 0.62 q2kn_s6 0.59 q2pr 0.58 q2pr_s6 0.55
+
+sobre las 211 resueltas por todas (celdas / tiempo, media geometrica, contra q2kn):
+  exact        1.134 / 1.191
+  q2kn_s6      0.989 / 0.976
+  q2pr         0.978 / 1.016
+  q2pr_s6      0.971 / 0.995
+
+cada una contra q2kn, sobre las que resuelven ambas (n; celdas / tiempo; gana / empata / pierde en celdas, 5 %):
+  exact         211  1.134 / 1.191   38 / 112 / 61   solo exact: 1, solo q2kn: 3
+  q2kn_s6       214  0.989 / 0.978   21 / 176 / 17   solo q2kn_s6: 0, solo q2kn: 0
+  q2pr          214  0.978 / 1.018   23 / 183 / 8   solo q2pr: 0, solo q2kn: 0
+  q2pr_s6       214  0.971 / 0.998   36 / 155 / 23   solo q2pr_s6: 0, solo q2kn: 0
+
+inconsistencias de optimo (mas de 2e-6 relativo o absoluto entre resueltas): 0
+
+########## referencia: exact
+sobre las 211 resueltas por todas (celdas / tiempo, media geometrica, contra exact):
+  q2kn         0.882 / 0.839
+  q2kn_s6      0.872 / 0.820
+  q2pr         0.863 / 0.853
+  q2pr_s6      0.857 / 0.835
+
+cada una contra exact, sobre las que resuelven ambas (n; celdas / tiempo; gana / empata / pierde en celdas, 5 %):
+  q2kn          211  0.882 / 0.839   60 / 112 / 39   solo q2kn: 3, solo exact: 1
+  q2kn_s6       211  0.872 / 0.820   68 / 102 / 41   solo q2kn_s6: 3, solo exact: 1
+  q2pr          211  0.863 / 0.853   62 / 119 / 30   solo q2pr: 3, solo exact: 1
+  q2pr_s6       211  0.857 / 0.835   68 / 111 / 32   solo q2pr_s6: 3, solo exact: 1
+
+inconsistencias de optimo (mas de 2e-6 relativo o absoluto entre resueltas): 0
+
+########## referencia: q2pr
+cada una contra q2pr, sobre las que resuelven ambas (n; celdas / tiempo; gana / empata / pierde en celdas, 5 %):
+  exact         211  1.159 / 1.173   28 / 118 / 65   solo exact: 1, solo q2pr: 3
+  q2kn          214  1.022 / 0.982   8 / 183 / 23   solo q2kn: 0, solo q2pr: 0
+  q2kn_s6       214  1.011 / 0.960   25 / 157 / 32   solo q2kn_s6: 0, solo q2pr: 0
+  q2pr_s6       214  0.993 / 0.980   17 / 180 / 17   solo q2pr_s6: 0, solo q2pr: 0
+
+inconsistencias de optimo (mas de 2e-6 relativo o absoluto entre resueltas): 0

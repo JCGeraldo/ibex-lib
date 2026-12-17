@@ -1,0 +1,59 @@
+instancias: 248 (resueltas por q2kn con la secante en menos de 60 s)
+no terminan en 120 s: pendiente 1: []; pendiente 2: []
+
+== articulo: 204 instancias
+  modo 4 (punto medio, estructural) / secante: celdas 0.988 | cambian 55: gana (<0,95) 21, pierde (>1,05) 17; media entre las que cambian 0.958
+  modo 5 (promedio, estructural) / secante: celdas 0.995 | cambian 52: gana (<0,95) 16, pierde (>1,05) 17; media entre las que cambian 0.982
+  q2kn con secante     / E (202 comunes): celdas 0.864 | gana 58, empata 109, pierde 35
+  q2kn con punto medio / E (202 comunes): celdas 0.854 | gana 67, empata 100, pierde 35
+  q2kn con promedio    / E (202 comunes): celdas 0.860 | gana 66, empata 104, pierde 32
+
+== synt: 20 instancias
+  modo 4 (punto medio, estructural) / secante: celdas 1.000 | cambian 0: gana (<0,95) 0, pierde (>1,05) 0; media entre las que cambian nan
+  modo 5 (promedio, estructural) / secante: celdas 1.000 | cambian 0: gana (<0,95) 0, pierde (>1,05) 0; media entre las que cambian nan
+  q2kn con secante     / E (20 comunes): celdas 0.948 | gana 7, empata 10, pierde 3
+  q2kn con punto medio / E (20 comunes): celdas 0.948 | gana 7, empata 10, pierde 3
+  q2kn con promedio    / E (20 comunes): celdas 0.948 | gana 7, empata 10, pierde 3
+
+== synl: 24 instancias
+  modo 4 (punto medio, estructural) / secante: celdas 1.000 | cambian 0: gana (<0,95) 0, pierde (>1,05) 0; media entre las que cambian nan
+  modo 5 (promedio, estructural) / secante: celdas 1.000 | cambian 0: gana (<0,95) 0, pierde (>1,05) 0; media entre las que cambian nan
+  q2kn con secante     / E (24 comunes): celdas 0.700 | gana 13, empata 5, pierde 6
+  q2kn con punto medio / E (24 comunes): celdas 0.700 | gana 13, empata 5, pierde 6
+  q2kn con promedio    / E (24 comunes): celdas 0.700 | gana 13, empata 5, pierde 6
+
+== TODAS: 248 instancias
+  modo 4 (punto medio, estructural) / secante: celdas 0.990 | cambian 55: gana (<0,95) 21, pierde (>1,05) 17; media entre las que cambian 0.958
+  modo 5 (promedio, estructural) / secante: celdas 0.996 | cambian 52: gana (<0,95) 16, pierde (>1,05) 17; media entre las que cambian 0.982
+  q2kn con secante     / E (246 comunes): celdas 0.853 | gana 78, empata 124, pierde 44
+  q2kn con punto medio / E (246 comunes): celdas 0.845 | gana 87, empata 115, pierde 44
+  q2kn con promedio    / E (246 comunes): celdas 0.850 | gana 86, empata 119, pierde 41
+
+mayores cambios con el modo 4 (instancia, conjunto, E, secante, punto medio, promedio):
+  harker                     articulo      52784     79274     26460     47380   0.334
+  ramseybis                  articulo        340       324       162       176   0.500
+  ex8_2_4                    articulo       3454      5104      3006      3006   0.589
+  ex7_2_3                    articulo      17532     27544     17530     14616   0.636
+  chance                     articulo         10        18        12        10   0.667
+  ex14_2_3                   articulo        310       380       276       298   0.726
+  ex7_2_10                   articulo         16        16        12        12   0.750
+  ex14_2_1                   articulo        140       198       152       192   0.768
+  ex14_2_8                   articulo         36        36        28        28   0.778
+  ex14_1_1                   articulo         26        30        24        18   0.800
+  ex8_2_1                    articulo         10        10         8        12   0.800
+  hs100                      articulo       1724      1884      1536      1730   0.815
+  ex7_2_1                    articulo         70        46        38        52   0.826
+  m4wd                       articulo        276       288       246       258   0.854
+  ex7_2_5                    articulo         16        18        16        20   0.889
+  hs104                      articulo       2118      2234      2416      2144   1.081
+  ex14_2_6                   articulo        208       204       222       218   1.088
+  ramsey                     articulo        284       280       308       310   1.100
+  ex5_4_3                    articulo         40        38        42        40   1.105
+  ex8_5_1bis                 articulo       1558      1292      1448      1268   1.121
+  ex7_2_9                    articulo       6982      5480      6394      6396   1.167
+  hs099                      articulo       3132      2664      3116      2600   1.170
+  ex14_2_4                   articulo       2774      1688      2124      2378   1.258
+  ex4_1_8                    articulo         16        12        16        12   1.333
+  ex8_5_5-1                  articulo         80        66        90        88   1.364
+  bearing                    articulo      22548      9706     16062     48044   1.655
+  launch                     articulo        200       134       384       198   2.866

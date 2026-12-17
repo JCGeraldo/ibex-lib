@@ -1,0 +1,54 @@
+Cota inferior que da la fila sola sobre la caja (c - sum|a| + L), q2kn frente a E, en la caja inicial y en 20 subcajas por profundidad.
+dif = (cota de q2kn - cota de E) / grosor de la fila de E: positivo es mejor que E.
+== harker, Q2_SLOPE=0
+  funcion 0, profundidad 0 : mejor/igual/peor que E 0/0/1, mediana de dif -0.158, grosor q2kn/E 0.875
+  funcion 0, profundidad 5 : mejor/igual/peor que E 0/0/20, mediana de dif -0.154, grosor q2kn/E 0.879
+  funcion 0, profundidad 10: mejor/igual/peor que E 0/0/20, mediana de dif -0.152, grosor q2kn/E 0.883
+  funcion 0, profundidad 20: mejor/igual/peor que E 0/0/20, mediana de dif -0.141, grosor q2kn/E 0.889
+  funcion 0, profundidad 40: mejor/igual/peor que E 0/0/20, mediana de dif -0.124, grosor q2kn/E 0.909
+  funcion 0, profundidad 80: mejor/igual/peor que E 0/0/20, mediana de dif -0.057, grosor q2kn/E 0.932
+== harker, Q2_SLOPE=4
+  funcion 0, profundidad 0 : mejor/igual/peor que E 1/0/0, mediana de dif +0.147, grosor q2kn/E 1.136
+  funcion 0, profundidad 5 : mejor/igual/peor que E 20/0/0, mediana de dif +0.145, grosor q2kn/E 1.132
+  funcion 0, profundidad 10: mejor/igual/peor que E 20/0/0, mediana de dif +0.142, grosor q2kn/E 1.127
+  funcion 0, profundidad 20: mejor/igual/peor que E 20/0/0, mediana de dif +0.135, grosor q2kn/E 1.121
+  funcion 0, profundidad 40: mejor/igual/peor que E 20/0/0, mediana de dif +0.117, grosor q2kn/E 1.097
+  funcion 0, profundidad 80: mejor/igual/peor que E 20/0/0, mediana de dif +0.077, grosor q2kn/E 1.072
+== ex7_2_3, Q2_SLOPE=0
+  funcion 1, profundidad 0 : mejor/igual/peor que E 0/0/1, mediana de dif -0.020, grosor q2kn/E 1.020
+  funcion 1, profundidad 5 : mejor/igual/peor que E 0/0/20, mediana de dif -0.010, grosor q2kn/E 1.020
+  funcion 1, profundidad 10: mejor/igual/peor que E 0/0/20, mediana de dif -0.021, grosor q2kn/E 1.024
+  funcion 1, profundidad 20: mejor/igual/peor que E 0/0/20, mediana de dif -0.012, grosor q2kn/E 1.015
+  funcion 1, profundidad 40: mejor/igual/peor que E 0/0/20, mediana de dif -0.002, grosor q2kn/E 1.004
+  funcion 1, profundidad 80: mejor/igual/peor que E 0/1/19, mediana de dif -0.000, grosor q2kn/E 1.000
+  funcion 2, profundidad 0 : mejor/igual/peor que E 1/0/0, mediana de dif +0.067, grosor q2kn/E 0.866
+  funcion 2, profundidad 5 : mejor/igual/peor que E 20/0/0, mediana de dif +0.052, grosor q2kn/E 0.880
+  funcion 2, profundidad 10: mejor/igual/peor que E 20/0/0, mediana de dif +0.056, grosor q2kn/E 0.880
+  funcion 2, profundidad 20: mejor/igual/peor que E 19/0/1, mediana de dif +0.055, grosor q2kn/E 0.869
+  funcion 2, profundidad 40: mejor/igual/peor que E 20/0/0, mediana de dif +0.064, grosor q2kn/E 0.862
+  funcion 2, profundidad 80: mejor/igual/peor que E 20/0/0, mediana de dif +0.044, grosor q2kn/E 0.905
+  funcion 3, profundidad 0 : mejor/igual/peor que E 1/0/0, mediana de dif +0.054, grosor q2kn/E 0.923
+  funcion 3, profundidad 5 : mejor/igual/peor que E 20/0/0, mediana de dif +0.054, grosor q2kn/E 0.893
+  funcion 3, profundidad 10: mejor/igual/peor que E 20/0/0, mediana de dif +0.052, grosor q2kn/E 0.882
+  funcion 3, profundidad 20: mejor/igual/peor que E 20/0/0, mediana de dif +0.093, grosor q2kn/E 0.798
+  funcion 3, profundidad 40: mejor/igual/peor que E 20/0/0, mediana de dif +0.055, grosor q2kn/E 0.814
+  funcion 3, profundidad 80: mejor/igual/peor que E 20/0/0, mediana de dif +0.030, grosor q2kn/E 0.825
+== ex7_2_3, Q2_SLOPE=4
+  funcion 1, profundidad 0 : mejor/igual/peor que E 0/0/1, mediana de dif -0.041, grosor q2kn/E 0.998
+  funcion 1, profundidad 5 : mejor/igual/peor que E 5/0/15, mediana de dif -0.051, grosor q2kn/E 1.030
+  funcion 1, profundidad 10: mejor/igual/peor que E 5/0/15, mediana de dif -0.053, grosor q2kn/E 1.033
+  funcion 1, profundidad 20: mejor/igual/peor que E 6/0/14, mediana de dif -0.038, grosor q2kn/E 1.051
+  funcion 1, profundidad 40: mejor/igual/peor que E 2/0/18, mediana de dif -0.009, grosor q2kn/E 1.030
+  funcion 1, profundidad 80: mejor/igual/peor que E 6/0/14, mediana de dif -0.000, grosor q2kn/E 1.015
+  funcion 2, profundidad 0 : mejor/igual/peor que E 1/0/0, mediana de dif +0.067, grosor q2kn/E 0.866
+  funcion 2, profundidad 5 : mejor/igual/peor que E 20/0/0, mediana de dif +0.052, grosor q2kn/E 0.880
+  funcion 2, profundidad 10: mejor/igual/peor que E 20/0/0, mediana de dif +0.056, grosor q2kn/E 0.880
+  funcion 2, profundidad 20: mejor/igual/peor que E 19/0/1, mediana de dif +0.055, grosor q2kn/E 0.869
+  funcion 2, profundidad 40: mejor/igual/peor que E 20/0/0, mediana de dif +0.064, grosor q2kn/E 0.862
+  funcion 2, profundidad 80: mejor/igual/peor que E 20/0/0, mediana de dif +0.044, grosor q2kn/E 0.905
+  funcion 3, profundidad 0 : mejor/igual/peor que E 1/0/0, mediana de dif +0.203, grosor q2kn/E 0.856
+  funcion 3, profundidad 5 : mejor/igual/peor que E 19/0/1, mediana de dif +0.203, grosor q2kn/E 0.859
+  funcion 3, profundidad 10: mejor/igual/peor que E 20/0/0, mediana de dif +0.194, grosor q2kn/E 0.890
+  funcion 3, profundidad 20: mejor/igual/peor que E 18/0/2, mediana de dif +0.161, grosor q2kn/E 0.828
+  funcion 3, profundidad 40: mejor/igual/peor que E 16/0/4, mediana de dif +0.120, grosor q2kn/E 0.851
+  funcion 3, profundidad 80: mejor/igual/peor que E 19/0/1, mediana de dif +0.030, grosor q2kn/E 0.827

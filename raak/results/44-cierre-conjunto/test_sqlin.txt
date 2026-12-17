@@ -1,0 +1,2 @@
+sq_lin_J: 200000 casos, 0 fallas, 0 flojos (> 1e-12 A), peor holgura relativa 5.2e-16, con ganancia 138564
+bloques: 20000 matrices, 0 fallas, 0 peores que sin hrow, 17411 mejores (ganancia media 0.059 del ancho), 0 con knomial != mixed
