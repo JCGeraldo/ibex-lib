@@ -1,0 +1,179 @@
+===== conjunto del articulo, 300 s: 291 instancias completas
+resueltas                       n   splus     sh  exact   q2kn   q2pr
+easy                          100      96     97     97     97     97
+medium                         42      39     38     38     38     38
+hard                            8       8      8      8      8      8
+others                          8       4      4      4      4      4
+blowup                         17      13     13     13     13     13
+unsolved                       27       1      1      1      1      1
+coconutbenchmark-library2      89      52     51     51     53     53
+TODAS                         291     213    212    212    214    214
+otros estados: {'splus': {'ERROR': 11, 'INFEASIBLE': 2, 'TIME': 65}, 'sh': {'INFEASIBLE': 2, 'ERROR': 12, 'TIME': 65}, 'exact': {'INFEASIBLE': 2, 'ERROR': 12, 'TIME': 65}, 'q2kn': {'INFEASIBLE': 2, 'ERROR': 10, 'TIME': 65}, 'q2pr': {'INFEASIBLE': 2, 'ERROR': 10, 'TIME': 65}}
+instancias con alguna restriccion que q2 no evalua (queda sin fila): 0
+inconsistencias de optimo: 0 []
+CPU total (h): {'splus': 6.0, 'sh': 6.0, 'exact': 6.0, 'q2kn': 6.0, 'q2pr': 6.0}
+resueltas dentro de T segundos:
+   T= 10  splus 185  sh 185  exact 185  q2kn 188  q2pr 189
+   T= 60  splus 198  sh 199  exact 198  q2kn 203  q2pr 203
+   T=300  splus 213  sh 212  exact 212  q2kn 214  q2pr 214
+
+--- todas: 291 instancias, 210 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     0.993 / 1.036   celdas: gana (<0,95)  37, empata 140, pierde (>1,05)  33   | >= 1 s (n=76): 0.997 / 1.025
+  exact/sh     1.008 / 0.999   celdas: gana (<0,95)  12, empata 183, pierde (>1,05)  15   | >= 1 s (n=76): 1.007 / 1.000
+  q2kn/splus   0.884 / 0.867   celdas: gana (<0,95)  60, empata 119, pierde (>1,05)  31   | >= 1 s (n=74): 0.767 / 0.742
+  q2kn/exact   0.884 / 0.839   celdas: gana (<0,95)  59, empata 112, pierde (>1,05)  39   | >= 1 s (n=74): 0.781 / 0.739
+  q2pr/exact   0.865 / 0.852   celdas: gana (<0,95)  61, empata 119, pierde (>1,05)  30   | >= 1 s (n=74): 0.733 / 0.747
+  q2pr/q2kn    0.979 / 1.016   celdas: gana (<0,95)  21, empata 181, pierde (>1,05)   8   | >= 1 s (n=70): 0.935 / 1.010
+
+--- easy: 100 instancias, 96 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     1.008 / 1.053   celdas: gana (<0,95)   8, empata  75, pierde (>1,05)  13   | >= 1 s (n=2): 1.105 / 1.081
+  exact/sh     1.016 / 1.004   celdas: gana (<0,95)   3, empata  86, pierde (>1,05)   7   | >= 1 s (n=2): 1.212 / 1.326
+  q2kn/splus   0.991 / 0.970   celdas: gana (<0,95)  17, empata  67, pierde (>1,05)  12   | >= 1 s (n=2): 1.018 / 0.821
+  q2kn/exact   0.968 / 0.917   celdas: gana (<0,95)  17, empata  65, pierde (>1,05)  14   | >= 1 s (n=2): 0.760 / 0.573
+  q2pr/exact   0.969 / 0.925   celdas: gana (<0,95)  19, empata  64, pierde (>1,05)  13   | >= 1 s (n=2): 0.760 / 0.600
+  q2pr/q2kn    1.002 / 1.008   celdas: gana (<0,95)   4, empata  90, pierde (>1,05)   2   | >= 1 s (n=2): 1.000 / 1.047
+
+--- medium: 42 instancias, 37 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     0.988 / 1.009   celdas: gana (<0,95)  14, empata  16, pierde (>1,05)   7   | >= 1 s (n=25): 0.972 / 0.996
+  exact/sh     1.004 / 1.014   celdas: gana (<0,95)   3, empata  30, pierde (>1,05)   4   | >= 1 s (n=25): 1.012 / 1.021
+  q2kn/splus   0.722 / 0.735   celdas: gana (<0,95)  19, empata  14, pierde (>1,05)   4   | >= 1 s (n=25): 0.669 / 0.694
+  q2kn/exact   0.728 / 0.718   celdas: gana (<0,95)  19, empata  12, pierde (>1,05)   6   | >= 1 s (n=25): 0.680 / 0.682
+  q2pr/exact   0.732 / 0.772   celdas: gana (<0,95)  18, empata  14, pierde (>1,05)   5   | >= 1 s (n=25): 0.690 / 0.752
+  q2pr/q2kn    1.005 / 1.076   celdas: gana (<0,95)   6, empata  29, pierde (>1,05)   2   | >= 1 s (n=23): 1.017 / 1.107
+
+--- hard: 8 instancias, 8 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     0.810 / 0.849   celdas: gana (<0,95)   5, empata   2, pierde (>1,05)   1   | >= 1 s (n=8): 0.810 / 0.849
+  exact/sh     0.999 / 0.996   celdas: gana (<0,95)   0, empata   8, pierde (>1,05)   0   | >= 1 s (n=8): 0.999 / 0.996
+  q2kn/splus   0.860 / 0.843   celdas: gana (<0,95)   3, empata   5, pierde (>1,05)   0   | >= 1 s (n=8): 0.860 / 0.843
+  q2kn/exact   1.063 / 0.997   celdas: gana (<0,95)   2, empata   2, pierde (>1,05)   4   | >= 1 s (n=8): 1.063 / 0.997
+  q2pr/exact   0.892 / 0.890   celdas: gana (<0,95)   1, empata   7, pierde (>1,05)   0   | >= 1 s (n=8): 0.892 / 0.890
+  q2pr/q2kn    0.839 / 0.893   celdas: gana (<0,95)   4, empata   3, pierde (>1,05)   1   | >= 1 s (n=8): 0.839 / 0.893
+
+--- others: 8 instancias, 4 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     1.008 / 1.121   celdas: gana (<0,95)   0, empata   4, pierde (>1,05)   0   | >= 1 s (n=3): 1.010 / 1.062
+  exact/sh     1.010 / 0.957   celdas: gana (<0,95)   0, empata   3, pierde (>1,05)   1   | >= 1 s (n=3): 1.013 / 0.996
+  q2kn/splus   0.757 / 0.852   celdas: gana (<0,95)   1, empata   1, pierde (>1,05)   2   | >= 1 s (n=3): 0.690 / 0.734
+  q2kn/exact   0.744 / 0.794   celdas: gana (<0,95)   1, empata   1, pierde (>1,05)   2   | >= 1 s (n=3): 0.674 / 0.694
+  q2pr/exact   0.557 / 0.675   celdas: gana (<0,95)   2, empata   1, pierde (>1,05)   1   | >= 1 s (n=3): 0.459 / 0.585
+  q2pr/q2kn    0.749 / 0.851   celdas: gana (<0,95)   1, empata   3, pierde (>1,05)   0   | >= 1 s (n=3): 0.680 / 0.843
+
+--- blowup: 17 instancias, 13 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     1.071 / 1.089   celdas: gana (<0,95)   2, empata   7, pierde (>1,05)   4   | >= 1 s (n=12): 1.077 / 1.092
+  exact/sh     1.023 / 0.978   celdas: gana (<0,95)   2, empata   9, pierde (>1,05)   2   | >= 1 s (n=12): 1.024 / 0.989
+  q2kn/splus   1.121 / 0.944   celdas: gana (<0,95)   3, empata   7, pierde (>1,05)   3   | >= 1 s (n=11): 1.146 / 0.934
+  q2kn/exact   1.023 / 0.887   celdas: gana (<0,95)   4, empata   7, pierde (>1,05)   2   | >= 1 s (n=12): 1.025 / 0.868
+  q2pr/exact   0.853 / 0.825   celdas: gana (<0,95)   4, empata   8, pierde (>1,05)   1   | >= 1 s (n=12): 0.842 / 0.798
+  q2pr/q2kn    0.834 / 0.931   celdas: gana (<0,95)   1, empata  11, pierde (>1,05)   1   | >= 1 s (n=11): 0.807 / 0.915
+
+--- unsolved: 27 instancias, 1 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     1.001 / 1.022   celdas: gana (<0,95)   0, empata   1, pierde (>1,05)   0   | >= 1 s (n=1): 1.001 / 1.022
+  exact/sh     1.000 / 0.983   celdas: gana (<0,95)   0, empata   1, pierde (>1,05)   0   | >= 1 s (n=1): 1.000 / 0.983
+  q2kn/splus   1.479 / 1.130   celdas: gana (<0,95)   0, empata   0, pierde (>1,05)   1   | >= 1 s (n=1): 1.479 / 1.130
+  q2kn/exact   1.478 / 1.124   celdas: gana (<0,95)   0, empata   0, pierde (>1,05)   1   | >= 1 s (n=1): 1.478 / 1.124
+  q2pr/exact   1.478 / 1.104   celdas: gana (<0,95)   0, empata   0, pierde (>1,05)   1   | >= 1 s (n=1): 1.478 / 1.104
+  q2pr/q2kn    1.000 / 0.982   celdas: gana (<0,95)   0, empata   1, pierde (>1,05)   0   | >= 1 s (n=1): 1.000 / 0.982
+
+--- coconutbenchmark-library2: 89 instancias, 51 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     0.979 / 1.034   celdas: gana (<0,95)   8, empata  35, pierde (>1,05)   8   | >= 1 s (n=25): 1.041 / 1.078
+  exact/sh     0.994 / 0.987   celdas: gana (<0,95)   4, empata  46, pierde (>1,05)   1   | >= 1 s (n=25): 0.981 / 0.965
+  q2kn/splus   0.783 / 0.775   celdas: gana (<0,95)  17, empata  25, pierde (>1,05)   9   | >= 1 s (n=24): 0.683 / 0.670
+  q2kn/exact   0.805 / 0.760   celdas: gana (<0,95)  16, empata  25, pierde (>1,05)  10   | >= 1 s (n=23): 0.704 / 0.676
+  q2pr/exact   0.806 / 0.794   celdas: gana (<0,95)  17, empata  25, pierde (>1,05)   9   | >= 1 s (n=23): 0.699 / 0.695
+  q2pr/q2kn    1.001 / 1.046   celdas: gana (<0,95)   5, empata  44, pierde (>1,05)   2   | >= 1 s (n=22): 0.992 / 1.031
+
+== solo una de las dos resuelve (exact frente a q2kn):
+   solo q2kn: ['alkyl', 'haifas', 'hs088']
+   solo exact: ['srcpm']
+   solo q2pr (y no q2kn): [] | solo q2kn (y no q2pr): []
+
+== q2kn / exact, instancias de 0,5 s o mas: las 12 mejores y las 12 peores (celdas exact, q2kn, q2pr)
+   alkylbis               medium         12558        90        90  0.007
+   dualc5                 coconutben     50452      4764      4764  0.094
+   dualc1__coconut        coconutben      1556       180       180  0.116
+   dualc1                 others          1546       180       180  0.116
+   meanvar                medium           954       120       120  0.126
+   hs117                  coconutben     46674      6946      6946  0.149
+   avgasa                 coconutben      1160       228       228  0.197
+   ex2_1_9bis             blowup        142480     38538     38538  0.270
+   hs119                  coconutben       760       228       228  0.300
+   ship-1                 easy          246718     90718     90718  0.368
+   ex6_2_8                medium         15718      5872      5872  0.374
+   ex6_2_10               hard          131596     52818     52818  0.401
+   himmel16               medium          3412      4330      4072  1.269
+   concon                 coconutben      1996      2562      2362  1.284
+   ex8_2_4                unsolved        3454      5104      5104  1.478
+   chembis                hard           39384     58334     39414  1.481
+   disc2                  coconutben       436       646       646  1.482
+   harker                 blowup         52784     79274     79274  1.502
+   ex7_2_3                easy           17532     27544     27544  1.571
+   ex8_4_4bis             medium         10294     17368      9586  1.687
+   chem                   hard           63196    112666     64828  1.783
+   chem-1                 hard           63196    112666     64828  1.783
+   ex8_4_5bis             others          7496     18750      5908  2.501
+   hhfair                 blowup         30238    196706     16942  6.505
+
+ninguna termina en 300 s: 64; veces con la mejor cota inferior al corte: {'q2kn': 26, 'sh': 10, 'todas igual': 19, 'q2pr': 13, 'exact': 9, 'splus': 6}
+
+--- las de su tabla 4 (S encierra algun producto mas ancho que E): 108 instancias, 74 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     0.981 / 1.000   celdas: gana (<0,95)  27, empata  26, pierde (>1,05)  21   | >= 1 s (n=40): 0.965 / 0.990
+  exact/sh     1.025 / 1.003   celdas: gana (<0,95)  11, empata  49, pierde (>1,05)  14   | >= 1 s (n=40): 1.019 / 1.018
+  q2kn/splus   0.917 / 0.893   celdas: gana (<0,95)  31, empata  27, pierde (>1,05)  16   | >= 1 s (n=39): 0.869 / 0.841
+  q2kn/exact   0.912 / 0.890   celdas: gana (<0,95)  30, empata  22, pierde (>1,05)  22   | >= 1 s (n=40): 0.886 / 0.839
+  q2pr/exact   0.860 / 0.906   celdas: gana (<0,95)  30, empata  30, pierde (>1,05)  14   | >= 1 s (n=40): 0.803 / 0.847
+  q2pr/q2kn    0.943 / 1.018   celdas: gana (<0,95)  17, empata  50, pierde (>1,05)   7   | >= 1 s (n=39): 0.904 / 1.011
+
+--- S mas de 10 % mas ancho en al menos 10 % de los productos: 43 instancias, 24 resueltas por las cinco. Cocientes celdas / tiempo (media geometrica)
+  sh/splus     0.908 / 0.949   celdas: gana (<0,95)  13, empata   7, pierde (>1,05)   4   | >= 1 s (n=13): 0.815 / 0.859
+  exact/sh     1.008 / 0.971   celdas: gana (<0,95)   4, empata  16, pierde (>1,05)   4   | >= 1 s (n=13): 0.999 / 0.988
+  q2kn/splus   0.818 / 0.824   celdas: gana (<0,95)  11, empata   8, pierde (>1,05)   5   | >= 1 s (n=13): 0.643 / 0.664
+  q2kn/exact   0.893 / 0.895   celdas: gana (<0,95)   9, empata   5, pierde (>1,05)  10   | >= 1 s (n=13): 0.789 / 0.783
+  q2pr/exact   0.803 / 0.883   celdas: gana (<0,95)  12, empata   8, pierde (>1,05)   4   | >= 1 s (n=13): 0.686 / 0.784
+  q2pr/q2kn    0.898 / 0.987   celdas: gana (<0,95)  11, empata  13, pierde (>1,05)   0   | >= 1 s (n=13): 0.870 / 1.002
+
+exact: resueltas aqui en 60 s y en su tabla (60 s, CLP): 195 comunes; mismas celdas en 53; cociente de celdas (nuestro/suyo) 0.864
+resueltas en 60 s: suyas (exact) 201 de 291; nuestras 198
+
+===== 17 sistemas de ecuaciones, 900 s: 17 completos
+                                 splus                    sh                 exact                  q2kn                  q2pr
+Dietmaier       NOT_ALL 32927 c 119.09sNOT_ALL 32927 c 118.76sNOT_ALL 32927 c 119.57sNOT_ALL 35031 c 121.79sNOT_ALL 32929 c 106.12s
+Directkin       SUCCESS 1153 c 3.3891sSUCCESS 1153 c 3.4552sSUCCESS 1139 c 3.4133sSUCCESS 1049 c 3.4330s SUCCESS 873 c 3.5202s
+Neveu1           SUCCESS 277 c 1.3058s SUCCESS 277 c 1.4097s SUCCESS 277 c 1.3639s SUCCESS 277 c 1.3277s SUCCESS 277 c 1.3195s
+Pramanik        SUCCESS 2807 c 1.1236sSUCCESS 2609 c 1.3275sSUCCESS 2609 c 1.2639sSUCCESS 1087 c 1.1827s SUCCESS 885 c 1.7969s
+Trigexp2-11     INFEASI 4881 c 9.7264sINFEASI 4837 c 9.9745sINFEASI 4837 c 9.8376sINFEASI 4835 c 10.155sINFEASI 4787 c 10.182s
+Trigexp2-13     INFEASI 8361 c 25.938sINFEASI 8309 c 26.888sINFEASI 8299 c 26.802sINFEASI 8305 c 28.093sINFEASI 8299 c 28.701s
+Trigexp2-13sp      INFEASI 1 c 0.0046s   INFEASI 1 c 0.0062s   INFEASI 1 c 0.0070s   INFEASI 1 c 0.0048s   INFEASI 1 c 0.0053s
+Trigexp2-15     INFEASI 13809 c 62.614sINFEASI 13707 c 63.855sINFEASI 13689 c 63.656sINFEASI 13661 c 64.678sINFEASI 13617 c 66.906s
+Trigexp2-17     INFEASI 22775 c 135.05sINFEASI 22671 c 136.25sINFEASI 22651 c 135.2sINFEASI 22501 c 138.84sINFEASI 22447 c 140.06s
+Trigexp2-19     INFEASI 37909 c 267.42sINFEASI 37749 c 275.23sINFEASI 37543 c 273.87sINFEASI 37125 c 281.19sINFEASI 37075 c 288.03s
+Trigexp2-21     INFEASI 66445 c 541.98sINFEASI 67381 c 555.80sINFEASI 62473 c 545.04sINFEASI 64465 c 574.07sINFEASI 68179 c 634.53s
+Trigexp2-23     TIME_OU 98667 c 900.00sTIME_OU 96713 c 900.00sTIME_OU 94967 c 900.01sTIME_OU 90245 c 900.00sTIME_OU 91691 c 900.00s
+Trigexp2-3      NOT_ALL 1160907 c 339.01sNOT_ALL 1161839 c 344.66sNOT_ALL 1161097 c 346.19sNOT_ALL 1160301 c 343.97sNOT_ALL 1161373 c 331.54s
+Trigexp2-5       INFEASI 855 c 0.5099s INFEASI 855 c 0.5530s INFEASI 855 c 0.4786s INFEASI 855 c 0.5172s INFEASI 855 c 0.4676s
+Trigexp2-7      INFEASI 1467 c 1.5638sINFEASI 1471 c 1.6531sINFEASI 1473 c 1.4632sINFEASI 1469 c 1.5378sINFEASI 1469 c 1.5802s
+Trigexp2-9      INFEASI 2809 c 4.2374sINFEASI 2793 c 4.3903sINFEASI 2793 c 4.1974sINFEASI 2797 c 4.3249sINFEASI 2781 c 4.4636s
+ponts-geo        SUCCESS 367 c 2.5417s SUCCESS 367 c 2.6119s SUCCESS 367 c 2.6053s SUCCESS 367 c 2.3242s SUCCESS 367 c 2.2142s
+terminan:  {'splus': 16, 'sh': 16, 'exact': 16, 'q2kn': 16, 'q2pr': 16} | estados: {'splus': {'SUCCESS': 4, 'INFEASIBLE': 10, 'TIME_OUT': 1, 'NOT_ALL_VALIDATED': 2}, 'sh': {'SUCCESS': 4, 'INFEASIBLE': 10, 'TIME_OUT': 1, 'NOT_ALL_VALIDATED': 2}, 'exact': {'SUCCESS': 4, 'INFEASIBLE': 10, 'TIME_OUT': 1, 'NOT_ALL_VALIDATED': 2}, 'q2kn': {'SUCCESS': 4, 'INFEASIBLE': 10, 'TIME_OUT': 1, 'NOT_ALL_VALIDATED': 2}, 'q2pr': {'SUCCESS': 4, 'INFEASIBLE': 10, 'TIME_OUT': 1, 'NOT_ALL_VALIDATED': 2}}
+terminan con las cinco: 16. Cocientes celdas / tiempo:
+  sh/splus     0.994 / 1.058
+  exact/sh     0.994 / 0.979
+  q2kn/exact   0.946 / 0.987
+  q2pr/exact   0.922 / 1.016
+  q2pr/q2kn    0.974 / 1.029
+soluciones encontradas (solution/boundary/unknown):
+  Dietmaier        splus 54/0/1  sh 54/0/1  exact 54/0/1  q2kn 54/0/1  q2pr 54/0/1
+  Directkin        splus 2/0/0  sh 2/0/0  exact 2/0/0  q2kn 2/0/0  q2pr 2/0/0
+  Neveu1           splus 128/0/0  sh 128/0/0  exact 128/0/0  q2kn 128/0/0  q2pr 128/0/0
+  Pramanik         splus 2/0/0  sh 2/0/0  exact 2/0/0  q2kn 2/0/0  q2pr 2/0/0
+  Trigexp2-11      splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-13      splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-13sp    splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-15      splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-17      splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-19      splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-21      splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-23      splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-3       splus 0/0/580288  sh 0/0/580757  exact 0/0/580385  q2kn 0/0/579983  q2pr 0/0/580517
+  Trigexp2-5       splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-7       splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  Trigexp2-9       splus 0/0/0  sh 0/0/0  exact 0/0/0  q2kn 0/0/0  q2pr 0/0/0
+  ponts-geo        splus 128/0/0  sh 128/0/0  exact 128/0/0  q2kn 128/0/0  q2pr 128/0/0

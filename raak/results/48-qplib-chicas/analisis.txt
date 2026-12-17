@@ -1,0 +1,28 @@
+instancias completas: 6 (de 6 con alguna corrida); configuraciones: xn art_exact compo_exact art_q2kn compo_q2kn; referencia: xn
+
+resueltas                       n           xn   art_exact compo_exact    art_q2kn  compo_q2kn
+qplib                           6            0           0           0           0           0
+otros estados: {'xn': {'TIME': 6}, 'art_exact': {'TIME': 6}, 'compo_exact': {'TIME': 6}, 'art_q2kn': {'TIME': 6}, 'compo_q2kn': {'TIME': 6}}
+horas de CPU: xn 0.50 art_exact 0.50 compo_exact 0.50 art_q2kn 0.50 compo_q2kn 0.50
+
+sobre las 0 resueltas por todas (celdas / tiempo, media geometrica, contra xn):
+  art_exact    nan / nan
+  compo_exact  nan / nan
+  art_q2kn     nan / nan
+  compo_q2kn   nan / nan
+
+cada una contra xn, sobre las que resuelven ambas (n; celdas / tiempo; gana / empata / pierde en celdas, 5 %):
+  art_exact       0  nan / nan   0 / 0 / 0   solo art_exact: 0, solo xn: 0
+  compo_exact     0  nan / nan   0 / 0 / 0   solo compo_exact: 0, solo xn: 0
+  art_q2kn        0  nan / nan   0 / 0 / 0   solo art_q2kn: 0, solo xn: 0
+  compo_q2kn      0  nan / nan   0 / 0 / 0   solo compo_q2kn: 0, solo xn: 0
+
+inconsistencias de optimo (mas de 2e-6 relativo o absoluto entre resueltas): 0
+
+instancia                                              xn              art_exact            compo_exact               art_q2kn             compo_q2kn
+QPLIB_1507                                TIME 236 298.5s        TIME 966 299.9s        TIME 202 299.7s        TIME 922 299.6s        TIME 206 298.6s
+QPLIB_1922                                 TIME 90 298.7s        TIME 476 298.7s         TIME 88 300.0s        TIME 784 299.4s        TIME 150 299.4s
+QPLIB_2416                                TIME 552 299.4s       TIME 1104 299.6s        TIME 460 299.4s       TIME 1338 300.0s        TIME 506 299.4s
+QPLIB_2590                                TIME 662 299.4s       TIME 1416 299.9s        TIME 426 299.9s       TIME 1720 300.0s        TIME 468 298.8s
+QPLIB_2894                               TIME 2258 299.9s       TIME 4464 300.0s       TIME 1608 299.7s       TIME 5270 300.0s       TIME 2902 300.0s
+QPLIB_3318                                TIME 982 299.9s       TIME 2068 300.0s        TIME 680 299.8s       TIME 2824 300.0s        TIME 746 300.0s

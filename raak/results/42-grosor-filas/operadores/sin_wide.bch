@@ -1,0 +1,9 @@
+variables
+  x1 in [0,22];
+  x2 in [0,22];
+
+minimize sin(x1);
+
+constraints
+  x1 + x2 <= 1e9;
+end

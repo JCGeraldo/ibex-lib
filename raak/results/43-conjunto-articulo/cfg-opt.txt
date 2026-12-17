@@ -1,0 +1,6 @@
+# etiqueta  ejecutable  aritmetica   (binario del commit e4280b04; splus = IBEX_AF2_SQR=cheb)
+splus /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-splus af2
+sh /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-raak sh
+exact /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-raak exact
+q2kn /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-raak q2kn
+q2pr /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-raak q2pr

@@ -1,0 +1,5 @@
+preparado: 2026-12-16 22:44:04
+repo: 5cba5a32225304dc5478eeda679c4e0323ab4409 (binarios compilados con las fuentes de e4280b04)
+d367b2be86b068e00384dd25f35564f7  bin/ibexopt-raak
+cb9ebb8cdb4ddcc481b3e34c15336048  bin/ibexsolve-raak
+P=8, semilla por omision. e0: medicion de la SDP fuera del solver (un proceso). e1: conjunto del articulo (manifiesto de rilianx/exact-raf), 300 s, splus/sh/exact/q2kn/q2pr. e2: 17 sistemas, 900 s, las mismas variantes

@@ -1,0 +1,9 @@
+variables
+  x1 in [-5,9];
+  x2 in [-5,9];
+
+minimize sqrt(x1^2);
+
+constraints
+  x1 + x2 <= 1e9;
+end

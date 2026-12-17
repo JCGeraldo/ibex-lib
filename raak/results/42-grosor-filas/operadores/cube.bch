@@ -1,0 +1,9 @@
+variables
+  x1 in [-2,3];
+  x2 in [-2,3];
+
+minimize x1^3;
+
+constraints
+  x1 + x2 <= 1e9;
+end

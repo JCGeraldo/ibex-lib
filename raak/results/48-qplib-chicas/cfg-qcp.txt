@@ -1,0 +1,6 @@
+# etiqueta  ejecutable  lr  aritmetica   (binario del commit e4280b04)
+xn /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-raak xn af2
+art_exact /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-raak art exact
+compo_exact /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-raak compo exact
+art_q2kn /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-raak art q2kn
+compo_q2kn /home/jgera/ibex-local/results/noche-20261216/bin/ibexopt-raak compo q2kn

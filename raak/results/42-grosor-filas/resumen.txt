@@ -1,0 +1,81 @@
+instancias con al menos una fila no lineal evaluada por todas: 435 (de 439 en filas.tsv); funciones lineales omitidas: 1637
+
+== grosor / grosor de E, media geometrica por instancia y luego entre instancias
+conjunto      n        S      SH      q2    q2kn    q2pr
+fqf          54    1.000   1.000   1.000   0.858   0.858   | mediana:   1.000   1.000   1.000   0.838   0.838
+synq         78    1.569   1.000   0.587   0.529   0.499   | mediana:   1.514   1.000   0.709   0.626   0.597
+synl         24    1.411   1.000   0.812   0.759   0.751   | mediana:   1.330   1.000   0.787   0.727   0.725
+synt         24    1.258   1.019   1.017   0.986   0.958   | mediana:   1.235   1.022   1.020   1.002   0.967
+ibex         41    1.082   1.007   1.004   0.968   0.950   | mediana:   1.031   1.000   1.000   1.000   1.000
+articulo    214    1.044   1.003   0.236   0.226   0.224   | mediana:   1.000   1.000   1.000   1.000   1.000
+TODAS       435    1.151   1.003   0.442   0.413   0.406   | mediana:   1.012   1.000   1.000   0.996   0.976
+
+== lo mismo por profundidad (todas las instancias)
+   0 bisecciones  n=427  S 1.174 SH 1.005 q2 0.900 q2kn 0.838 q2pr 0.820
+   5 bisecciones  n=430  S 1.161 SH 1.004 q2 0.479 q2kn 0.446 q2pr 0.437
+  10 bisecciones  n=434  S 1.156 SH 1.005 q2 0.428 q2kn 0.399 q2pr 0.392
+  20 bisecciones  n=435  S 1.132 SH 1.001 q2 0.394 q2kn 0.370 q2pr 0.365
+
+== instancias segun q2kn / E y q2pr / E (media geometrica de sus filas)
+  q2kn  fqf       n= 54  mas angosta que E (<0,95):  36   igual:  18   mas gruesa (>1,05):   0
+  q2kn  synq      n= 78  mas angosta que E (<0,95):  78   igual:   0   mas gruesa (>1,05):   0
+  q2kn  synl      n= 24  mas angosta que E (<0,95):  21   igual:   2   mas gruesa (>1,05):   1
+  q2kn  synt      n= 24  mas angosta que E (<0,95):   6   igual:  16   mas gruesa (>1,05):   2
+  q2kn  ibex      n= 41  mas angosta que E (<0,95):  10   igual:  23   mas gruesa (>1,05):   8
+  q2kn  articulo  n=214  mas angosta que E (<0,95):  45   igual: 156   mas gruesa (>1,05):  13
+  q2pr  fqf       n= 54  mas angosta que E (<0,95):  36   igual:  18   mas gruesa (>1,05):   0
+  q2pr  synq      n= 78  mas angosta que E (<0,95):  78   igual:   0   mas gruesa (>1,05):   0
+  q2pr  synl      n= 24  mas angosta que E (<0,95):  21   igual:   3   mas gruesa (>1,05):   0
+  q2pr  synt      n= 24  mas angosta que E (<0,95):   9   igual:  15   mas gruesa (>1,05):   0
+  q2pr  ibex      n= 41  mas angosta que E (<0,95):  10   igual:  27   mas gruesa (>1,05):   4
+  q2pr  articulo  n=214  mas angosta que E (<0,95):  48   igual: 159   mas gruesa (>1,05):   7
+
+== reales (ibex y articulo) donde q2kn queda mas gruesa que E en mas de 5 %: q2kn/E, q2pr/E, SH/E
+  modele_opti            coconutbenchmark-library2   2.968   2.843   1.001
+  schaffer               easy        1.934   1.869   1.000
+  griewank               easy        1.515   1.515   1.000
+  hs107                  coconutbenchmark-library2   1.364   1.364   1.000
+  orthrege               coconutbenchmark-library2   1.319   1.319   1.000
+  schwefel5              medium      1.234   1.207   1.000
+  3pk-borne              coconutbenchmark-library2   1.224   1.000   1.000
+  schwefel5-abs          medium      1.185   1.157   1.000
+  chembis                hard        1.179   1.000   1.000
+  odfits                 coconutbenchmark-library2   1.178   1.000   1.000
+  ex14_1_8               easy        1.161   0.993   1.000
+  like-1                 medium      1.125   1.105   1.064
+  like                   medium      1.125   1.105   1.064
+  ex7_3_2                easy        1.104   1.104   1.104
+  ex8_4_5bis             others      1.069   0.924   1.017
+  ex14_2_2               easy        1.069   1.000   1.000
+  rastrigin              easy        1.067   1.067   1.000
+  ex6_1_3bis             medium      1.067   1.009   1.015
+  hhfair1                blowup      1.064   1.009   1.009
+  ex7_3_4bis             medium      1.062   1.047   1.031
+  hs111                  coconutbenchmark-library2   1.052   1.003   1.003
+
+== reales donde q2kn queda mas angosta que E en mas de 20 %
+  ex8_1_6bis             easy        0.000   0.000   1.000
+  exp40                  easy        0.000   0.000   1.000
+  hs070                  coconutbenchmark-library2   0.000   0.000   0.840
+  cresc4                 coconutbenchmark-library2   0.003   0.002   1.013
+  ex8_1_6                easy        0.047   0.047   1.000
+  pentagon               coconutbenchmark-library2   0.148   0.148   1.000
+  ex6_2_8                medium      0.565   0.565   1.000
+  ex6_2_6                medium      0.565   0.565   1.000
+  ex2_1_9bis             blowup      0.576   0.576   1.000
+  hs114                  coconutbenchmark-library2   0.653   0.641   1.000
+  dualc1                 others      0.675   0.675   1.000
+  dualc1__coconut        coconutbenchmark-library2   0.675   0.675   1.000
+  meanvar                medium      0.679   0.679   1.000
+  srcpm                  medium      0.681   0.681   1.000
+  dualc5                 coconutbenchmark-library2   0.705   0.705   1.000
+  dualc8                 coconutbenchmark-library2   0.721   0.721   1.000
+  ex8_5_6-1              easy        0.724   0.723   1.000
+  ex6_2_11               medium      0.725   0.723   1.000
+  dualc2                 coconutbenchmark-library2   0.732   0.732   1.000
+  ex7_2_1                easy        0.734   0.734   1.002
+  ex8_5_6                medium      0.735   0.730   1.000
+  avgasa                 coconutbenchmark-library2   0.777   0.777   1.000
+  ex8_5_5-1              easy        0.788   0.779   1.000
+  ex8_5_5                easy        0.788   0.779   1.000
+  ex8_1_1                easy        0.796   0.796   1.002

@@ -1,0 +1,27 @@
+instancias completas: 221 (de 221 con alguna corrida); configuraciones: xn compo_af2 compo_exact compo_q2kn art_q2kn; referencia: xn
+
+resueltas                       n           xn   compo_af2 compo_exact  compo_q2kn    art_q2kn
+fqf                            54           32          34          34          37          39
+hard                            7            2           3           3           5           5
+medium                         31           28          28          28          28          28
+reales                          3            0           0           0           0           0
+sinteticas                     78           42          43          54          78          78
+sinteticas-fun                 24           17          19          20          20          21
+sinteticas-log                 24           20          20          23          24          24
+TODAS                         221          141         147         162         192         195
+otros estados: {'xn': {'TIME': 78, 'ERROR': 2}, 'compo_af2': {'TIME': 72, 'ERROR': 2}, 'compo_exact': {'TIME': 57, 'ERROR': 2}, 'compo_q2kn': {'TIME': 26, 'SIN_PRECISION': 1, 'ERROR': 2}, 'art_q2kn': {'TIME': 24, 'ERROR': 2}}
+horas de CPU: xn 2.84 compo_af2 2.70 compo_exact 2.34 compo_q2kn 1.21 art_q2kn 1.08
+
+sobre las 141 resueltas por todas (celdas / tiempo, media geometrica, contra xn):
+  compo_af2    0.602 / 0.716
+  compo_exact  0.380 / 0.470
+  compo_q2kn   0.191 / 0.241
+  art_q2kn     0.199 / 0.185
+
+cada una contra xn, sobre las que resuelven ambas (n; celdas / tiempo; gana / empata / pierde en celdas, 5 %):
+  compo_af2     141  0.602 / 0.716   96 / 34 / 11   solo compo_af2: 6, solo xn: 0
+  compo_exact   141  0.380 / 0.470   104 / 30 / 7   solo compo_exact: 21, solo xn: 0
+  compo_q2kn    141  0.191 / 0.241   109 / 28 / 4   solo compo_q2kn: 51, solo xn: 0
+  art_q2kn      141  0.199 / 0.185   106 / 13 / 22   solo art_q2kn: 54, solo xn: 0
+
+inconsistencias de optimo (mas de 2e-6 relativo o absoluto entre resueltas): 0

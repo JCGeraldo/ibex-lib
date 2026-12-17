@@ -1,0 +1,9 @@
+variables
+  x1 in [-10.0, 10.0];
+  x2 in [-10.0, 10.0];
+
+minimize 0.26*((x1*x1) + (x2*x2)) + 0.48*x1*x2;
+
+constraints
+  x1 <= 11.0;
+end

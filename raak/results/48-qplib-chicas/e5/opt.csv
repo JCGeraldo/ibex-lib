@@ -1,0 +1,31 @@
+instancia,conjunto,config,estado,celdas,f_lb,f_ub,cpu_s,quad2
+QPLIB_1507,qplib,xn,TIME,236,-21.1570480574,-1.71992825317,298.457256001,
+QPLIB_1507,qplib,art_exact,TIME,966,-18.0820815633,-2.43322019583,299.867251001,
+QPLIB_1507,qplib,compo_exact,TIME,202,-19.9435983391,-2.33669512205,299.727693001,
+QPLIB_1507,qplib,art_q2kn,TIME,922,-14.9749178383,-3.02372353936,299.588107001,final=q2kn evaluaciones=55738 fallidas=0 restricciones_no_soportadas=0 filas=26884
+QPLIB_1507,qplib,compo_q2kn,TIME,206,-17.4093630523,-2.73661494948,298.649893001,final=q2kn evaluaciones=12046 fallidas=0 restricciones_no_soportadas=0 filas=6009
+QPLIB_1922,qplib,xn,TIME,90,-70.1332608695,-22.7716046325,298.748808001,
+QPLIB_1922,qplib,art_exact,TIME,476,-63.8314989131,-26.5013596133,298.661174001,
+QPLIB_1922,qplib,compo_exact,TIME,88,-70.2897637457,-26.7079636869,299.993970001,
+QPLIB_1922,qplib,art_q2kn,TIME,784,-63.8314989131,-27.6961346325,299.433812001,final=q2kn evaluaciones=68909 fallidas=0 restricciones_no_soportadas=0 filas=46169
+QPLIB_1922,qplib,compo_q2kn,TIME,150,-63.8663464235,-24.2697274309,299.424328001,final=q2kn evaluaciones=13474 fallidas=0 restricciones_no_soportadas=0 filas=10045
+QPLIB_2416,qplib,xn,TIME,552,4.40000000001,inf,299.372849001,
+QPLIB_2416,qplib,art_exact,TIME,1104,4.999999975,inf,299.581564001,
+QPLIB_2416,qplib,compo_exact,TIME,460,4.999999975,inf,299.402360001,
+QPLIB_2416,qplib,art_q2kn,TIME,1338,4.999999975,inf,299.971942001,final=q2kn evaluaciones=1004274 fallidas=0 restricciones_no_soportadas=0 filas=753321
+QPLIB_2416,qplib,compo_q2kn,TIME,506,4.999999975,inf,299.435839001,final=q2kn evaluaciones=407049 fallidas=0 restricciones_no_soportadas=0 filas=298762
+QPLIB_2590,qplib,xn,TIME,662,4.40000000001,inf,299.398617001,
+QPLIB_2590,qplib,art_exact,TIME,1416,4.999999975,inf,299.939154001,
+QPLIB_2590,qplib,compo_exact,TIME,426,4.999999975,inf,299.895730001,
+QPLIB_2590,qplib,art_q2kn,TIME,1720,4.999999975,inf,299.982301001,final=q2kn evaluaciones=1270737 fallidas=0 restricciones_no_soportadas=0 filas=1158047
+QPLIB_2590,qplib,compo_q2kn,TIME,468,4.999999975,inf,298.817213001,final=q2kn evaluaciones=312013 fallidas=0 restricciones_no_soportadas=0 filas=286158
+QPLIB_2894,qplib,xn,TIME,2258,3.82616659257,inf,299.922149001,
+QPLIB_2894,qplib,art_exact,TIME,4464,3.84110638171,inf,299.989404001,
+QPLIB_2894,qplib,compo_exact,TIME,1608,3.84110637659,inf,299.736217001,
+QPLIB_2894,qplib,art_q2kn,TIME,5270,3.84110638406,inf,299.972850001,final=q2kn evaluaciones=1853697 fallidas=0 restricciones_no_soportadas=0 filas=1480479
+QPLIB_2894,qplib,compo_q2kn,TIME,2902,3.84110637659,inf,299.953849001,final=q2kn evaluaciones=1042372 fallidas=0 restricciones_no_soportadas=0 filas=840819
+QPLIB_3318,qplib,xn,TIME,982,4.40000000001,inf,299.927615001,
+QPLIB_3318,qplib,art_exact,TIME,2068,4.999999975,inf,299.976088001,
+QPLIB_3318,qplib,compo_exact,TIME,680,4.999999975,inf,299.837730001,
+QPLIB_3318,qplib,art_q2kn,TIME,2824,4.999999975,inf,299.966639001,final=q2kn evaluaciones=2033821 fallidas=0 restricciones_no_soportadas=0 filas=1834615
+QPLIB_3318,qplib,compo_q2kn,TIME,746,4.999999975,inf,299.992400001,final=q2kn evaluaciones=544753 fallidas=0 restricciones_no_soportadas=0 filas=495486
