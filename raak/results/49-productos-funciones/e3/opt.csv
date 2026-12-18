@@ -1,0 +1,93 @@
+instancia,conjunto,config,estado,celdas,f_lb,f_ub,cpu_s,quad2
+chakra,coconut,exact,TIME,9358,-189.088187434,inf,179.992670001,
+chakra,coconut,q2pr,TIME,11070,-188.933382691,inf,179.986151001,final=q2pr evaluaciones=1181920 fallidas=0 restricciones_no_soportadas=0 filas=1196160
+chakra,coconut,q2pr_linflat,TIME,11108,-188.933382691,inf,179.996598001,final=q2pr evaluaciones=1185738 fallidas=0 restricciones_no_soportadas=0 filas=1200024
+chakra,coconut,q2pr_todo,TIME,11660,-189.003149752,inf,179.978439001,final=q2pr evaluaciones=1252470 fallidas=0 restricciones_no_soportadas=0 filas=1267560
+chenery-1,coconut,exact,TIME,17332,-1413.97204708,inf,179.999659001,
+chenery-1,coconut,q2pr,TIME,22924,-1413.97204708,inf,179.995282001,final=q2pr evaluaciones=2386370 fallidas=0 restricciones_no_soportadas=0 filas=2376956
+chenery-1,coconut,q2pr_linflat,TIME,20458,-1413.97148974,inf,179.987625001,final=q2pr evaluaciones=2200240 fallidas=0 restricciones_no_soportadas=0 filas=2188144
+chenery-1,coconut,q2pr_todo,TIME,21714,-1414.3076962,inf,179.990144001,final=q2pr evaluaciones=2260440 fallidas=0 restricciones_no_soportadas=0 filas=2251791
+ex6_2_13,coconut,exact,TIME,221180,-0.217559899512,-0.216209472311,179.999269001,
+ex6_2_13,coconut,q2pr,TIME,164762,-0.217143389737,-0.216209472311,179.999167001,final=q2pr evaluaciones=2220070 fallidas=0 restricciones_no_soportadas=0 filas=2527664
+ex6_2_13,coconut,q2pr_linflat,TIME,163232,-0.21716024473,-0.216209472311,179.998807001,final=q2pr evaluaciones=2198942 fallidas=0 restricciones_no_soportadas=0 filas=2503568
+ex6_2_13,coconut,q2pr_todo,TIME,162798,-0.217162611552,-0.216209472311,179.998027001,final=q2pr evaluaciones=2192885 fallidas=0 restricciones_no_soportadas=0 filas=2496648
+ex6_2_5,coconut,exact,TIME,166492,-6664.63914674,-70.6008189692,179.998635001,
+ex6_2_5,coconut,q2pr,TIME,134306,-7101.975237,-70.6008189692,179.999103001,final=q2pr evaluaciones=1292767 fallidas=0 restricciones_no_soportadas=0 filas=1474312
+ex6_2_5,coconut,q2pr_linflat,TIME,135524,-7085.09144441,-70.6008189692,179.998962001,final=q2pr evaluaciones=1304665 fallidas=0 restricciones_no_soportadas=0 filas=1487904
+ex6_2_5,coconut,q2pr_todo,TIME,134760,-7096.5816407,-70.6008189692,179.998524001,final=q2pr evaluaciones=1297412 fallidas=0 restricciones_no_soportadas=0 filas=1479624
+ex8_4_6bis,coconut,exact,TIME,183346,-0,0.768825357243,179.999164001,
+ex8_4_6bis,coconut,q2pr,TIME,181762,-0,0.775217573685,179.999700001,final=q2pr evaluaciones=2894970 fallidas=157933 restricciones_no_soportadas=0 filas=1189492
+ex8_4_6bis,coconut,q2pr_linflat,TIME,161920,-0,0.801596448885,179.998667001,final=q2pr evaluaciones=2466767 fallidas=139401 restricciones_no_soportadas=0 filas=1282745
+ex8_4_6bis,coconut,q2pr_todo,TIME,160966,-0,0.801596448885,179.999772001,final=q2pr evaluaciones=2451094 fallidas=138670 restricciones_no_soportadas=0 filas=1274742
+hs070,coconut,exact,TIME,65990,-0,0.177352176769,179.994845001,
+hs070,coconut,q2pr,TIME,8426,-0,0.180147635814,179.975016001,final=q2pr evaluaciones=11466 fallidas=1880 restricciones_no_soportadas=0 filas=7596
+hs070,coconut,q2pr_linflat,TIME,23882,-0,0.219519096517,179.996749001,final=q2pr evaluaciones=38405 fallidas=12394 restricciones_no_soportadas=0 filas=13466
+hs070,coconut,q2pr_todo,TIME,23882,-0,0.219519096517,179.986750001,final=q2pr evaluaciones=38405 fallidas=12394 restricciones_no_soportadas=0 filas=13466
+hs090,coconut,exact,TIME,860,0,2.51045456425,179.750203001,
+hs090,coconut,q2pr,TIME,114,0,inf,179.955238001,final=q2pr evaluaciones=230 fallidas=0 restricciones_no_soportadas=0 filas=345
+hs090,coconut,q2pr_linflat,TIME,150,0,inf,179.852809001,final=q2pr evaluaciones=302 fallidas=0 restricciones_no_soportadas=0 filas=453
+hs090,coconut,q2pr_todo,TIME,148,0,inf,179.815477001,final=q2pr evaluaciones=298 fallidas=0 restricciones_no_soportadas=0 filas=447
+hs101,coconut,exact,TIME,90030,841.24458259,1835.28123088,179.999431001,
+hs101,coconut,q2pr,TIME,75928,784.195960713,1835.76265402,179.999939001,final=q2pr evaluaciones=706618 fallidas=0 restricciones_no_soportadas=0 filas=552729
+hs101,coconut,q2pr_linflat,TIME,92996,852.73376836,1834.94776991,179.998988001,final=q2pr evaluaciones=898092 fallidas=0 restricciones_no_soportadas=0 filas=696868
+hs101,coconut,q2pr_todo,TIME,92128,849.879688731,1834.94776991,179.994456001,final=q2pr evaluaciones=888156 fallidas=0 restricciones_no_soportadas=0 filas=689275
+hs102,coconut,exact,TIME,124836,632.163048268,916.462809706,179.999838001,
+hs102,coconut,q2pr,TIME,100232,593.593268934,917.282045537,179.997114001,final=q2pr evaluaciones=1072001 fallidas=0 restricciones_no_soportadas=0 filas=776575
+hs102,coconut,q2pr_linflat,TIME,95448,586.231596359,918.488556986,179.997068001,final=q2pr evaluaciones=1010000 fallidas=0 restricciones_no_soportadas=0 filas=731976
+hs102,coconut,q2pr_todo,TIME,97286,591.066610546,918.488556986,179.999848001,final=q2pr evaluaciones=1032530 fallidas=0 restricciones_no_soportadas=0 filas=747922
+hs107,coconut,exact,TIME,64690,0,inf,179.997824001,
+hs107,coconut,q2pr,TIME,59798,0,inf,179.993155001,final=q2pr evaluaciones=996288 fallidas=0 restricciones_no_soportadas=0 filas=1072920
+hs107,coconut,q2pr_linflat,TIME,60760,0,inf,179.996519001,final=q2pr evaluaciones=1012351 fallidas=0 restricciones_no_soportadas=0 filas=1090220
+hs107,coconut,q2pr_todo,TIME,63924,0,inf,179.995820001,final=q2pr evaluaciones=1065464 fallidas=0 restricciones_no_soportadas=0 filas=1147416
+hs111,coconut,exact,TIME,121652,-330.134976329,-47.4788738846,179.998600001,
+hs111,coconut,q2pr,TIME,72764,-335.658323157,-47.5536146041,179.995874001,final=q2pr evaluaciones=738682 fallidas=0 restricciones_no_soportadas=0 filas=844183
+hs111,coconut,q2pr_linflat,TIME,87690,-307.964946588,-47.5376404381,179.996036001,final=q2pr evaluaciones=865144 fallidas=0 restricciones_no_soportadas=0 filas=988736
+hs111,coconut,q2pr_todo,TIME,89364,-307.964946588,-47.5658816587,179.999986001,final=q2pr evaluaciones=883876 fallidas=0 restricciones_no_soportadas=0 filas=1010144
+launch__coconut,coconut,exact,INFEASIBLE,0,,,2.00000000001e-06,
+launch__coconut,coconut,q2pr,INFEASIBLE,0,,,1.00000000001e-06,final=q2pr evaluaciones=0 fallidas=0 restricciones_no_soportadas=0 filas=0
+launch__coconut,coconut,q2pr_linflat,INFEASIBLE,0,,,1.00000000001e-06,final=q2pr evaluaciones=0 fallidas=0 restricciones_no_soportadas=0 filas=0
+launch__coconut,coconut,q2pr_todo,INFEASIBLE,0,,,2.00000000001e-06,final=q2pr evaluaciones=0 fallidas=0 restricciones_no_soportadas=0 filas=0
+like-1,medium,exact,ERROR,320,-inf,2193.1931866,0.467576000001,
+like-1,medium,q2pr,ERROR,320,-inf,2193.1931866,0.512582000001,final=q2pr evaluaciones=5 fallidas=0 restricciones_no_soportadas=0 filas=5
+like-1,medium,q2pr_linflat,ERROR,320,-inf,2193.1931866,0.484702000001,final=q2pr evaluaciones=5 fallidas=0 restricciones_no_soportadas=0 filas=5
+like-1,medium,q2pr_todo,ERROR,320,-inf,2193.1931866,0.470954000001,final=q2pr evaluaciones=5 fallidas=0 restricciones_no_soportadas=0 filas=5
+like,medium,exact,ERROR,418,-inf,inf,0.419464000001,
+like,medium,q2pr,ERROR,418,-inf,inf,1.60780400001,final=q2pr evaluaciones=455 fallidas=0 restricciones_no_soportadas=0 filas=546
+like,medium,q2pr_linflat,ERROR,418,-inf,inf,1.44355100001,final=q2pr evaluaciones=455 fallidas=0 restricciones_no_soportadas=0 filas=546
+like,medium,q2pr_todo,ERROR,418,-inf,inf,1.47182300001,final=q2pr evaluaciones=460 fallidas=0 restricciones_no_soportadas=0 filas=552
+modele_opti,coconut,exact,ERROR,404,-inf,-1.32005375388,0.166933000001,
+modele_opti,coconut,q2pr,ERROR,498,-inf,-3.68861573527,0.468283000001,final=q2pr evaluaciones=1303 fallidas=0 restricciones_no_soportadas=0 filas=1403
+modele_opti,coconut,q2pr_linflat,ERROR,382,-inf,-3.73002823643,0.286025000001,final=q2pr evaluaciones=896 fallidas=0 restricciones_no_soportadas=0 filas=1017
+modele_opti,coconut,q2pr_todo,ERROR,362,-inf,-1.39315072915,0.155448000001,final=q2pr evaluaciones=483 fallidas=0 restricciones_no_soportadas=0 filas=548
+orthrege,coconut,exact,TIME,25102,-14156083100.6,inf,179.994878001,
+orthrege,coconut,q2pr,TIME,27268,-14156038489.4,inf,179.993272001,final=q2pr evaluaciones=1128197 fallidas=0 restricciones_no_soportadas=0 filas=1155714
+orthrege,coconut,q2pr_linflat,TIME,27250,-14156038489.4,inf,179.994920001,final=q2pr evaluaciones=1127459 fallidas=0 restricciones_no_soportadas=0 filas=1154958
+orthrege,coconut,q2pr_todo,TIME,27356,-14156038489.4,inf,179.993332001,final=q2pr evaluaciones=1131805 fallidas=0 restricciones_no_soportadas=0 filas=1159410
+polak6,coconut,exact,TIME,176234,-100000000,56035.6187931,179.998865001,
+polak6,coconut,q2pr,TIME,213600,-100000000,56050.2556464,179.999917001,final=q2pr evaluaciones=991915 fallidas=0 restricciones_no_soportadas=0 filas=1189020
+polak6,coconut,q2pr_linflat,TIME,221806,-100000000,56050.2556464,179.999430001,final=q2pr evaluaciones=1029720 fallidas=0 restricciones_no_soportadas=0 filas=1234386
+polak6,coconut,q2pr_todo,TIME,251914,-100000000,77133.8607983,179.998920001,final=q2pr evaluaciones=1164055 fallidas=0 restricciones_no_soportadas=0 filas=1395926
+pollut,coconut,exact,TIME,34638,-5402993.47814,-5353167.09063,179.992039001,
+pollut,coconut,q2pr,TIME,34222,-5402993.47814,-5353167.09063,179.986503001,final=q2pr evaluaciones=719070 fallidas=0 restricciones_no_soportadas=0 filas=639297
+pollut,coconut,q2pr_linflat,TIME,35314,-5402993.47814,-5353167.09063,179.992422001,final=q2pr evaluaciones=739266 fallidas=0 restricciones_no_soportadas=0 filas=657622
+pollut,coconut,q2pr_todo,TIME,35202,-5402993.47814,-5353167.09063,179.986619001,final=q2pr evaluaciones=736879 fallidas=0 restricciones_no_soportadas=0 filas=655494
+s365mod,reales,exact,TIME,264808,0.25,inf,179.999763001,
+s365mod,reales,q2pr,TIME,268690,0.25,inf,179.997964001,final=q2pr evaluaciones=1208832 fallidas=0 restricciones_no_soportadas=0 filas=1214827
+s365mod,reales,q2pr_linflat,TIME,272498,0.25,inf,179.998660001,final=q2pr evaluaciones=1225632 fallidas=0 restricciones_no_soportadas=0 filas=1231627
+s365mod,reales,q2pr_todo,TIME,269498,0.25,inf,179.999042001,final=q2pr evaluaciones=1211760 fallidas=0 restricciones_no_soportadas=0 filas=1217755
+water-abs,coconut,exact,TIME,15226,210.113092115,2311.41691424,179.987785001,
+water-abs,coconut,q2pr,TIME,17464,210.389790991,inf,179.977825001,final=q2pr evaluaciones=1045347 fallidas=0 restricciones_no_soportadas=0 filas=1065844
+water-abs,coconut,q2pr_linflat,TIME,16810,214.448543511,2226.75291512,179.955521001,final=q2pr evaluaciones=996438 fallidas=0 restricciones_no_soportadas=0 filas=1015976
+water-abs,coconut,q2pr_todo,TIME,17296,212.007383447,inf,179.991610001,final=q2pr evaluaciones=1035045 fallidas=0 restricciones_no_soportadas=0 filas=1055340
+water,coconut,exact,TIME,12072,618.542174972,inf,179.971021001,
+water,coconut,q2pr,TIME,13094,622.645251534,inf,179.978689001,final=q2pr evaluaciones=521679 fallidas=0 restricciones_no_soportadas=0 filas=531908
+water,coconut,q2pr_linflat,TIME,12658,621.630123639,inf,179.983675001,final=q2pr evaluaciones=508878 fallidas=0 restricciones_no_soportadas=0 filas=518856
+water,coconut,q2pr_todo,TIME,12880,621.982192744,inf,179.963330001,final=q2pr evaluaciones=519741 fallidas=0 restricciones_no_soportadas=0 filas=529932
+water1-abs,coconut,exact,TIME,11688,155.78040381,256295.757061,179.958672001,
+water1-abs,coconut,q2pr,TIME,12456,149.711993486,43954.497898,179.938621001,final=q2pr evaluaciones=622301 fallidas=0 restricciones_no_soportadas=0 filas=634059
+water1-abs,coconut,q2pr_linflat,TIME,12786,148.539540268,65609.1618691,179.994616001,final=q2pr evaluaciones=697323 fallidas=0 restricciones_no_soportadas=0 filas=710887
+water1-abs,coconut,q2pr_todo,TIME,14300,145.026424927,210156.358313,179.989590001,final=q2pr evaluaciones=809472 fallidas=0 restricciones_no_soportadas=0 filas=825150
+water1,coconut,exact,TIME,15336,627.527288995,inf,179.993287001,
+water1,coconut,q2pr,TIME,13964,626.734934548,inf,179.985642001,final=q2pr evaluaciones=565386 fallidas=0 restricciones_no_soportadas=0 filas=576472
+water1,coconut,q2pr_linflat,TIME,15794,629.338643989,inf,179.991596001,final=q2pr evaluaciones=653616 fallidas=0 restricciones_no_soportadas=0 filas=666432
+water1,coconut,q2pr_todo,TIME,15714,629.208201168,inf,179.999490001,final=q2pr evaluaciones=650454 fallidas=0 restricciones_no_soportadas=0 filas=663208

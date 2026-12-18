@@ -1,0 +1,9 @@
+variables
+  x1 in [-500,500];
+  x2 in [-500,500];
+
+minimize x2*sin(sqrt(sqrt(x1^2)));
+
+constraints
+  x1 <= 1e9;
+end

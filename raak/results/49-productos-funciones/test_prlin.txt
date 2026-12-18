@@ -1,0 +1,7 @@
+## Q2_PR_LIN=1
+20000 matrices: 0 fallas de contencion, 0 peores que sin el cierre conjunto, 11957 mejores (ganancia media 0.060 del ancho), 8043 iguales
+holgura frente al rango muestreado con un solo producto y sin residuo extra (5077 casos): media 0.0327, maxima 0.9283 del ancho
+
+## sin variables (control)
+20000 matrices: 0 fallas de contencion, 0 peores que sin el cierre conjunto, 0 mejores (ganancia media 0.000 del ancho), 20000 iguales
+holgura frente al rango muestreado con un solo producto y sin residuo extra (5077 casos): media 0.0712, maxima 0.9283 del ancho

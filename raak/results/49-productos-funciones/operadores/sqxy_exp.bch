@@ -1,0 +1,9 @@
+variables
+  x1 in [0.5,2];
+  x2 in [0.5,2];
+
+minimize (x1*x2)*exp(x1);
+
+constraints
+  x1 <= 1e9;
+end

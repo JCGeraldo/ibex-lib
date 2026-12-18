@@ -1,0 +1,90 @@
+filas (no lineales, evaluadas por todas las aritmeticas): 33581 en 435 instancias
+== prlin (filas que cambian: 1744)
+ q2kn: mas angostas 0 (en 0 instancias), mas gruesas 0 (en 0 instancias; mayor aumento 1)
+   media geometrica del cociente por instancia: entre las 0 que cambian nan; entre todas 1.0000
+   mayores mejoras: 
+   frente a E (angosta / igual / gruesa): (196, 215, 24) -> (196, 215, 24)
+   profundidad  0:  2090 filas, cambian    0 (0.0 %), cociente entre las que cambian nan
+   profundidad  5: 10459 filas, cambian    0 (0.0 %), cociente entre las que cambian nan
+   profundidad 10: 10503 filas, cambian    0 (0.0 %), cociente entre las que cambian nan
+   profundidad 20: 10529 filas, cambian    0 (0.0 %), cociente entre las que cambian nan
+ q2pr: mas angostas 1690 (en 57 instancias), mas gruesas 0 (en 0 instancias; mayor aumento 1)
+   media geometrica del cociente por instancia: entre las 57 que cambian 0.9926; entre todas 0.9990
+   mayores mejoras: ex7_3_2 0.905, pollut 0.977, synt_n03_d90_s2 0.979, synt_n05_d90_s3 0.984, synt_n05_d90_s1 0.985, synt_n08_d50_s3 0.986, modele_opti 0.986, ex7_3_5bis 0.987, synt_n08_d90_s2 0.987, synt_n05_d50_s2 0.987, synt_n08_d50_s2 0.988, synt_n08_d90_s1 0.988
+   frente a E (angosta / igual / gruesa): (202, 222, 11) -> (204, 221, 10)
+   profundidad  0:  2090 filas, cambian  113 (5.4 %), cociente entre las que cambian 0.983
+   profundidad  5: 10459 filas, cambian  593 (5.7 %), cociente entre las que cambian 0.985
+   profundidad 10: 10503 filas, cambian  509 (4.8 %), cociente entre las que cambian 0.987
+   profundidad 20: 10529 filas, cambian  475 (4.5 %), cociente entre las que cambian 0.992
+== flat (filas que cambian: 3158)
+ q2kn: mas angostas 2945 (en 75 instancias), mas gruesas 16 (en 9 instancias; mayor aumento 1.186)
+   media geometrica del cociente por instancia: entre las 75 que cambian 0.8089; entre todas 0.9641
+   mayores mejoras: modele_opti 0.338, chem 0.442, water 0.455, water1 0.455, chem-1 0.471, schaffer 0.514, water-abs 0.522, water1-abs 0.522, griewank 0.544, pentagon 0.549, hs101 0.629, hs103 0.632
+   frente a E (angosta / igual / gruesa): (196, 215, 24) -> (227, 197, 11)
+   profundidad  0:  2090 filas, cambian  243 (11.6 %), cociente entre las que cambian 0.604
+   profundidad  5: 10459 filas, cambian 1078 (10.3 %), cociente entre las que cambian 0.588
+   profundidad 10: 10503 filas, cambian  913 (8.7 %), cociente entre las que cambian 0.568
+   profundidad 20: 10529 filas, cambian  727 (6.9 %), cociente entre las que cambian 0.556
+ q2pr: mas angostas 2946 (en 75 instancias), mas gruesas 15 (en 8 instancias; mayor aumento 1.068)
+   media geometrica del cociente por instancia: entre las 75 que cambian 0.8111; entre todas 0.9646
+   mayores mejoras: modele_opti 0.352, chem 0.452, water 0.454, water1 0.454, chem-1 0.482, water-abs 0.522, water1-abs 0.522, schaffer 0.532, griewank 0.544, pentagon 0.549, hs101 0.629, hs103 0.632
+   frente a E (angosta / igual / gruesa): (202, 222, 11) -> (233, 201, 1)
+   profundidad  0:  2090 filas, cambian  243 (11.6 %), cociente entre las que cambian 0.605
+   profundidad  5: 10459 filas, cambian 1078 (10.3 %), cociente entre las que cambian 0.590
+   profundidad 10: 10503 filas, cambian  913 (8.7 %), cociente entre las que cambian 0.568
+   profundidad 20: 10529 filas, cambian  727 (6.9 %), cociente entre las que cambian 0.557
+== prlin_flat (filas que cambian: 4134)
+ q2kn: mas angostas 2945 (en 75 instancias), mas gruesas 16 (en 9 instancias; mayor aumento 1.186)
+   media geometrica del cociente por instancia: entre las 75 que cambian 0.8089; entre todas 0.9641
+   mayores mejoras: modele_opti 0.338, chem 0.442, water 0.455, water1 0.455, chem-1 0.471, schaffer 0.514, water-abs 0.522, water1-abs 0.522, griewank 0.544, pentagon 0.549, hs101 0.629, hs103 0.632
+   frente a E (angosta / igual / gruesa): (196, 215, 24) -> (227, 197, 11)
+   profundidad  0:  2090 filas, cambian  243 (11.6 %), cociente entre las que cambian 0.604
+   profundidad  5: 10459 filas, cambian 1078 (10.3 %), cociente entre las que cambian 0.588
+   profundidad 10: 10503 filas, cambian  913 (8.7 %), cociente entre las que cambian 0.568
+   profundidad 20: 10529 filas, cambian  727 (6.9 %), cociente entre las que cambian 0.556
+ q2pr: mas angostas 3890 (en 96 instancias), mas gruesas 9 (en 5 instancias; mayor aumento 1.068)
+   media geometrica del cociente por instancia: entre las 96 que cambian 0.8442; entre todas 0.9633
+   mayores mejoras: modele_opti 0.352, water 0.451, water1 0.451, chem 0.452, chem-1 0.482, water-abs 0.522, water1-abs 0.522, schaffer 0.532, griewank 0.544, pentagon 0.549, hs101 0.613, hs103 0.615
+   frente a E (angosta / igual / gruesa): (202, 222, 11) -> (237, 198, 0)
+   profundidad  0:  2090 filas, cambian  287 (13.7 %), cociente entre las que cambian 0.644
+   profundidad  5: 10459 filas, cambian 1332 (12.7 %), cociente entre las que cambian 0.643
+   profundidad 10: 10503 filas, cambian 1226 (11.7 %), cociente entre las que cambian 0.650
+   profundidad 20: 10529 filas, cambian 1054 (10.0 %), cociente entre las que cambian 0.664
+== prlin_flat_sym2 (filas que cambian: 5084)
+ q2kn: mas angostas 2965 (en 79 instancias), mas gruesas 848 (en 85 instancias; mayor aumento 1.585)
+   media geometrica del cociente por instancia: entre las 142 que cambian 0.9455; entre todas 0.9819
+   mayores mejoras: modele_opti 0.338, chem 0.442, water 0.455, water1 0.455, chem-1 0.471, schaffer 0.514, water-abs 0.522, water1-abs 0.522, griewank 0.544, pentagon 0.549, hs101 0.629, hs103 0.632
+   mayores perdidas: fqf_n20_d100_pos_s1 1.457, fqf_n20_d100_pos_s2 1.451, fqf_n20_d100_pos_s3 1.450, fqf_n20_d030_pos_s2 1.338, fqf_n10_d100_pos_s2 1.321, fqf_n10_d100_pos_s3 1.319, fqf_n20_d100_mixta_s3 1.283, fqf_n20_d010_pos_s2 1.274
+   frente a E (angosta / igual / gruesa): (196, 215, 24) -> (201, 222, 12)
+   profundidad  0:  2090 filas, cambian  310 (14.8 %), cociente entre las que cambian 0.703
+   profundidad  5: 10459 filas, cambian 1403 (13.4 %), cociente entre las que cambian 0.696
+   profundidad 10: 10503 filas, cambian 1171 (11.1 %), cociente entre las que cambian 0.669
+   profundidad 20: 10529 filas, cambian  929 (8.8 %), cociente entre las que cambian 0.656
+ q2pr: mas angostas 3898 (en 101 instancias), mas gruesas 842 (en 83 instancias; mayor aumento 1.585)
+   media geometrica del cociente por instancia: entre las 162 que cambian 0.9503; entre todas 0.9812
+   mayores mejoras: modele_opti 0.352, water 0.451, water1 0.451, chem 0.452, chem-1 0.482, water-abs 0.522, water1-abs 0.522, schaffer 0.532, griewank 0.544, pentagon 0.549, hs101 0.613, hs103 0.615
+   mayores perdidas: fqf_n20_d100_pos_s1 1.457, fqf_n20_d100_pos_s2 1.451, fqf_n20_d100_pos_s3 1.450, fqf_n20_d030_pos_s2 1.338, fqf_n10_d100_pos_s2 1.321, fqf_n10_d100_pos_s3 1.319, fqf_n20_d100_mixta_s3 1.283, fqf_n20_d010_pos_s2 1.274
+   frente a E (angosta / igual / gruesa): (202, 222, 11) -> (211, 222, 2)
+   profundidad  0:  2090 filas, cambian  352 (16.8 %), cociente entre las que cambian 0.724
+   profundidad  5: 10459 filas, cambian 1647 (15.7 %), cociente entre las que cambian 0.727
+   profundidad 10: 10503 filas, cambian 1486 (14.1 %), cociente entre las que cambian 0.722
+   profundidad 20: 10529 filas, cambian 1255 (11.9 %), cociente entre las que cambian 0.729
+== prlin_flat_sym3 (filas que cambian: 8889)
+ q2kn: mas angostas 2964 (en 81 instancias), mas gruesas 4149 (en 135 instancias; mayor aumento 8.013e+30)
+   media geometrica del cociente por instancia: entre las 182 que cambian 1.0422; entre todas 1.0174
+   mayores mejoras: modele_opti 0.338, chem 0.442, water 0.455, water1 0.455, chem-1 0.471, water-abs 0.522, water1-abs 0.522, schaffer 0.542, griewank 0.544, pentagon 0.549, hs101 0.636, hs103 0.638
+   mayores perdidas: hs070 21.878, ex6_2_8 1.960, ex6_2_6 1.957, hs114 1.539, fqf_n20_d100_pos_s1 1.490, fqf_n20_d100_pos_s2 1.485, fqf_n20_d100_pos_s3 1.483, dualc1__coconut 1.481
+   frente a E (angosta / igual / gruesa): (196, 215, 24) -> (155, 256, 24)
+   profundidad  0:  2090 filas, cambian  388 (18.6 %), cociente entre las que cambian 0.797
+   profundidad  5: 10459 filas, cambian 2121 (20.3 %), cociente entre las que cambian 0.832
+   profundidad 10: 10503 filas, cambian 2223 (21.2 %), cociente entre las que cambian 0.894
+   profundidad 20: 10529 filas, cambian 2381 (22.6 %), cociente entre las que cambian 0.911
+ q2pr: mas angostas 4182 (en 110 instancias), mas gruesas 4013 (en 136 instancias; mayor aumento 8.029e+30)
+   media geometrica del cociente por instancia: entre las 202 que cambian 1.0356; entre todas 1.0164
+   mayores mejoras: modele_opti 0.352, water 0.442, water1 0.442, chem 0.452, chem-1 0.482, water-abs 0.511, water1-abs 0.511, griewank 0.544, pentagon 0.549, schaffer 0.560, hs101 0.592, hs103 0.594
+   mayores perdidas: hs070 21.822, ex6_2_8 1.952, ex6_2_6 1.949, 3pk-borne 1.626, hs114 1.551, fqf_n20_d100_pos_s1 1.490, fqf_n20_d100_pos_s2 1.485, fqf_n20_d100_pos_s3 1.483
+   frente a E (angosta / igual / gruesa): (202, 222, 11) -> (165, 257, 13)
+   profundidad  0:  2090 filas, cambian  432 (20.7 %), cociente entre las que cambian 0.805
+   profundidad  5: 10459 filas, cambian 2415 (23.1 %), cociente entre las que cambian 0.839
+   profundidad 10: 10503 filas, cambian 2597 (24.7 %), cociente entre las que cambian 0.899
+   profundidad 20: 10529 filas, cambian 2751 (26.1 %), cociente entre las que cambian 0.914

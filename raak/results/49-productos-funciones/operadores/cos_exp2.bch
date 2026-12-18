@@ -1,0 +1,9 @@
+variables
+  x1 in [-1,1];
+  x2 in [-1,1];
+
+minimize cos(0.2*x1)*exp(-0.2*x1-0.9*x2);
+
+constraints
+  x1 <= 1e9;
+end

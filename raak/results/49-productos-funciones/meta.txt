@@ -1,0 +1,13 @@
+17-12-2026, tarde. i5-11400H, P=6 (barridos) + 2 (contencion a la vez); tiempos de dia, indicativos.
+binario de diagnostico (fuentes de trabajo + parche de holgura):
+a6a115ab60dcff4cafb2814dd3107865  bin/ibexopt-raak
+2b760fc0a7ea7fa0150b0fa41166a0a6  bin/filas
+84b239d960e18a5a8a0cfc5a27a2b3d6  bin/test_q2_contencion
+cabecera:
+b4fcb54b81a3d0c35de3a318560b5e69  ~/ibex-local/ibex-lib/raak/q2/src/ibex_Quad2.h
+envoltorios (variables de entorno):
+  ibexopt-flat: Q2_FLAT=1
+  ibexopt-lin: Q2_PR_LIN=1
+  ibexopt-linflat: Q2_PR_LIN=1 Q2_FLAT=1
+  ibexopt-linflat3: Q2_PR_LIN=1 Q2_FLAT=1 Q2_PR_SYM=3
+  ibexopt-todo: Q2_PR_LIN=1 Q2_FLAT=1 Q2_SLOPE=6

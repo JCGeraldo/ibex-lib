@@ -79,4 +79,8 @@ calculan con intervalos y la fila del LP no usa márgenes. Diseño, estado y res
   y `Q2_SQ_SYM=2` (cierre conjunto de un cuadrado con su término lineal y reducción del operando antes del cuadrado,
   sección 8.5, `results/44-cierre-conjunto`) y `Q2_SLOPE` (pendiente de la linealización de funciones, sección 8.6,
   `results/46-pendiente-funciones`; el candidato es `Q2_SLOPE=6`).
+  De la tarde del 17, sección 8.7 y `results/49-productos-funciones`: `Q2_PR_LIN=1` (cierre conjunto de cada
+  producto anotado de `q2pr` con los términos lineales de sus símbolos de error, como la multiplicación E),
+  `Q2_FLAT=1` (una función cuyo intervalo es más angosto que su linealización se guarda como intervalo) y `Q2_PR_SYM`
+  (reducir el operando antes de un producto; resultado negativo).
 - Pruebas: `bash raak/q2/scripts/prueba_contencion.sh` (unos 15 minutos con 8 procesos).

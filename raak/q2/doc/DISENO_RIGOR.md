@@ -388,6 +388,60 @@ instancias del artículo: el modo 6 da 0,989 de las celdas y 0,978 del tiempo de
 **Verificación.** `test_q2_contencion` con las pendientes 1 y 2 (los modos 4 y 5 usan en cada función una de las
 pendientes 0, 1 o 2).
 
+### 8.7 Productos y funciones de dominio ancho (17 de diciembre de 2026, experimental)
+
+Tres opciones apagadas por omisión; sin las variables el comportamiento no cambia. Resultados en
+`results/49-productos-funciones`.
+
+**Cierre conjunto de un producto anotado** (`Q2_PR_LIN=1`, solo `q2pr`). En el producto de dos formas con error,
+X = C_x + L_x + δ_x z_e e Y = C_y + L_y + δ_y z_f, la sección 4 deja en la parte lineal C_y δ_x z_e + C_x δ_y z_f y
+en la matriz el producto (L_x + δ_x z_e)(L_y + δ_y z_f), que `q2pr` anota como un bloque. El cierre de 8.3 acota
+el bloque con su rango exacto y los dos términos lineales aparte. La multiplicación E acota todo junto, y de ahí
+viene su ventaja sobre SH cuando los dos operandos tienen error y centro no nulo. Aquí se hace lo mismo en el
+cierre: para cada producto anotado se busca un símbolo propio de cada factor (está en u y no en v, o al revés) con
+término lineal α, β en el residuo, y se acota
+
+    g(z) = (ūᵀz + u_e z_e)(v̄ᵀz + v_f z_f) + α z_e + β z_f.
+
+g es afín en z_e y en z_f, así que sus extremos están con (z_e, z_f) en las cuatro esquinas de [−1, 1]²; en cada
+una vale un producto desplazado (ūᵀz + s₁u_e)(v̄ᵀz + s₂v_f) más s₁α + s₂β, cuyo rango da el recorrido del zonotopo
+con desplazamiento (`shifted_product_range`, el mismo de E). Por la simetría z → −z, las esquinas (s₁, s₂) y
+(−s₁, −s₂) tienen el mismo rango del producto: bastan dos recorridos. Rigor: α y β se toman como el intervalo que
+encierra la entrada del residuo (como en 8.5), el recorrido es con intervalos, y las dos entradas se quitan del
+residuo porque ya están acotadas. Si solo un factor tiene símbolo propio no hay ganancia (E coincide con SH) y se
+usa el cierre de 8.3. Los demás símbolos propios quedan como generadores y sus términos lineales en el residuo.
+
+**Reducción de un operando antes del producto** (`Q2_PR_SYM`, solo `q2pr`). Si un operando tiene parte cuadrática,
+el resto T = L_x q̂_y + L_y q̂_x + q̂_x q̂_y va a un símbolo nuevo y el producto anotado solo cubre L_x L_y. Con
+`Q2_PR_SYM=3` el operando se reduce antes a C + L + r z_e (como en 8.4 y 8.5): el producto entero queda en la matriz
+y anotado, y el término C_y r_x z_e queda en el símbolo, donde el cierre conjunto lo usa. Se pierde C_y Q_x exacto.
+`Q2_PR_SYM=2` lo hace solo si r domina a la parte lineal del operando.
+
+**Función de dominio ancho** (`Q2_FLAT=1`, todos los cierres). La linealización αX + banda multiplica por |α| el
+resto del operando y le suma la banda. Si el dominio es ancho (un seno sobre varios períodos, una raíz sobre un
+intervalo que toca el cero) eso puede superar el ancho del intervalo f(dominio). Cuando
+diam f(dominio) < |α|·(ancho del resto de X) + (ancho de la banda), se guarda el intervalo: centro a la constante y
+radio a un símbolo nuevo, como en las funciones evaluadas por intervalos de la sección 5. Es la pendiente 0, que
+es válida como cualquier otra.
+
+Este es el caso de `schwefel5`: en x·sin(√√(x²)) sobre [−500, 500] la fila de E mide 1 000 y la de `q2` 1 398. La
+pérdida no está en el producto, como se pensó primero, sino en el seno: su operando tiene un resto de ancho 33,5,
+la secante lo multiplica por 0,017 y el resultado se suma a una banda que ya mide 2. Con `Q2_FLAT=1` la fila mide
+1 000.
+
+El criterio es local: guardar el intervalo corta la dependencia con el operando, que más arriba podía cancelarse.
+En las 33 581 filas medidas, 2 946 quedan más angostas y 15 más gruesas (la peor, 6,8 %).
+
+**Verificación.** `results/49-productos-funciones/test_prlin.cpp` (cota conjunta contra muestreo y contra la cota
+sin el cierre conjunto: 20 000 matrices, ninguna falla y ninguna cota peor) y `test_q2_contencion` con las opciones
+(696 corridas por combinación, sin fallas).
+
+**Resultado.** `Q2_PR_LIN` reproduce la fila de E en el producto de dos funciones y nunca engruesa una fila; en el
+solver da 5 % menos de celdas en `synt` y corrige `ex7_2_3` (27 544 → 18 962 celdas; E 17 532). Con `Q2_FLAT`
+ninguna de las 435 instancias queda con la fila más gruesa que la de E, pero las celdas del solver no cambian de
+forma medible. `Q2_PR_SYM` engruesa más filas de las que mejora y empeora el solver (1,14 en celdas): resultado
+negativo. Ninguna de las tres está activa.
+
 ## 9. Fuera de alcance
 
 - La aproximación cuadrática de funciones (`Q2_UNARY=quad|quadmuestreo`), apagada por omisión y documentada

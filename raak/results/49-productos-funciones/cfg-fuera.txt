@@ -1,0 +1,4 @@
+exact ~/ibex-local/results/productos-20261217/bin/ibexopt-raak exact
+q2pr ~/ibex-local/results/productos-20261217/bin/ibexopt-raak q2pr
+q2pr_linflat ~/ibex-local/results/productos-20261217/bin/ibexopt-linflat q2pr
+q2pr_todo ~/ibex-local/results/productos-20261217/bin/ibexopt-todo q2pr

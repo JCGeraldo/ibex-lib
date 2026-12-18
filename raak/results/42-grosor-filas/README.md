@@ -68,6 +68,11 @@ gruesa que la de E. Con `q2kn` sí lo son 1 772 de las 3 648 de `synq` (hasta 1,
 instancia lo favorece (0,626): el k-nomial gana en las filas con muchos productos que comparten monomios y pierde en
 las de pocos productos, donde E tiene el rango exacto de cada uno. En `fqf` ninguna fila de `q2kn` es más gruesa.
 
+**Corrección del 17 de diciembre (tarde).** La explicación de `schwefel5` que da esta página más abajo es
+incorrecta. La pérdida no viene del producto x·g(x) sino de la función de dominio ancho: sin(√√(x²)) sola ya da una
+fila de 2,80 con `q2` contra 2 con E. Ver `49-productos-funciones` y la sección 8.7 del diseño. Lo dicho sobre
+x·sin(x) y sobre `hs111` sí es correcto.
+
 ## Lectura
 
 - En las instancias reales la relajación de `q2kn` casi siempre es la de E; gana donde hay productos de formas

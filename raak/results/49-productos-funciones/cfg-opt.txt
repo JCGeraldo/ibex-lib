@@ -1,0 +1,9 @@
+# etiqueta  ejecutable  aritmetica   (binario de diagnostico: fuentes de trabajo del 17-12 por la tarde)
+exact ~/ibex-local/results/productos-20261217/bin/ibexopt-raak exact
+q2kn ~/ibex-local/results/productos-20261217/bin/ibexopt-raak q2kn
+q2kn_flat ~/ibex-local/results/productos-20261217/bin/ibexopt-flat q2kn
+q2pr ~/ibex-local/results/productos-20261217/bin/ibexopt-raak q2pr
+q2pr_lin ~/ibex-local/results/productos-20261217/bin/ibexopt-lin q2pr
+q2pr_linflat ~/ibex-local/results/productos-20261217/bin/ibexopt-linflat q2pr
+q2pr_linflat3 ~/ibex-local/results/productos-20261217/bin/ibexopt-linflat3 q2pr
+q2pr_todo ~/ibex-local/results/productos-20261217/bin/ibexopt-todo q2pr

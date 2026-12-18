@@ -1,0 +1,84 @@
+########## referencia: q2pr
+instancias completas: 215 (de 215 con alguna corrida); configuraciones: exact q2kn q2kn_flat q2pr q2pr_lin q2pr_linflat q2pr_linflat3 q2pr_todo; referencia: q2pr
+
+resueltas                       n        exact        q2kn   q2kn_flat        q2pr    q2pr_lin q2pr_linflat q2pr_linflat3   q2pr_todo
+coconut                       215          212         213         213         214         213         213         211         214
+otros estados: {'exact': {'ERROR': 2, 'TIME': 1}, 'q2kn': {'TIME': 2}, 'q2kn_flat': {'TIME': 2}, 'q2pr': {'TIME': 1}, 'q2pr_lin': {'ERROR': 1, 'TIME': 1}, 'q2pr_linflat': {'ERROR': 1, 'TIME': 1}, 'q2pr_linflat3': {'ERROR': 1, 'TIME': 3}, 'q2pr_todo': {'TIME': 1}}
+horas de CPU: exact 0.66 q2kn 0.64 q2kn_flat 0.64 q2pr 0.62 q2pr_lin 0.61 q2pr_linflat 0.60 q2pr_linflat3 0.74 q2pr_todo 0.56
+
+sobre las 208 resueltas por todas (celdas / tiempo, media geometrica, contra q2pr):
+  exact        1.157 / 1.145
+  q2kn         1.011 / 0.974
+  q2kn_flat    1.008 / 0.964
+  q2pr_lin     0.997 / 0.988
+  q2pr_linflat 0.997 / 0.974
+  q2pr_linflat3 1.139 / 1.091
+  q2pr_todo    0.992 / 0.988
+
+cada una contra q2pr, sobre las que resuelven ambas (n; celdas / tiempo; gana / empata / pierde en celdas, 5 %):
+  exact         211  1.159 / 1.142   28 / 118 / 65   solo exact: 1, solo q2pr: 3
+  q2kn          213  1.011 / 0.968   8 / 183 / 22   solo q2kn: 0, solo q2pr: 1
+  q2kn_flat     213  1.008 / 0.959   9 / 184 / 20   solo q2kn_flat: 0, solo q2pr: 1
+  q2pr_lin      213  0.997 / 0.989   5 / 206 / 2   solo q2pr_lin: 0, solo q2pr: 1
+  q2pr_linflat  213  0.997 / 0.974   5 / 205 / 3   solo q2pr_linflat: 0, solo q2pr: 1
+  q2pr_linflat3  211  1.186 / 1.132   16 / 144 / 51   solo q2pr_linflat3: 0, solo q2pr: 3
+  q2pr_todo     214  0.992 / 0.987   21 / 177 / 16   solo q2pr_todo: 0, solo q2pr: 0
+
+inconsistencias de optimo (mas de 2e-6 relativo o absoluto entre resueltas): 0
+
+########## referencia: q2kn
+instancias completas: 215 (de 215 con alguna corrida); configuraciones: exact q2kn q2kn_flat q2pr q2pr_lin q2pr_linflat q2pr_linflat3 q2pr_todo; referencia: q2kn
+
+resueltas                       n        exact        q2kn   q2kn_flat        q2pr    q2pr_lin q2pr_linflat q2pr_linflat3   q2pr_todo
+coconut                       215          212         213         213         214         213         213         211         214
+otros estados: {'exact': {'ERROR': 2, 'TIME': 1}, 'q2kn': {'TIME': 2}, 'q2kn_flat': {'TIME': 2}, 'q2pr': {'TIME': 1}, 'q2pr_lin': {'ERROR': 1, 'TIME': 1}, 'q2pr_linflat': {'ERROR': 1, 'TIME': 1}, 'q2pr_linflat3': {'ERROR': 1, 'TIME': 3}, 'q2pr_todo': {'TIME': 1}}
+horas de CPU: exact 0.66 q2kn 0.64 q2kn_flat 0.64 q2pr 0.62 q2pr_lin 0.61 q2pr_linflat 0.60 q2pr_linflat3 0.74 q2pr_todo 0.56
+
+sobre las 208 resueltas por todas (celdas / tiempo, media geometrica, contra q2kn):
+  exact        1.145 / 1.175
+  q2kn_flat    0.997 / 0.990
+  q2pr         0.989 / 1.027
+  q2pr_lin     0.986 / 1.014
+  q2pr_linflat 0.986 / 1.001
+  q2pr_linflat3 1.127 / 1.120
+  q2pr_todo    0.981 / 1.015
+
+cada una contra q2kn, sobre las que resuelven ambas (n; celdas / tiempo; gana / empata / pierde en celdas, 5 %):
+  exact         210  1.144 / 1.174   37 / 112 / 61   solo exact: 2, solo q2kn: 3
+  q2kn_flat     213  0.998 / 0.991   2 / 210 / 1   solo q2kn_flat: 0, solo q2kn: 0
+  q2pr          213  0.989 / 1.033   22 / 183 / 8   solo q2pr: 1, solo q2kn: 0
+  q2pr_lin      212  0.986 / 1.020   27 / 176 / 9   solo q2pr_lin: 1, solo q2kn: 1
+  q2pr_linflat  212  0.986 / 1.005   24 / 178 / 10   solo q2pr_linflat: 1, solo q2kn: 1
+  q2pr_linflat3  210  1.172 / 1.162   26 / 135 / 49   solo q2pr_linflat3: 1, solo q2kn: 3
+  q2pr_todo     213  0.982 / 1.020   38 / 154 / 21   solo q2pr_todo: 1, solo q2kn: 0
+
+inconsistencias de optimo (mas de 2e-6 relativo o absoluto entre resueltas): 0
+
+########## referencia: exact
+instancias completas: 215 (de 215 con alguna corrida); configuraciones: exact q2kn q2kn_flat q2pr q2pr_lin q2pr_linflat q2pr_linflat3 q2pr_todo; referencia: exact
+
+resueltas                       n        exact        q2kn   q2kn_flat        q2pr    q2pr_lin q2pr_linflat q2pr_linflat3   q2pr_todo
+coconut                       215          212         213         213         214         213         213         211         214
+otros estados: {'exact': {'ERROR': 2, 'TIME': 1}, 'q2kn': {'TIME': 2}, 'q2kn_flat': {'TIME': 2}, 'q2pr': {'TIME': 1}, 'q2pr_lin': {'ERROR': 1, 'TIME': 1}, 'q2pr_linflat': {'ERROR': 1, 'TIME': 1}, 'q2pr_linflat3': {'ERROR': 1, 'TIME': 3}, 'q2pr_todo': {'TIME': 1}}
+horas de CPU: exact 0.66 q2kn 0.64 q2kn_flat 0.64 q2pr 0.62 q2pr_lin 0.61 q2pr_linflat 0.60 q2pr_linflat3 0.74 q2pr_todo 0.56
+
+sobre las 208 resueltas por todas (celdas / tiempo, media geometrica, contra exact):
+  q2kn         0.874 / 0.851
+  q2kn_flat    0.871 / 0.842
+  q2pr         0.864 / 0.874
+  q2pr_lin     0.862 / 0.863
+  q2pr_linflat 0.861 / 0.851
+  q2pr_linflat3 0.984 / 0.953
+  q2pr_todo    0.857 / 0.864
+
+cada una contra exact, sobre las que resuelven ambas (n; celdas / tiempo; gana / empata / pierde en celdas, 5 %):
+  q2kn          210  0.874 / 0.852   60 / 112 / 38   solo q2kn: 3, solo exact: 2
+  q2kn_flat     210  0.871 / 0.845   62 / 112 / 36   solo q2kn_flat: 3, solo exact: 2
+  q2pr          211  0.863 / 0.875   62 / 119 / 30   solo q2pr: 3, solo exact: 1
+  q2pr_lin      210  0.860 / 0.863   64 / 117 / 29   solo q2pr_lin: 3, solo exact: 2
+  q2pr_linflat  210  0.859 / 0.851   65 / 117 / 28   solo q2pr_linflat: 3, solo exact: 2
+  q2pr_linflat3  209  0.983 / 0.952   41 / 134 / 34   solo q2pr_linflat3: 2, solo exact: 3
+  q2pr_todo     211  0.856 / 0.865   71 / 109 / 31   solo q2pr_todo: 3, solo exact: 1
+
+inconsistencias de optimo (mas de 2e-6 relativo o absoluto entre resueltas): 0
+
