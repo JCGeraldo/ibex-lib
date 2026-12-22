@@ -153,3 +153,7 @@ esperados: `harker` de 186,7 s a 59,2 s (E: 139,3 s), `ex8_2_4` de 15,4 a 9,4, `
   celdas y 0,835 del tiempo de E. Falta probarla en las instancias que nadie resuelve en 300 s y en las sintéticas
   con tiempos (en celdas, `synt` y `synl` no cambian).
 - Para el artículo: conviene reportar, además del grosor, la cota que da la fila.
+
+**Añadido el 18 de diciembre:** en las 12 instancias largas cuyas filas cambian (más `hs101` y `hs102`), a 1800 s,
+la regla no aporta: ninguna cota al corte mejora en más de 1 % de la brecha y empeora en `hs090` y `hs101`. Ver
+`50-largas-pendiente-flat`.

@@ -1,0 +1,9 @@
+# etiqueta  ejecutable  aritmetica   (binario de diagnostico congelado de productos-20261217; s6 = Q2_SLOPE=6, flat = Q2_FLAT=1,
+# linflat = Q2_PR_LIN=1 Q2_FLAT=1, todo = Q2_PR_LIN=1 Q2_FLAT=1 Q2_SLOPE=6)
+q2kn ~/ibex-local/results/largas-20261218/bin/ibexopt-raak q2kn
+q2kn_s6 ~/ibex-local/results/largas-20261218/bin/ibexopt-s6 q2kn
+q2kn_flat ~/ibex-local/results/largas-20261218/bin/ibexopt-flat q2kn
+q2pr ~/ibex-local/results/largas-20261218/bin/ibexopt-raak q2pr
+q2pr_s6 ~/ibex-local/results/largas-20261218/bin/ibexopt-s6 q2pr
+q2pr_linflat ~/ibex-local/results/largas-20261218/bin/ibexopt-linflat q2pr
+q2pr_todo ~/ibex-local/results/largas-20261218/bin/ibexopt-todo q2pr

@@ -1,0 +1,34 @@
+== estado, celdas (miles) y cota inferior al corte
+instancia                  exact                 q2kn              q2kn_s6            q2kn_flat                 q2pr              q2pr_s6         q2pr_linflat            q2pr_todo
+chakra       T    118k -187.3072  T    154k -187.1095  T    153k -187.2979   T    154k -187.111  T    155k -187.1086  T    153k -187.2984  T    154k -187.1108  T    153k -187.2964
+chakra-1     T    118k -187.4633   T    155k -187.257  T    155k -187.3432  T    155k -187.2593   T    155k -187.257  T    154k -187.3465  T    154k -187.2628  T    154k -187.3472
+chenery-1    T    189k -1413.972  T    269k -1413.972  T    271k -1414.308  T    262k -1413.971  T    265k -1413.972  T    265k -1414.308  T    263k -1413.971  T    267k -1414.308
+dnieper       T     75k 18742.79      ok   100k 18744   T     99k 18743.99      ok   100k 18744   T     98k 18743.99   T     96k 18743.99   T     97k 18743.99   T     96k 18743.99
+ex8_4_8     T     99k 0.07505619 T    117k 0.07381891 T    115k 0.07772489 T    117k 0.07377706 T    104k 0.05720003 T     94k 0.05867303 T    101k 0.05104407 T    103k 0.05040644
+hs090        T     19k 0.6074893  T      2k 0.2162232  T      2k 0.1734723  T      3k 0.2591478 T      1k 0.08436209 T      1k 2.773339e-32  T      1k 0.1133821 T      1k 0.06075975
+hs101         T   1445k 1802.008   T   1268k 1807.549   T   1265k 1807.496   T   1268k 1807.213    T   1048k 1800.26   T   1044k 1799.995   T   1045k 1797.382   T   1032k 1796.389
+hs102         ok   699k 911.8797   ok   552k 911.8798   ok   552k 911.8798   ok   551k 911.8799   ok   552k 911.8798   ok   552k 911.8798   ok   531k 911.8798   ok   531k 911.8798
+hs107                T    639k 0          T    620k 0          T    635k 0          T    757k 0          T    593k 0          T    606k 0          T    710k 0          T    605k 0
+hs111         T   1615k -329.766  T   1149k -406.1201  T   1169k -406.1043   T   1291k -406.429   T    917k -329.935   T    926k -329.932  T   1099k -307.9649  T   1084k -307.9649
+water         T    180k 673.6868   T    152k 672.3308   T    156k 672.4064   T    151k 672.5136   T    154k 672.2566   T    153k 672.2862   T    149k 672.3928    T    148k 672.416
+water-abs     T    131k 277.4388   T    156k 265.3731    T    147k 272.564   T    152k 266.7214   T    145k 270.4477   T    136k 273.4282   T    151k 270.4477   T    156k 265.5762
+water1        T    162k 674.5965   T    145k 672.7713    T    148k 673.045   T    148k 673.4741   T    144k 672.7508   T    148k 672.8925   T    153k 673.0978     T    149k 672.78
+water1-abs    T    115k 175.0315   T    101k 187.8599   T     95k 193.9178   T    106k 176.5607   T     94k 193.2564   T    107k 195.1726   T    144k 178.5928   T    145k 175.7321
+
+== cambio de la cota inferior respecto del cierre sin opciones, en % de la brecha (mejor f_ub conocida - f_lb sin opciones); "celdas" si las dos resuelven
+instancia       brecha         q2kn_s6      q2kn_flat        q2pr_s6   q2pr_linflat      q2pr_todo
+chakra             nan        sin f_ub       sin f_ub       sin f_ub       sin f_ub       sin f_ub
+chakra-1         14.98            -0.6           -0.0           -0.6           -0.0           -0.6
+chenery-1          nan        sin f_ub       sin f_ub       sin f_ub       sin f_ub       sin f_ub
+dnieper        0.01874           -21.2   celdas 1.000          -14.2           -5.5          -14.4
+ex8_4_8          3.832            +0.1           -0.0           +0.0           -0.2           -0.2
+hs090            1.296            -3.3           +3.3           -5.9           +2.0           -1.7
+hs101            2.241            -2.4          -15.0           -2.8          -30.2          -40.6
+hs102        0.0008053    celdas 1.000   celdas 0.997   celdas 1.000   celdas 0.961   celdas 0.961
+hs107             5291            +0.0           +0.0           +0.0           +0.0           +0.0
+hs111            358.5            +0.0           -0.1           +0.0           +7.8           +7.8
+water              nan        sin f_ub       sin f_ub       sin f_ub       sin f_ub       sin f_ub
+water-abs        970.2            +0.7           +0.1           +0.3           +0.0           -0.5
+water1             nan        sin f_ub       sin f_ub       sin f_ub       sin f_ub       sin f_ub
+water1-abs        3272            +0.2           -0.3           +0.1           -0.4           -0.5
+mejor/igual/peor (1 %)                  0 / 7 / 3      1 / 8 / 1      0 / 7 / 3      3 / 5 / 2      2 / 5 / 3

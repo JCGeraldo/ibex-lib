@@ -158,6 +158,10 @@ pendiente para la regla de pendiente; conviene agregar ahí estas configuracione
    predice las celdas.
 4. **`Q2_PR_SYM` se descarta**: empeora las filas y el solver.
 
+**Añadido el 18 de diciembre:** el barrido de instancias largas a 1800 s está en `50-largas-pendiente-flat`. La
+señal a favor de `Q2_FLAT` en `hs101` y `water-abs` no se confirma (en `hs101` queda peor); la de `hs111` sí, y viene
+de `Q2_PR_LIN`.
+
 ## Por decidir
 
 - Activar `Q2_PR_LIN=1` por omisión en `q2pr`: nunca empeora una fila, costo no medible, ganancia chica.

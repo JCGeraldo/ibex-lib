@@ -1,0 +1,7 @@
+Fri Dec 18 02:00:42 -03 2026
+a6a115ab60dcff4cafb2814dd3107865  bin/ibexopt-raak
+b4fcb54b81a3d0c35de3a318560b5e69  /home/jgera/ibex-local/ibex-lib/raak/q2/src/ibex_Quad2.h
+Q2_SLOPE=6 exec "$(dirname "$0")/ibexopt-raak" "$@"
+Q2_FLAT=1 exec "$(dirname "$0")/ibexopt-raak" "$@"
+Q2_PR_LIN=1 Q2_FLAT=1 exec "$(dirname "$0")/ibexopt-raak" "$@"
+Q2_PR_LIN=1 Q2_FLAT=1 Q2_SLOPE=6 exec "$(dirname "$0")/ibexopt-raak" "$@"
