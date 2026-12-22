@@ -295,10 +295,13 @@ cuadrado dado, que vale [0, (‖a_x‖ + r_x)²]. Por eso solo se activa con `q2
 
 **Verificación.** `test_q2_contencion` con `fb = 4` y `fb = 5`; resultados en `results/37-simbolo-cuadrado`.
 
-### 8.5 Cierre conjunto de un cuadrado con su término lineal (17 de diciembre de 2026, experimental)
+### 8.5 Cierre conjunto de un cuadrado con su término lineal (17 de diciembre de 2026; retirado el 22)
 
-Apagado por omisión: sin las variables de entorno de abajo el comportamiento es el de 8.4, bit a bit
-(`results/44-cierre-conjunto`). Queda por decidir si se activa.
+**Retirado del código el 22 de diciembre de 2026.** Mejoraba los rangos de Colville y Dixon en la caja inicial y
+no cambiaba las filas del LP, así que no servía al solver. Lo que sigue queda como registro de lo que se probó; el
+último commit que lo trae es `f7a370f2` (variables `Q2_SQ_LIN=1` y `Q2_SQ_SYM=2|3`, funciones `sq_lin_J` y
+`sq_dominant`), y con él se reproduce `results/44-cierre-conjunto`. `Q2_SQ_SYM` conserva solo el valor 0, que apaga
+el símbolo antes del cuadrado de 8.4.
 
 **El caso.** Para (x₁² − x₂)² en [−10, 10]², cuyo rango es [0, 12100], la multiplicación E da [−1900, 12100] y la
 forma de grado 2 da [−3500, 12100] con todos los cierres. El operando es X = 50 − 10z₂ + q̂, con q̂ = 100z₁² − 50 y
@@ -340,11 +343,7 @@ que en la fila del LP queda fuera del resto.
 (20 000 matrices, sin fallas, nunca peor que sin el cierre conjunto). `test_q2_contencion` con las tres
 combinaciones de las variables.
 
-**Lo mismo para los productos (no implementado).** La ganancia de E sobre SH en `synt` viene de acotar juntos el
-producto (L_x + x_r ε_x)(L_y + y_r ε_y) y los términos x₀y_rε_y + y₀x_rε_x. Con los productos anotados de `q2pr` se
-puede hacer igual: la suma es afín en cada símbolo de error propio de un factor, sus extremos están en las cuatro
-esquinas de (ε_x, ε_y), y por simetría bastan dos recorridos del zonotopo con desplazamiento
-(`shifted_product_range`).
+**Lo mismo para los productos.** Es el cierre conjunto de 8.7, que sí quedó en el código.
 
 ### 8.6 Pendiente de la linealización de funciones (17 de diciembre de 2026, experimental)
 
@@ -388,12 +387,14 @@ instancias del artículo: el modo 6 da 0,989 de las celdas y 0,978 del tiempo de
 **Verificación.** `test_q2_contencion` con las pendientes 1 y 2 (los modos 4 y 5 usan en cada función una de las
 pendientes 0, 1 o 2).
 
-### 8.7 Productos y funciones de dominio ancho (17 de diciembre de 2026, experimental)
+### 8.7 Productos y funciones de dominio ancho (17 de diciembre de 2026)
 
-Tres opciones apagadas por omisión; sin las variables el comportamiento no cambia. Resultados en
-`results/49-productos-funciones`.
+Estado desde el 22 de diciembre de 2026: el cierre conjunto de productos está **activo por omisión** en `q2pr`
+(`Q2_PR_LIN=0` lo apaga, para comparar); la función de dominio ancho sigue como opción experimental, apagada
+(`Q2_FLAT=1`); la reducción del operando antes del producto se **retiró del código** (último commit que la trae:
+`f7a370f2`). Resultados en `results/49-productos-funciones` y `results/50-largas-pendiente-flat`.
 
-**Cierre conjunto de un producto anotado** (`Q2_PR_LIN=1`, solo `q2pr`). En el producto de dos formas con error,
+**Cierre conjunto de un producto anotado** (solo `q2pr`; activo por omisión). En el producto de dos formas con error,
 X = C_x + L_x + δ_x z_e e Y = C_y + L_y + δ_y z_f, la sección 4 deja en la parte lineal C_y δ_x z_e + C_x δ_y z_f y
 en la matriz el producto (L_x + δ_x z_e)(L_y + δ_y z_f), que `q2pr` anota como un bloque. El cierre de 8.3 acota
 el bloque con su rango exacto y los dos términos lineales aparte. La multiplicación E acota todo junto, y de ahí
@@ -411,13 +412,13 @@ encierra la entrada del residuo (como en 8.5), el recorrido es con intervalos, y
 residuo porque ya están acotadas. Si solo un factor tiene símbolo propio no hay ganancia (E coincide con SH) y se
 usa el cierre de 8.3. Los demás símbolos propios quedan como generadores y sus términos lineales en el residuo.
 
-**Reducción de un operando antes del producto** (`Q2_PR_SYM`, solo `q2pr`). Si un operando tiene parte cuadrática,
+**Reducción de un operando antes del producto** (`Q2_PR_SYM`, solo `q2pr`; retirada, resultado negativo). Si un operando tiene parte cuadrática,
 el resto T = L_x q̂_y + L_y q̂_x + q̂_x q̂_y va a un símbolo nuevo y el producto anotado solo cubre L_x L_y. Con
 `Q2_PR_SYM=3` el operando se reduce antes a C + L + r z_e (como en 8.4 y 8.5): el producto entero queda en la matriz
 y anotado, y el término C_y r_x z_e queda en el símbolo, donde el cierre conjunto lo usa. Se pierde C_y Q_x exacto.
 `Q2_PR_SYM=2` lo hace solo si r domina a la parte lineal del operando.
 
-**Función de dominio ancho** (`Q2_FLAT=1`, todos los cierres). La linealización αX + banda multiplica por |α| el
+**Función de dominio ancho** (`Q2_FLAT=1`, todos los cierres; apagada por omisión). La linealización αX + banda multiplica por |α| el
 resto del operando y le suma la banda. Si el dominio es ancho (un seno sobre varios períodos, una raíz sobre un
 intervalo que toca el cero) eso puede superar el ancho del intervalo f(dominio). Cuando
 diam f(dominio) < |α|·(ancho del resto de X) + (ancho de la banda), se guarda el intervalo: centro a la constante y
@@ -440,7 +441,8 @@ sin el cierre conjunto: 20 000 matrices, ninguna falla y ninguna cota peor) y `t
 solver da 5 % menos de celdas en `synt` y corrige `ex7_2_3` (27 544 → 18 962 celdas; E 17 532). Con `Q2_FLAT`
 ninguna de las 435 instancias queda con la fila más gruesa que la de E, pero las celdas del solver no cambian de
 forma medible. `Q2_PR_SYM` engruesa más filas de las que mejora y empeora el solver (1,14 en celdas): resultado
-negativo. Ninguna de las tres está activa.
+negativo. En las instancias largas (`results/50-largas-pendiente-flat`) `Q2_PR_LIN` mejora la cota de `hs111` y da
+3,9 % menos de celdas en `hs102`, y `Q2_FLAT` no aporta. De ahí el estado de arriba.
 
 ## 9. Fuera de alcance
 

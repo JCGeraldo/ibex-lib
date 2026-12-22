@@ -402,29 +402,20 @@ inline Interval eval_unary_interval(const ExprNode* e, const Interval& x) {
 // Simbolo antes del cuadrado (doc/DISENO_RIGOR.md, 8.4): activo con los cierres que recuerdan cuadrados, salvo
 // que la variable de entorno Q2_SQ_SYM valga 0 (para comparar).
 inline bool q2_sq_sym() { static bool v = !(getenv("Q2_SQ_SYM") && std::string(getenv("Q2_SQ_SYM")) == "0"); return v; }
-// Q2_SQ_SYM=2 (experimental, 8.5): si ademas el radio rx de la parte cuadratica del operando domina a su parte
-// lineal (rx > ||a_x||_1), el operando entero se reduce a la forma afin Cx + Lx + rx z_e antes de elevar al cuadrado
-// (como en una forma afin reducida): el termino 2 Cx qhx pasa a ser 2 Cx rx z_e y queda ligado al cuadrado, que el
-// cierre conjunto (Q2_SQ_LIN=1) acota junto con el. Q2_SQ_SYM=3: siempre, domine o no.
-// Productos (experimental, 8.7; solo con track_pr, es decir q2pr). Q2_PR_SYM: antes de un producto X*Y, un operando
-// con parte cuadratica se reduce a la forma afin C + L + r z_e (simbolo nuevo), para que el producto entero
-// (Lx + rx z_e)(Ly + ry z_f) quede anotado como un solo bloque: 2 = solo si el radio de la parte cuadratica domina a
-// la parte lineal del operando (r > ||a||_1); 3 = siempre; 0 (por omision) = nunca.
-// Q2_PR_LIN=1: el cierre acota cada producto anotado junto con los terminos lineales de un simbolo de error propio
-// de cada factor (el rango exacto de N de la multiplicacion E), en vez de acotarlos por separado.
+// Cierre conjunto de productos (8.7; solo con track_pr, es decir q2pr): el cierre acota cada producto anotado junto
+// con los terminos lineales de un simbolo de error propio de cada factor (el rango exacto de N de la multiplicacion
+// E), en vez de acotarlos por separado. Activo por omision; Q2_PR_LIN=0 lo apaga (para comparar).
 // Q2_FLAT=1 (experimental, 8.7): en una funcion, si el intervalo f(dominio) es mas angosto que el resto que dejaria
 // la linealizacion (|alfa| por el ancho del resto del operando, mas la banda), se guarda ese intervalo (pendiente 0,
 // centro y radio a un simbolo nuevo, como en las funciones evaluadas por intervalos).
 inline bool q2_flat() { static bool v = getenv("Q2_FLAT") && std::string(getenv("Q2_FLAT")) == "1"; return v; }
-inline int q2_pr_sym_mode() { static int v = getenv("Q2_PR_SYM") ? std::atoi(getenv("Q2_PR_SYM")) : 0; return v; }
-inline bool q2_pr_lin() { static bool v = getenv("Q2_PR_LIN") && std::string(getenv("Q2_PR_LIN")) == "1"; return v; }
-inline int q2_sq_sym_mode() { static int v = getenv("Q2_SQ_SYM") ? std::atoi(getenv("Q2_SQ_SYM")) : 1; return v; }
+inline bool q2_pr_lin() { static bool v = !(getenv("Q2_PR_LIN") && std::string(getenv("Q2_PR_LIN")) == "0"); return v; }
 
 struct Eval {
 	int nvar, nsym;
 	// memoria que se reutiliza entre evaluaciones (sin reservas en el bucle una vez estabilizada la capacidad)
 	std::vector<QF> v; std::vector<Interval> d;
-	SQ outer, oc, qtmp; SV asym, bsym;
+	SQ outer, oc, qtmp; SV asym;
 	// cuadrados de la expresion (cierre FB_SQ): si track_sq, cada X*X con dos o mas simbolos en la parte lineal de X
 	// deja en sqpool[b] esa parte lineal (el a de a a^T que entra en Q) y (b, 1) en la lista sq del resultado.
 	// Las listas se propagan como la parte cuadratica: suma, escala y producto por el centro del otro factor.
@@ -455,26 +446,14 @@ struct Eval {
 			Cy = Y.c + 0.5 * (q0 + q1);
 			ry = std::max((q1 - Cy) + Y.c, (Cy - Y.c) - q0);
 		}
-		const bool symsq0 = same && track_sq && rx > 0 && q2_sq_sym();
-		const bool symred = symsq0 && (q2_sq_sym_mode() == 3 || (q2_sq_sym_mode() == 2 && rx > X.nl));
-		// Reduccion de un operando con parte cuadratica antes de un producto (8.7): qhx = rx z_e con un simbolo nuevo
-		const int pm = (!same && track_pr) ? q2_pr_sym_mode() : 0;
-		const bool redx = pm >= 2 && rx > 0 && (pm == 3 || rx > X.nl);
-		const bool redy = pm >= 2 && ry > 0 && (pm == 3 || ry > Y.nl);
-		if (redx) { asym = X.lin; asym.push_back(std::make_pair(nsym++, rx)); }
-		if (redy) { bsym = Y.lin; bsym.push_back(std::make_pair(nsym++, ry)); }
-		static const SQ noq; static const SV nosv;
-		if (symred) { asym = X.lin; asym.push_back(std::make_pair(nsym++, rx)); merge_into(r.lin, asym, Cx, asym, Cx); qtmp.clear(); }
-		else { merge_into(r.lin, redx ? asym : X.lin, Cy, redy ? bsym : Y.lin, Cx); merge_into(qtmp, redx ? noq : X.Q, Cy, redy ? noq : Y.Q, Cx); }
+		merge_into(r.lin, X.lin, Cy, Y.lin, Cx);
+		merge_into(qtmp, X.Q, Cy, Y.Q, Cx);
 		// Cuadrado de un operando con parte cuadratica, cuando se recuerdan los cuadrados (8.4): como |qhx| <= rx,
 		// qhx = rx z_e para algun z_e en [-1,1]; con ese simbolo nuevo (Lx + qhx)^2 = (Lx + rx z_e)^2 es un cuadrado
 		// exacto en los simbolos, entra completo en Q y no deja resto T.
-		const bool symsq = symsq0;
+		const bool symsq = same && track_sq && rx > 0 && q2_sq_sym();
 		const SV* ax = &X.lin; const SV* ay = &Y.lin;
-		if (symred) ax = ay = &asym;
-		else if (symsq) { asym = X.lin; asym.push_back(std::make_pair(nsym++, rx)); ax = ay = &asym; }
-		if (redx) ax = &asym;
-		if (redy) ay = &bsym;
+		if (symsq) { asym = X.lin; asym.push_back(std::make_pair(nsym++, rx)); ax = ay = &asym; }
 		outer.clear();
 		for (size_t i = 0; i < ax->size(); i++) for (size_t j = 0; j < ay->size(); j++)
 			outer.push_back(std::make_pair(qk((*ax)[i].first, (*ay)[j].first), (*ax)[i].second * (*ay)[j].second));
@@ -485,7 +464,7 @@ struct Eval {
 		}
 		merge_into(r.Q, qtmp, 1.0, oc, 1.0);
 		if (track_sq) {
-			if (symred) r.sq.clear(); else merge_into(r.sq, redx ? nosv : X.sq, Cy, redy ? nosv : Y.sq, Cx);
+			merge_into(r.sq, X.sq, Cy, Y.sq, Cx);
 			if (same && ax->size() >= 2) {
 				if ((size_t) nsq == sqpool.size()) sqpool.push_back(SV());
 				sqpool[nsq] = *ax;
@@ -493,29 +472,26 @@ struct Eval {
 			}
 		} else r.sq.clear();
 		if (track_pr) {
-			if (symred) r.pr.clear(); else merge_into(r.pr, redx ? nosv : X.pr, Cy, redy ? nosv : Y.pr, Cx);
-			if (!same && !ax->empty() && !ay->empty() && ax->size() + ay->size() >= 3) {
+			merge_into(r.pr, X.pr, Cy, Y.pr, Cx);
+			if (!same && !X.lin.empty() && !Y.lin.empty() && X.lin.size() + Y.lin.size() >= 3) {
 				if ((size_t) npr == prpool.size()) prpool.push_back(std::make_pair(SV(), SV()));
-				prpool[npr].first = *ax; prpool[npr].second = *ay;
+				prpool[npr].first = X.lin; prpool[npr].second = Y.lin;
 				r.pr.push_back(std::make_pair(npr++, 1.0));
 			}
 		} else r.pr.clear();
 		// resto T en [-tneg, tpos]: centro kap (cualquier doble) y radio rho hacia arriba
-		const double sa = (symsq || redx) ? X.nl + rx : X.nl, sb = symsq ? sa : (redy ? Y.nl + ry : Y.nl);    // normas de los factores de a a^T
-		const double rxe = redx ? 0 : rx, rye = redy ? 0 : ry;                 // lo que queda sin simbolo propio
+		const double sa = symsq ? X.nl + rx : X.nl, sb = symsq ? sa : Y.nl;    // normas de los factores de a a^T
 		double tneg, tpos;
 		if (symsq) { tneg = tpos = 0; }
 		else if (same) { tneg = 2 * sa * rx; tpos = tneg + rx * rx; }
-		else { tneg = tpos = sa * rye + sb * rxe + rxe * rye; }
+		else { tneg = tpos = sa * ry + sb * rx + rx * ry; }
 		const double kap = 0.5 * (tpos - tneg);
 		const double rho = std::max(tpos - kap, kap + tneg);
 		// constante exacta Cx Cy - Cy (Cx - X.c) - Cx (Cy - Y.c) + kap, con intervalos
 		const Interval ICx(Cx), ICy(Cy);
 		Interval K = ICx * ICy;
-		if (!symred) {
-			if (!X.Q.empty() && !redx) K -= ICy * (ICx - Interval(X.c));
-			if (!Y.Q.empty() && !redy) K -= ICx * (ICy - Interval(Y.c));
-		}
+		if (!X.Q.empty()) K -= ICy * (ICx - Interval(X.c));
+		if (!Y.Q.empty()) K -= ICx * (ICy - Interval(Y.c));
 		K += Interval(kap);
 		double gc; mid_rad(K, r.c, gc);
 		// redondeo de los coeficientes y propagacion de las cotas de entrada
@@ -728,48 +704,9 @@ inline int homog(const SV& lin, const SQ& Q, Vec& H, std::vector<int>* ids_out =
 // de cliques crece mucho); se puede cambiar con la variable de entorno Q2_KN_K.
 inline int q2_kn_k() { static int k = getenv("Q2_KN_K") ? std::atoi(getenv("Q2_KN_K")) : 3; return k; }
 
-// Cierre conjunto de un cuadrado con el termino lineal de su simbolo dominante (doc/DISENO_RIGOR.md, 8.5; apagado
-// por omision, Q2_SQ_LIN=1 lo activa). En la homogeneizada, la fila hrow vale 1 y la entrada (e, hrow) del residuo
-// es la mitad del coeficiente lineal alfa de z_e. Si en un bloque (u^T z)^2 el simbolo e domina, U = |u_e| > S =
-// sum_{i != e} |u_i|, entonces para todo z de la caja
-//     alfa z_e + (u^T z)^2  >=  min_{t en [0,1]} -|alfa| t + max(0, U t - S)^2  >  -|alfa|,
-// mientras que por separado se obtiene -|alfa| + 0 (es la ganancia de la multiplicacion E en los cuadrados de
-// formas con error dominante). El termino lineal de cada simbolo se une a lo mas a un bloque por lado.
-inline bool q2_sq_lin() { static bool v = getenv("Q2_SQ_LIN") && std::string(getenv("Q2_SQ_LIN")) == "1"; return v; }
-
-// Devuelve J con -J <= min_{t en [0,1]} -A' t + max(0, U t - S')^2 para todo 0 <= A' <= A y 0 <= S' <= S (el minimo
-// decrece con A y con S); J <= A. Supone redondeo hacia +inf y A, U, S >= 0.
-inline double sq_lin_J(double A, double U, double S) {
-	if (!(U > S) || !(A > 0) || !std::isfinite(A) || !std::isfinite(U)) return A;
-	double J = A;
-	// minimo sin la restriccion t <= 1 (vertice de la parabola): -(A S / U + (A / 2U)^2)
-	const double h = A / (2.0 * U);
-	const double J1 = (A * S) / U + h * h;
-	if (J1 < J) J = J1;
-	// si la derivada en t = 1 es <= 0, es decir A >= 2 U (U - S), el minimo esta en t = 1: -A + (U - S)^2
-	const double dup = U - S;                                   // >= U - S
-	if (A >= 2.0 * U * dup) {
-		const double dlo = -(S - U);                              // <= U - S
-		if (dlo > 0) { const double d2lo = -((-dlo) * dlo); const double J2 = A - d2lo; if (J2 < J) J = J2; }
-	}
-	return J;
-}
-
-// Simbolo dominante de un bloque (distinto de hrow): devuelve su fila, o -1 si ninguno domina; U = |u_e| y
-// S >= sum_{i != e} |u_i|. Supone redondeo hacia +inf.
-inline int sq_dominant(const std::vector<double>& u, int n, int hrow, double& U, double& S) {
-	int e = -1; double best = 0;
-	for (int i = 0; i < n; i++) if (std::fabs(u[i]) > best) { best = std::fabs(u[i]); e = i; }
-	if (e < 0 || e == hrow) return -1;
-	double s = 0; for (int i = 0; i < n; i++) if (i != e) s += std::fabs(u[i]);
-	if (!(best > s)) return -1;
-	U = best; S = s; return e;
-}
-
 // Cota rigurosa [L, U] de z^T H0 z en [-1,1]^n con bloques c_b (u_b^T z)^2 cualesquiera, c_b = +-1: cada bloque
 // en c_b [0, (sum |u_b,i|)^2] y el residuo H0 - sum c_b u_b u_b^T entrada por entrada, todo hacia +inf.
-// Con hrow >= 0 (fila de homogeneizacion, que vale 1) aplica ademas el cierre conjunto de sq_lin_J.
-inline void knomial_blocks_bound(const Vec& H0, int n, const std::vector<KNomialBlock>& blocks, double& L, double& U, int hrow = -1) {
+inline void knomial_blocks_bound(const Vec& H0, int n, const std::vector<KNomialBlock>& blocks, double& L, double& U) {
 	const int old = std::fegetround(); std::fesetround(FE_UPWARD);
 	double u = 0, negl = 0;
 	for (size_t b = 0; b < blocks.size(); b++) {
@@ -785,34 +722,16 @@ inline void knomial_blocks_bound(const Vec& H0, int n, const std::vector<KNomial
 		if (i == j) { if (rup > 0) u += rup; if (rlo < 0) negl += -rlo; }
 		else { const double m2 = 2.0 * std::max(std::fabs(rlo), std::fabs(rup)); u += m2; negl += m2; }
 	}
-	if (q2_sq_lin() && hrow >= 0 && hrow < n && !blocks.empty()) {
-		static thread_local Vec cl, cu;
-		cl.assign(n, 0.0); cu.assign(n, 0.0);
-		for (size_t b = 0; b < blocks.size(); b++) {
-			double Ub, Sb; const int e = sq_dominant(blocks[b].u, n, hrow, Ub, Sb);
-			if (e < 0) continue;
-			const int i = std::min(e, hrow), j = std::max(e, hrow);        // la misma entrada del bucle de arriba
-			const double q = 0.5 * (H0[i * n + j] + H0[j * n + i]);
-			double tu = 0, nt = 0;
-			for (size_t c = 0; c < blocks.size(); c++) if (blocks[c].u[i] != 0 && blocks[c].u[j] != 0) {
-				const double si = blocks[c].c * blocks[c].u[i]; tu += si * blocks[c].u[j]; nt += (-si) * blocks[c].u[j]; }
-			const double rup = q + nt, rlo = -(tu - q);
-			const double A = 2.0 * std::max(std::fabs(rlo), std::fabs(rup));
-			const double cred = -(sq_lin_J(A, Ub, Sb) - A);                // <= A - J
-			if (blocks[b].c > 0) { if (cred > cl[e]) cl[e] = cred; } else { if (cred > cu[e]) cu[e] = cred; }
-		}
-		for (int e = 0; e < n; e++) { if (cl[e] > 0) negl = negl - cl[e]; if (cu[e] > 0) u = u - cu[e]; }
-	}
 	std::fesetround(old);
 	L = -negl; U = u;
 }
 
-inline void knomial_interval(const Vec& H0, int n, int k, double& L, double& U, int hrow = -1) {
+inline void knomial_interval(const Vec& H0, int n, int k, double& L, double& U) {
 	static thread_local Vec Q, w;
 	static thread_local std::vector<KNomialBlock> blocks;
 	Q = H0; w.assign(n, 2.0); blocks.clear();
 	knomial_rewrite(Q, w, n, k, blocks);
-	knomial_blocks_bound(H0, n, blocks, L, U, hrow);
+	knomial_blocks_bound(H0, n, blocks, L, U);
 }
 
 // Como knomial_interval, con los cuadrados de la expresion como bloques dados: sq son los pares (b, gamma) de la
@@ -846,11 +765,11 @@ inline size_t given_squares(int n, const std::vector<int>& ids, const SV& sq, co
 }
 
 inline int knomial_interval_sq(const Vec& H0, int n, int k, const std::vector<int>& ids, const SV& sq,
-                               const std::vector<SV>& pool, double& L, double& U, int hrow = -1) {
+                               const std::vector<SV>& pool, double& L, double& U) {
 	static thread_local Vec Q, w;
 	static thread_local std::vector<KNomialBlock> blocks, given;
 	const size_t ng = given_squares(n, ids, sq, pool, given);
-	if (ng == 0) { knomial_interval(H0, n, k, L, U, hrow); return 0; }
+	if (ng == 0) { knomial_interval(H0, n, k, L, U); return 0; }
 	Q = H0; w.assign(n, 2.0); blocks.clear();
 	for (size_t b = 0; b < ng; b++) {
 		const KNomialBlock& B = given[b];
@@ -858,7 +777,7 @@ inline int knomial_interval_sq(const Vec& H0, int n, int k, const std::vector<in
 	}
 	knomial_rewrite(Q, w, n, k, blocks);
 	for (size_t b = 0; b < ng; b++) blocks.push_back(given[b]);
-	knomial_blocks_bound(H0, n, blocks, L, U, hrow);
+	knomial_blocks_bound(H0, n, blocks, L, U);
 	return (int) ng;
 }
 
@@ -1004,19 +923,6 @@ inline void mixed_blocks_bound(const Vec& H0, int n, const std::vector<GivenProd
 		if (i == j) { if (rup > 0) u += rup; if (nrlo > 0) negl += nrlo; }
 		else { const double m2 = 2.0 * std::max(std::fabs(rup), std::fabs(nrlo)); u += m2; negl += m2; }
 	}
-	if (q2_sq_lin() && hrow >= 0 && hrow < n && !sqs.empty()) {        // cierre conjunto de sq_lin_J
-		static thread_local Vec cl, cu;
-		cl.assign(n, 0.0); cu.assign(n, 0.0);
-		for (size_t b = 0; b < sqs.size(); b++) {
-			double Ub, Sb; const int e = sq_dominant(sqs[b].u, n, hrow, Ub, Sb);
-			if (e < 0) continue;
-			const int k = std::min(e, hrow) * n + std::max(e, hrow);
-			const double A = 2.0 * std::max(std::fabs(Ru[k]), std::fabs(Rn[k]));
-			const double cred = -(sq_lin_J(A, Ub, Sb) - A);
-			if (sqs[b].c > 0) { if (cred > cl[e]) cl[e] = cred; } else { if (cred > cu[e]) cu[e] = cred; }
-		}
-		for (int e = 0; e < n; e++) { if (cl[e] > 0) negl = negl - cl[e]; if (cu[e] > 0) u = u - cu[e]; }
-	}
 	L = -negl; U = u;
 }
 
@@ -1090,21 +996,21 @@ inline void remainder_bound(const QF& F, int nvar, FinalBound fb, double& L, dou
 	if (fb == FB_TT || R.Q.empty()) return;
 	const int s = homog(R.lin, R.Q, H, (fb == FB_SQ || fb == FB_PR) ? &ids : NULL);
 	double l2, u2;
-	const int hr = (q2_sq_lin() || q2_pr_lin()) ? s - 1 : -1;         // fila de homogeneizacion para los cierres conjuntos
-	if (fb == FB_KN) knomial_interval(H, s, q2_kn_k(), l2, u2, hr);
+	if (fb == FB_KN) knomial_interval(H, s, q2_kn_k(), l2, u2);
 	else if (fb == FB_SQ) {
 		// k-nomial como FB_KN, intersectado con el que parte de los cuadrados de la expresion (si hay)
-		knomial_interval(H, s, q2_kn_k(), l2, u2, hr);
+		knomial_interval(H, s, q2_kn_k(), l2, u2);
 		if (sqpool && !F.sq.empty()) {
 			double l3, u3;
-			if (knomial_interval_sq(H, s, q2_kn_k(), ids, F.sq, *sqpool, l3, u3, hr) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
+			if (knomial_interval_sq(H, s, q2_kn_k(), ids, F.sq, *sqpool, l3, u3) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
 		}
 	} else if (fb == FB_PR) {
 		// k-nomial como FB_KN, intersectado con el de FB_SQ (solo los cuadrados dados, la busqueda sigue sobre los
 		// productos) y con el que parte de los productos y los cuadrados de la expresion: nunca peor que FB_KN ni FB_SQ
-		knomial_interval(H, s, q2_kn_k(), l2, u2, hr);
+		knomial_interval(H, s, q2_kn_k(), l2, u2);
+		const int hr = q2_pr_lin() ? s - 1 : -1;                // fila de homogeneizacion, para el cierre conjunto de productos
 		double l3, u3;
-		if (sqpool && !F.sq.empty() && knomial_interval_sq(H, s, q2_kn_k(), ids, F.sq, *sqpool, l3, u3, hr) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
+		if (sqpool && !F.sq.empty() && knomial_interval_sq(H, s, q2_kn_k(), ids, F.sq, *sqpool, l3, u3) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
 		if (sqpool && prpool && !F.pr.empty() && blocks_interval_pr(H, s, q2_kn_k(), ids, F.sq, *sqpool, F.pr, *prpool, l3, u3, hr) > 0) { l2 = std::max(l2, l3); u2 = std::min(u2, u3); }
 	} else {
 		prodk::prodk_interval(H, s, true, fb == FB_FULL ? 40 : 0, 12, &blocks);

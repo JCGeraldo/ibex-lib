@@ -1,5 +1,9 @@
 # Cierre conjunto de productos y funciones de dominio ancho (17 de diciembre de 2026, experimental)
 
+**Decidido el 22 de diciembre de 2026:** `Q2_PR_LIN` queda activo por omisión en `q2pr` (`Q2_PR_LIN=0` lo apaga),
+`Q2_FLAT` sigue apagada como opción y `Q2_PR_SYM` se sacó del código. Para reproducir las corridas con `Q2_PR_SYM`
+usar el commit `f7a370f2`.
+
 Tres opciones nuevas de `q2`, rigurosas y apagadas por omisión (sin las variables la salida es idéntica byte a byte a
 la de `42-grosor-filas`). Diseño en `q2/doc/DISENO_RIGOR.md`, sección 8.7. **Queda por decidir si se activa alguna.**
 Todas las pruebas son de la tarde, con otros procesos corriendo: lo que vale son las celdas; los tiempos son

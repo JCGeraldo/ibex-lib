@@ -1,5 +1,9 @@
 # Cierre conjunto de un cuadrado con su término lineal (17 de diciembre de 2026, experimental)
 
+**Retirado el 22 de diciembre de 2026.** Las dos opciones se sacaron del código: mejoran los rangos y no las filas
+del LP. Para reproducir esta carpeta (incluido `test_sqlin.cpp`, que ya no compila con la cabecera actual) usar el
+commit `f7a370f2`.
+
 Dos opciones nuevas, apagadas por omisión, para el caso en que E gana a `q2` en los rangos: cuadrados de
 operandos cuya parte cuadrática domina, como (x₁² − x₂)² en la caja grande de Colville y Dixon. Diseño y prueba de
 validez en `q2/doc/DISENO_RIGOR.md`, sección 8.5. **Queda por decidir si se activan, si se dejan como opción o si

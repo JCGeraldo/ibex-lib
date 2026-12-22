@@ -75,12 +75,15 @@ calculan con intervalos y la fila del LP no usa márgenes. Diseño, estado y res
 - Con esos dos cierres, el cuadrado de un operando con parte cuadrática crea el símbolo de error antes de elevar
   al cuadrado (sección 8.4, del 15 de diciembre); `Q2_SQ_SYM=0` vuelve al producto de la sección 4.
 - Sin rigor queda solo la aproximación cuadrática de funciones (`Q2_UNARY`), apagada por omisión.
-- Opciones experimentales del 17 de diciembre, rigurosas y apagadas por omisión (sin ellas nada cambia): `Q2_SQ_LIN=1`
-  y `Q2_SQ_SYM=2` (cierre conjunto de un cuadrado con su término lineal y reducción del operando antes del cuadrado,
-  sección 8.5, `results/44-cierre-conjunto`) y `Q2_SLOPE` (pendiente de la linealización de funciones, sección 8.6,
-  `results/46-pendiente-funciones`; el candidato es `Q2_SLOPE=6`).
-  De la tarde del 17, sección 8.7 y `results/49-productos-funciones`: `Q2_PR_LIN=1` (cierre conjunto de cada
-  producto anotado de `q2pr` con los términos lineales de sus símbolos de error, como la multiplicación E),
-  `Q2_FLAT=1` (una función cuyo intervalo es más angosto que su linealización se guarda como intervalo) y `Q2_PR_SYM`
-  (reducir el operando antes de un producto; resultado negativo).
+- Con `q2pr`, cada producto anotado se acota junto con los términos lineales de sus símbolos de error, como la
+  multiplicación E (sección 8.7, `results/49-productos-funciones`). Activo por omisión desde el 22 de diciembre;
+  `Q2_PR_LIN=0` lo apaga.
+- Opciones experimentales, rigurosas y apagadas por omisión (sin ellas nada cambia): `Q2_SLOPE` (pendiente de la
+  linealización de funciones, sección 8.6, `results/46-pendiente-funciones`; el candidato es `Q2_SLOPE=6`) y
+  `Q2_FLAT=1` (una función cuyo intervalo es más angosto que su linealización se guarda como intervalo, sección
+  8.7).
+- Retiradas el 22 de diciembre (último commit que las trae: `f7a370f2`): `Q2_SQ_LIN` y `Q2_SQ_SYM=2|3` (cierre
+  conjunto de un cuadrado con su término lineal, sección 8.5, `results/44-cierre-conjunto`: mejoraba los rangos de
+  Colville y Dixon y no las filas del LP) y `Q2_PR_SYM` (reducir el operando antes de un producto: resultado
+  negativo).
 - Pruebas: `bash raak/q2/scripts/prueba_contencion.sh` (unos 15 minutos con 8 procesos).
